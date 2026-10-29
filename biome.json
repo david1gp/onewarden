@@ -36,5 +36,10 @@
         "noUselessElse": "error"
       }
     }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
   }
 }
