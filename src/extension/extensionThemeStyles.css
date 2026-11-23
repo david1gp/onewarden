@@ -193,6 +193,17 @@ html.extension-theme-root #root {
   container-type: inline-size;
 }
 
+@container (max-width: 18rem) {
+  /* Keep the labeled tabs and both actions on one row at narrow popup widths. */
+  .extension-popup-navigation-tabs .extension-selected-control {
+    padding-inline: 0.375rem;
+  }
+
+  .extension-popup-navigation-tabs .extension-selected-control > svg {
+    display: none;
+  }
+}
+
 @container (max-width: 15rem) {
   .extension-popup-navigation {
     flex-wrap: wrap;
