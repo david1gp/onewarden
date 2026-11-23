@@ -1,7 +1,7 @@
 import { crx } from "@crxjs/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
-import solid from "vite-plugin-solid"
+import solid from "@solidjs/vite-plugin"
 import { extensionManifest } from "./extensionManifest.js"
 
 export default defineConfig({

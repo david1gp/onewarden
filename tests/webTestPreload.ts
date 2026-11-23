@@ -1,7 +1,6 @@
 import { transformAsync } from "@babel/core"
 import presetTypescript from "@babel/preset-typescript"
-// @ts-expect-error - the preset ships no type declarations
-import presetSolid from "babel-preset-solid"
+import solid from "@solidjs/babel-plugin"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
 import { plugin } from "bun"
 import { readFile } from "node:fs/promises"
@@ -21,10 +20,12 @@ plugin({
       const source = await readFile(args.path, "utf8")
       const transformed = await transformAsync(source, {
         filename: args.path,
+        sourceMaps: "inline",
         babelrc: false,
         configFile: false,
         parserOpts: { plugins: ["jsx", "typescript"] },
-        presets: [[presetSolid, {}], presetTypescript],
+        plugins: [solid],
+        presets: [presetTypescript],
       })
       return { contents: transformed?.code ?? source, loader: "js" }
     })
