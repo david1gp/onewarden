@@ -1,3 +1,4 @@
+import type { ClassValue } from "cn"
 import { classesButtonClickAnimation } from "#ui/interactive/button/classesButtonClickAnimation.js"
 import { classesButtonDisabled } from "#ui/interactive/button/classesButtonDisabled.js"
 import { classArr } from "#ui/utils/classArr.js"
@@ -241,14 +242,14 @@ const sizeClasses = {
 
 const defaultSize = buttonSize.default
 
-export function buttonCva1(variant: ButtonVariant, ...customClasses: (string | boolean | undefined | null | 0)[]) {
+export function buttonCva1(variant: ButtonVariant, ...customClasses: ClassValue[]) {
   return buttonCva2(variant, null, ...customClasses)
 }
 
 export function buttonCva2(
   variant: ButtonVariant = buttonVariant.ghost,
   size: ButtonSize | null = defaultSize,
-  ...customClasses: (string | boolean | undefined | null | 0)[]
+  ...customClasses: ClassValue[]
 ) {
   const v = variant
   const s = size ?? defaultSize
@@ -268,7 +269,7 @@ export function buttonCvaIconOnly(
   variant: ButtonVariant = buttonVariant.ghost,
   isLoading: boolean | undefined,
   isDisabled: boolean | undefined,
-  ...customClasses: (string | boolean | undefined | null | 0)[]
+  ...customClasses: ClassValue[]
 ) {
   const classes = buttonCva2(
     variant,
