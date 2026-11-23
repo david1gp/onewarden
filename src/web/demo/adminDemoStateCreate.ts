@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, createSignal } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { AdminConfirmation } from "../admin/adminConfirmationSchema.js"
 import type { AdminDiagnostics } from "../admin/adminDiagnosticsSchema.js"
@@ -18,6 +18,7 @@ import type {
 } from "../admin/adminSettingsSchema.js"
 import type { AdminUserOrganizationRole } from "../admin/adminUserOrganizationRoleSchema.js"
 import type { AdminUser } from "../admin/adminUserSchema.js"
+import { adminCollectionsDemoData } from "./adminCollectionsDemoData.js"
 import { adminCollectionsStateCreate } from "./adminCollectionsStateCreate.js"
 import { adminDiagnosticsDemoData } from "./adminDiagnosticsDemoData.js"
 import { adminOrganizationsDemoData } from "./adminOrganizationsDemoData.js"
@@ -233,9 +234,15 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
     overrides: [],
   })
   const savedSettings = createSignalObject(initialSettings)
-  const users = createSignalObject<readonly AdminUser[]>(props.users ?? adminUsersDemoData)
+  const [users, setUsers] = createSignal<readonly AdminUser[]>(props.users ?? adminUsersDemoData)
+  const initialCollectionCounts = new Map(
+    Object.entries(adminCollectionsDemoData).map(([id, collections]) => [id, collections.length]),
+  )
   const organizations = createSignalObject<readonly AdminOrganization[]>(
-    props.organizations ?? adminOrganizationsDemoData,
+    (props.organizations ?? adminOrganizationsDemoData).map((org) => ({
+      ...org,
+      collectionCount: initialCollectionCounts.get(org.id) ?? 0,
+    })),
   )
   const collectionState = adminCollectionsStateCreate({ organizations })
   const diagnostics = createSignalObject(props.diagnostics ?? adminDiagnosticsDemoData)
@@ -264,8 +271,8 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
 
   const filteredUsers = createMemo(() => {
     const query = search.get().query.trim().toLowerCase()
-    if (query.length === 0) return users.get()
-    return users.get().filter((user) => {
+    if (query.length === 0) return users()
+    return users().filter((user) => {
       const organizations = (user.organizations ?? []).map((organization) => organization.name).join(" ")
       return `${user.name} ${user.email} ${user.status} ${user.role} ${user.ssoIdentifier ?? ""} ${organizations}`
         .toLowerCase()
@@ -287,7 +294,7 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
 
   const selectedUser = createMemo(() => {
     const id = selectedUserId.get()
-    return id === null ? null : (users.get().find((user) => user.id === id) ?? null)
+    return id === null ? null : (users().find((user) => user.id === id) ?? null)
   })
 
   const selectedUserOrganization = createMemo(() => {
@@ -323,9 +330,13 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
   }
 
   const openUserOrganizationRole = (userId: string, organizationId: string) => {
-    selectUser(userId)
-    selectUserOrganization(organizationId)
-    if (!selectedUserOrganization()) return
+    const membership = users()
+      .find((user) => user.id === userId)
+      ?.organizations?.find((org) => org.id === organizationId)
+    if (!membership) return
+    selectedUserId.set(userId)
+    selectedUserOrganizationId.set(organizationId)
+    organizationRole.set(membership.role)
     dialog.set({ kind: "organizationRole", entityId: organizationId })
   }
 
@@ -460,7 +471,7 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
   }
 
   const updateUser = (id: string, update: (user: AdminUser) => AdminUser) => {
-    users.set(users.get().map((user) => (user.id === id ? update(user) : user)))
+    setUsers((previous) => previous.map((user) => (user.id === id ? update(user) : user)))
   }
 
   const userRemove2fa = (userId: string) => {
@@ -486,7 +497,7 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
   }
 
   const userDelete = (userId: string) => {
-    users.set(users.get().filter((user) => user.id !== userId))
+    setUsers((previous) => previous.filter((user) => user.id !== userId))
     if (selectedUserId.get() !== userId) return
     selectedUserId.set(null)
     selectedUserOrganizationId.set(null)
@@ -508,7 +519,7 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
   }
 
   const usersReload = () => {
-    users.set([...users.get()])
+    setUsers((previous) => [...previous])
     lastUsersReloadedAt.set(demoTimestampCreate())
   }
 
@@ -526,8 +537,8 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
 
   const organizationDelete = (organizationId: string) => {
     organizations.set(organizations.get().filter((organization) => organization.id !== organizationId))
-    users.set(
-      users.get().map((user) => {
+    setUsers((previous) =>
+      previous.map((user) => {
         const memberships = user.organizations ?? []
         const nextMemberships = memberships.filter((organization) => organization.id !== organizationId)
         if (nextMemberships.length === memberships.length) return user
@@ -546,7 +557,7 @@ export function adminDemoStateCreate(props: AdminDemoStateProps = {}) {
 
   return {
     settings: settings.get,
-    users: users.get,
+    users,
     organizations: organizations.get,
     collectionState,
     diagnostics: diagnostics.get,

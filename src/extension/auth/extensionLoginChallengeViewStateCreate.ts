@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, createSignal } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { base64UrlDecode } from "../../shared/crypto/base64UrlDecode.js"
 import type { ExtensionFullWindowCommands } from "../fullwindow/ExtensionFullWindowCommands.js"
@@ -10,20 +10,20 @@ export function extensionLoginChallengeViewStateCreate(options: {
   commands: () => ExtensionFullWindowCommands
   busy: () => boolean
 }) {
-  const selectedProviderSignal = createSignalObject(String(options.challenge().providers[0] ?? 0))
+  const [selectedProviderValue, setSelectedProvider] = createSignal(() => String(options.challenge().providers[0] ?? 0))
   const tokenSignal = createSignalObject("")
   const rememberDeviceSignal = createSignalObject(false)
   const webAuthnStatusSignal = createSignalObject<string | null>(null)
-  const selectedProvider = createMemo(() => Number(selectedProviderSignal.get()))
+  const selectedProvider = createMemo(() => Number(selectedProviderValue()))
   const providerKeys = createMemo(() => options.challenge().providers.map(String))
   const tokenInputSignal: SignalObject<string> = {
     get: tokenSignal.get,
     set: tokenSignal.set,
   }
   const providerSelectSignal: SignalObject<string> = {
-    get: selectedProviderSignal.get,
+    get: selectedProviderValue,
     set: (value) => {
-      selectedProviderSignal.set(value)
+      setSelectedProvider(value)
       tokenSignal.set("")
       webAuthnStatusSignal.set(null)
     },

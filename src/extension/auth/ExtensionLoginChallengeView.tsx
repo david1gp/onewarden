@@ -20,9 +20,9 @@ export function ExtensionLoginChallengeView(p: {
   idPrefix?: string
 }): JSX.Element {
   const state = extensionLoginChallengeViewStateCreate({
-    challenge: p.challenge,
+    challenge: () => p.challenge(),
     commands: () => p.commands,
-    busy: p.busy,
+    busy: () => p.busy(),
   })
   return (
     <ExtensionCardWrapper class="flex w-full max-w-md flex-col gap-4 p-5">
