@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import type { BitwardenPasswordTokenResponse } from "../../../src/shared/api/bitwardenPasswordTokenResponseSchema.js"
 import { base64UrlEncode } from "../../../src/shared/crypto/base64UrlEncode.js"
@@ -88,6 +89,7 @@ describe("webAuthSessionCreate ssoSessionAccept", () => {
 
     const tokenResponse = validSsoTokenResponseCreate()
     const result = session.ssoSessionAccept(tokenResponse)
+    flush()
 
     expect(result.success).toBe(true)
     if (!result.success) return
@@ -128,6 +130,7 @@ describe("webAuthSessionCreate ssoSessionAccept", () => {
     })
 
     const result = session.ssoSessionAccept(tokenResponse)
+    flush()
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(result.code).toBe("auth.master-password-setup-required")
@@ -149,6 +152,7 @@ describe("webAuthSessionCreate ssoSessionAccept", () => {
     const tokenResponse = validSsoTokenResponseCreate({ access_token: invalidAccessToken })
 
     const result = session.ssoSessionAccept(tokenResponse)
+    flush()
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(result.errorMessage).toContain("email")
@@ -172,6 +176,7 @@ describe("webAuthSessionCreate ssoSessionAccept", () => {
     })
 
     const result = session.ssoSessionAccept(tokenResponse)
+    flush()
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(result.errorMessage).toContain("encrypted user key")

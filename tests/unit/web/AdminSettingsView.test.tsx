@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { AdminSettingsView } from "../../../src/web/admin/AdminSettingsView.jsx"
@@ -24,6 +25,7 @@ test("AdminSettingsView renders grouped controls, warnings, dependencies, and ma
     expect(adminToken.type).toBe("password")
     const showTokenButton = rendered.container.querySelector('button[aria-label="Show value"]') as HTMLButtonElement
     fireEvent.click(showTokenButton)
+    flush()
     expect(adminToken.type).toBe("text")
   } finally {
     rendered.unmount()

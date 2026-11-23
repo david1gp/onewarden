@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { extensionWebAuthnBackgroundBridgeCreate } from "../../../src/extension/webauthn/extensionWebAuthnBackgroundBridgeCreate.js"
 import { extensionWebAuthnContentBridgeInstall } from "../../../src/extension/webauthn/extensionWebAuthnContentBridge.js"
@@ -173,9 +174,11 @@ test("page bridge preserves native fallback, aborts requests, and reconstructs n
   const pageWindow = {
     addEventListener: (_type: string, listener: EventListenerOrEventListenerObject) => {
       listeners.add(listener as (event: MessageEvent<unknown>) => void)
+      flush()
     },
     removeEventListener: (_type: string, listener: EventListenerOrEventListenerObject) => {
       listeners.delete(listener as (event: MessageEvent<unknown>) => void)
+      flush()
     },
     postMessage: (message: unknown) => {
       sentMessages.push(message)
@@ -255,9 +258,11 @@ test("content bridge excludes the configured OneWarden origin and forwards no pa
   const pageWindow = {
     addEventListener: (_type: string, listener: EventListenerOrEventListenerObject) => {
       listeners.add(listener as (event: MessageEvent<unknown>) => void)
+      flush()
     },
     removeEventListener: (_type: string, listener: EventListenerOrEventListenerObject) => {
       listeners.delete(listener as (event: MessageEvent<unknown>) => void)
+      flush()
     },
     postMessage: (message: unknown) => sentMessages.push(message),
   } as unknown as Window
@@ -301,6 +306,7 @@ test("content bridge excludes the configured OneWarden origin and forwards no pa
       request: bridgeRequest().request,
     },
   } as MessageEvent<unknown>)
+  flush()
   await new Promise((resolve) => setTimeout(resolve, 0))
   expect(forwarded[0]).not.toHaveProperty("origin")
   expect(forwarded[0]).not.toHaveProperty("frameId")
@@ -347,9 +353,11 @@ test("content bridge excludes the OneWarden origin when first-run environment st
   }
   globalWithExtensionContext.addEventListener = (_type, listener) => {
     listeners.add(listener)
+    flush()
   }
   globalWithExtensionContext.removeEventListener = (_type, listener) => {
     listeners.delete(listener)
+    flush()
   }
   globalWithExtensionContext.postMessage = (message) => {
     sentMessages.push(message)

@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { render } from "@solidjs/testing-library"
 import { CipherPasswordHistoryList } from "../../../src/web/ciphers/ui/CipherPasswordHistoryList.jsx"
@@ -17,12 +18,14 @@ describe("CipherPasswordHistory components", () => {
     const revealBtns = screen.getAllByLabelText("Show password")
     expect(revealBtns.length).toBe(2)
     revealBtns[0]?.click()
+    flush()
     expect(screen.getByText("SecretPasswordAlpha")).toBeDefined()
 
     // Test copy button
     const copyBtns = screen.getAllByLabelText("Copy past password")
     expect(copyBtns.length).toBe(2)
     copyBtns[0]?.click()
+    flush()
 
     screen.unmount()
   })

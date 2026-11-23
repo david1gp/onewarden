@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render, waitFor } from "@solidjs/testing-library"
 import { ExtensionPasskeyConsentApp } from "../../../src/extension/passkey-consent/ExtensionPasskeyConsentApp.jsx"
@@ -79,7 +80,9 @@ test("passkey consent view requests fresh verification before confirmation", asy
   expect(confirm.classList.contains("extension-primary-control")).toBe(true)
   expect(root.getByRole("button", { name: "Verify" }).classList.contains("extension-primary-control")).toBe(true)
   fireEvent.input(password, { target: { value: "correct" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Verify" }))
+  flush()
   await waitFor(() => expect(root.getByText("Example login")).toBeDefined())
   const credentialList = root.getByRole("listbox", { name: "Passkey credentials" })
   const selectedCredential = root.getByRole("option", { name: /Example login/ })

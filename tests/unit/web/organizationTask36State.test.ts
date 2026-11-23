@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { organizationWorkspaceStateCreate } from "../../../src/web/organizations/ui/organizationWorkspaceStateCreate.js"
 import { organizationGroupListStateCreate } from "../../../src/web/organizations/ui/organizationGroupListStateCreate.js"
 import { organizationGroupDetailStateCreate } from "../../../src/web/organizations/ui/organizationGroupDetailStateCreate.js"
@@ -22,23 +22,31 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
       expect(state.domains().length).toBeGreaterThan(0)
       expect(state.sso()).not.toBeNull()
 
-      state.handleSelectTab("groups")
-      expect(state.activeTab()).toBe("groups")
+      return () => {
+        state.handleSelectTab("groups")
+        flush()
+        expect(state.activeTab()).toBe("groups")
 
-      state.handleSelectTab("policies")
-      expect(state.activeTab()).toBe("policies")
+        state.handleSelectTab("policies")
+        flush()
+        expect(state.activeTab()).toBe("policies")
 
-      state.handleSelectTab("events")
-      expect(state.activeTab()).toBe("events")
+        state.handleSelectTab("events")
+        flush()
+        expect(state.activeTab()).toBe("events")
 
-      state.handleSelectTab("domains")
-      expect(state.activeTab()).toBe("domains")
+        state.handleSelectTab("domains")
+        flush()
+        expect(state.activeTab()).toBe("domains")
 
-      state.handleSelectTab("sso")
-      expect(state.activeTab()).toBe("sso")
+        state.handleSelectTab("sso")
+        flush()
+        expect(state.activeTab()).toBe("sso")
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationGroupListState and Detail handle searching and selection", () => {
@@ -75,34 +83,39 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
       })
 
       expect(listState.filteredGroups()).toHaveLength(2)
-      listState.handleSearchChange("eng")
-      expect(listState.filteredGroups()).toHaveLength(1)
-      expect(listState.filteredGroups()[0]?.name).toBe("Engineering")
+      return () => {
+        listState.handleSearchChange("eng")
+        flush()
+        expect(listState.filteredGroups()).toHaveLength(1)
+        expect(listState.filteredGroups()[0]?.name).toBe("Engineering")
 
-      const members = [{ accessAll: false, email: "u1@example.com", id: "u1", name: "User One", status: 2, type: 2 }]
-      const collections = [{ id: "c1", name: "Col 1", organizationId: "org-1" }]
+        const members = [{ accessAll: false, email: "u1@example.com", id: "u1", name: "User One", status: 2, type: 2 }]
+        const collections = [{ id: "c1", name: "Col 1", organizationId: "org-1" }]
 
-      let editCalled = false
+        let editCalled = false
 
-      const detailState = organizationGroupDetailStateCreate({
-        collections: () => collections,
-        group: () => groups[0] ?? null,
-        members: () => members,
-        onDelete: () => {},
-        onEdit: () => {
-          editCalled = true
-        },
-      })
+        const detailState = organizationGroupDetailStateCreate({
+          collections: () => collections,
+          group: () => groups[0] ?? null,
+          members: () => members,
+          onDelete: () => {},
+          onEdit: () => {
+            editCalled = true
+          },
+        })
 
-      expect(detailState.group()?.name).toBe("Engineering")
-      expect(detailState.assignedMembers()).toHaveLength(1)
-      expect(detailState.assignedMembers()[0]?.name).toBe("User One")
+        expect(detailState.group()?.name).toBe("Engineering")
+        expect(detailState.assignedMembers()).toHaveLength(1)
+        expect(detailState.assignedMembers()[0]?.name).toBe("User One")
 
-      detailState.handleEditClick()
-      expect(editCalled).toBe(true)
+        detailState.handleEditClick()
+        flush()
+        expect(editCalled).toBe(true)
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationGroupCreateDialogState validates and builds group payload", async () => {
@@ -121,24 +134,32 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
           },
         })
 
-        dialogState.handleNameInput({ target: { value: "Backend Team" } } as any)
-        dialogState.handleExternalIdInput({ target: { value: "EXT-GRP-1" } } as any)
-        dialogState.toggleMemberSelected("m1")
-        dialogState.toggleCollectionIncluded("col-1")
-        dialogState.updateCollectionPerm("col-1", "manage", true)
+        return () => {
+          dialogState.handleNameInput({ target: { value: "Backend Team" } } as any)
+          flush()
+          dialogState.handleExternalIdInput({ target: { value: "EXT-GRP-1" } } as any)
+          flush()
+          dialogState.toggleMemberSelected("m1")
+          flush()
+          dialogState.toggleCollectionIncluded("col-1")
+          flush()
+          dialogState.updateCollectionPerm("col-1", "manage", true)
+          flush()
 
-        void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
-          expect(createdInput).not.toBeNull()
-          expect(createdInput.name).toBe("Backend Team")
-          expect(createdInput.externalId).toBe("EXT-GRP-1")
-          expect(createdInput.users).toEqual(["m1"])
-          expect(createdInput.collections).toEqual([
-            { hidePasswords: false, id: "col-1", manage: true, readOnly: false },
-          ])
-          dispose()
-          resolve()
-        })
-      })
+          void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
+            expect(createdInput).not.toBeNull()
+            expect(createdInput.name).toBe("Backend Team")
+            expect(createdInput.externalId).toBe("EXT-GRP-1")
+            expect(createdInput.users).toEqual(["m1"])
+            expect(createdInput.collections).toEqual([
+              { hidePasswords: false, id: "col-1", manage: true, readOnly: false },
+            ])
+            dispose()
+            flush()
+            resolve()
+          })
+        }
+      })()
     })
   })
 
@@ -164,6 +185,7 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
 
         expect(listState.filteredPolicies()).toHaveLength(2)
         void listState.handleToggle(policies[0]!)
+        flush()
         expect(toggledPolicy?.en).toBe(false)
 
         const dialogState = organizationPolicyEditDialogStateCreate({
@@ -177,17 +199,23 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
         })
 
         expect(dialogState.policyName()).toBe("Master Password Requirements")
-        dialogState.handleEnabledToggle(true)
-        dialogState.handleMinLengthChange({ target: { value: "16" } } as any)
+        return () => {
+          flush()
+          dialogState.handleEnabledToggle(true)
+          flush()
+          dialogState.handleMinLengthChange({ target: { value: "16" } } as any)
+          flush()
 
-        void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
-          expect(savedPolicyInput).not.toBeNull()
-          expect(savedPolicyInput.enabled).toBe(true)
-          expect(savedPolicyInput.data.minLength).toBe(16)
-          dispose()
-          resolve()
-        })
-      })
+          void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
+            expect(savedPolicyInput).not.toBeNull()
+            expect(savedPolicyInput.enabled).toBe(true)
+            expect(savedPolicyInput.data.minLength).toBe(16)
+            dispose()
+            flush()
+            resolve()
+          })
+        }
+      })()
     })
   })
 
@@ -244,11 +272,15 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
       expect(state.resolveMemberName("usr-1")).toBe("Alice")
       expect(state.resolveDeviceName(14)).toBe("Web Vault")
 
-      state.handleSearchChange("127.0.0.1")
-      expect(state.filteredEvents()).toHaveLength(1)
+      return () => {
+        state.handleSearchChange("127.0.0.1")
+        flush()
+        expect(state.filteredEvents()).toHaveLength(1)
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationDomainListState and DomainCreateDialog manage domain verification", async () => {
@@ -286,10 +318,6 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
           },
         })
 
-        expect(listState.domains()).toHaveLength(2)
-        void listState.handleVerify(domains[1]!)
-        expect(verifiedDomainId).toBe("d2")
-
         const createDialogState = organizationDomainCreateDialogStateCreate({
           isOpen: () => true,
           onClose: () => {},
@@ -299,13 +327,22 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
           },
         })
 
-        createDialogState.handleDomainNameInput({ target: { value: "example.org" } } as any)
-        void createDialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
-          expect(createdDomainName).toBe("example.org")
-          dispose()
-          resolve()
-        })
-      })
+        return () => {
+          flush()
+          expect(listState.domains()).toHaveLength(2)
+          void listState.handleVerify(domains[1]!)
+          flush()
+          expect(verifiedDomainId).toBe("d2")
+          createDialogState.handleDomainNameInput({ target: { value: "example.org" } } as any)
+          flush()
+          void createDialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
+            expect(createdDomainName).toBe("example.org")
+            dispose()
+            flush()
+            resolve()
+          })
+        }
+      })()
     })
   })
 
@@ -333,19 +370,25 @@ describe("Task 36 Organization Features - Sibling State Creators", () => {
         expect(state.clientId()).toBe("client-123")
         expect(state.urls()?.CallbackPath).toBe("https://vault.example.com/oidc-signin")
 
-        state.handleIdentifierInput({ target: { value: "acme-corp-updated" } } as any)
-        state.handleClientSecretInput({ target: { value: "secret-xyz" } } as any)
+        return () => {
+          flush()
+          state.handleIdentifierInput({ target: { value: "acme-corp-updated" } } as any)
+          flush()
+          state.handleClientSecretInput({ target: { value: "secret-xyz" } } as any)
+          flush()
 
-        void state.handleSubmit({ preventDefault: () => {} } as any).then(() => {
-          expect(savedSsoInput).not.toBeNull()
-          expect(savedSsoInput.enabled).toBe(true)
-          expect(savedSsoInput.identifier).toBe("acme-corp-updated")
-          expect(savedSsoInput.data.ClientId).toBe("client-123")
-          expect(savedSsoInput.data.ClientSecret).toBe("secret-xyz")
-          dispose()
-          resolve()
-        })
-      })
+          void state.handleSubmit({ preventDefault: () => {} } as any).then(() => {
+            expect(savedSsoInput).not.toBeNull()
+            expect(savedSsoInput.enabled).toBe(true)
+            expect(savedSsoInput.identifier).toBe("acme-corp-updated")
+            expect(savedSsoInput.data.ClientId).toBe("client-123")
+            expect(savedSsoInput.data.ClientSecret).toBe("secret-xyz")
+            dispose()
+            flush()
+            resolve()
+          })
+        }
+      })()
     })
   })
 })

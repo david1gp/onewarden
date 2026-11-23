@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
@@ -28,6 +29,7 @@ test("AdminShell provides the shared titled, icon-led section composition", () =
     expect(usersButton.querySelector("svg")).toBeDefined()
 
     fireEvent.click(usersButton)
+    flush()
 
     expect(activeSection.get()).toBe("users")
     expect(usersButton.getAttribute("aria-current")).toBe("page")

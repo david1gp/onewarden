@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { bitwardenCipherStringEncrypt } from "../../../src/shared/crypto/bitwardenCipherStringEncrypt.js"
@@ -49,6 +50,7 @@ test("import tab explains additive import and distinct file password", () => {
   expect(container.textContent).toContain("Master Password (only needed while the vault is locked)")
 
   fireEvent.click(buttonFind(container, "Bitwarden CSV (.csv)"))
+  flush()
   expect(container.textContent).toContain("only carries logins and secure notes")
   expect(container.querySelector("#import-file-password")).toBeNull()
 
@@ -59,6 +61,7 @@ test("export tab offers every personal format with confirmation and loss warning
   const { container, unmount } = render(() => <VaultImportExportCard session={sessionCreate()} />)
 
   fireEvent.click(buttonFind(container, "Export Vault"))
+  flush()
 
   expect(container.textContent).toContain("Unencrypted JSON (.json)")
   expect(container.textContent).toContain("Unencrypted CSV (.csv)")
@@ -68,22 +71,27 @@ test("export tab offers every personal format with confirmation and loss warning
   expect(container.textContent).toContain("not encrypted and contains your passwords")
 
   fireEvent.click(buttonFind(container, "Unencrypted CSV (.csv)"))
+  flush()
   expect(container.textContent).toContain("CSV is also lossy")
 
   fireEvent.click(buttonFind(container, "Password-protected JSON (.json)"))
+  flush()
   expect(container.textContent).toContain("Confirm File Password")
   expect(container.textContent).not.toContain("not encrypted and contains your passwords")
 
   const password = container.querySelector("#export-file-password") as HTMLInputElement
   const confirm = container.querySelector("#export-file-password-confirm") as HTMLInputElement
   fireEvent.input(password, { target: { value: "file-secret" } })
+  flush()
   fireEvent.input(confirm, { target: { value: "mismatch" } })
+  flush()
   expect(container.textContent).toContain("do not match")
 
   const submitFind = () => container.querySelector("form button[type=submit]") as HTMLButtonElement
   expect(submitFind().disabled).toBe(true)
 
   fireEvent.input(confirm, { target: { value: "file-secret" } })
+  flush()
   expect(submitFind().disabled).toBe(false)
 
   unmount()
@@ -93,7 +101,9 @@ test("account-restricted export explains account binding without a plaintext war
   const { container, unmount } = render(() => <VaultImportExportCard session={sessionCreate()} />)
 
   fireEvent.click(buttonFind(container, "Export Vault"))
+  flush()
   fireEvent.click(buttonFind(container, "Account-restricted JSON (.json)"))
+  flush()
 
   expect(container.textContent).toContain("bound to this account")
   expect(container.textContent).toContain("not portable")
@@ -108,7 +118,9 @@ test("zip export warns about plaintext attachments and hides the clipboard actio
   const { container, unmount } = render(() => <VaultImportExportCard session={sessionCreate()} />)
 
   fireEvent.click(buttonFind(container, "Export Vault"))
+  flush()
   fireEvent.click(buttonFind(container, "JSON with attachments (.zip)"))
+  flush()
 
   expect(container.textContent).toContain("decrypted file next to the JSON export")
   expect(container.textContent).toContain("skipped")
@@ -130,6 +142,7 @@ test("import scope switching exposes organization selection and hides personal p
   expect(container.querySelector("#import-master-password")).not.toBeNull()
 
   fireEvent.click(buttonFind(container, "An Organization"))
+  flush()
   await Promise.resolve()
   await Promise.resolve()
   await Promise.resolve()
@@ -152,7 +165,9 @@ test("export scope switching restricts organization formats and labels the selec
   ))
 
   fireEvent.click(buttonFind(container, "Export Vault"))
+  flush()
   fireEvent.click(buttonFind(container, "An Organization"))
+  flush()
   await Promise.resolve()
   await Promise.resolve()
   await Promise.resolve()
@@ -183,6 +198,7 @@ test("import state reports validation errors and structured counts", async () =>
   expect(state.canSubmitImport()).toBe(false)
 
   state.setImportContent("{}")
+  flush()
   expect(state.importValidationMessage()).toBeNull()
   expect(state.canSubmitImport()).toBe(true)
 
@@ -199,18 +215,22 @@ test("export state rejects missing and mismatched file passwords", async () => {
   })
 
   state.setExportFormat("json-encrypted")
+  flush()
   expect(state.canSubmitExport()).toBe(false)
 
   await state.handleExport(new Event("submit"))
   expect(errors.at(-1)).toContain("Enter a file password")
 
   state.setExportFilePassword("abc")
+  flush()
   state.setExportFilePasswordConfirm("abd")
+  flush()
   expect(state.exportPasswordMismatch()).toBe(true)
   await state.handleExport(new Event("submit"))
   expect(errors.at(-1)).toContain("do not match")
 
   state.setExportFilePasswordConfirm("abc")
+  flush()
   expect(state.exportPasswordMismatch()).toBe(false)
   expect(state.canSubmitExport()).toBe(true)
 })
@@ -255,12 +275,16 @@ test("switching to organization scope loads organizations and resets incompatibl
   })
 
   state.setExportFormat("json-encrypted")
+  flush()
   state.setExportFilePassword("file-secret")
+  flush()
   state.setExportFilePasswordConfirm("file-secret")
+  flush()
 
   state.setExportScope("organization")
-  await Promise.resolve()
-  await Promise.resolve()
+  flush()
+  await state.organizationsLoad()
+  flush()
 
   expect(state.exportScope()).toBe("organization")
   expect(state.exportFormat()).toBe("json-decrypted")
@@ -280,6 +304,7 @@ test("organization JSON export runs through the organization API and reports a s
   })
 
   state.setExportScope("organization")
+  flush()
   await state.organizationsLoad()
   expect(state.canSubmitExport()).toBe(true)
 
@@ -302,11 +327,14 @@ test("organization CSV import requires a selected organization and reports colle
   })
 
   state.setImportScope("organization")
+  flush()
   await state.organizationsLoad()
   state.setImportFormat("csv")
+  flush()
   state.setImportContent(
     "collections,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp\n",
   )
+  flush()
   expect(state.canSubmitImport()).toBe(false)
 
   await state.handleImport(new Event("submit"))
@@ -317,12 +345,15 @@ test("organization CSV import requires a selected organization and reports colle
     organizationApiClient: await organizationApiClientStubCreate(),
   })
   ready.setImportScope("organization")
+  flush()
   await ready.organizationsLoad()
   ready.setImportFormat("csv")
+  flush()
   ready.setImportContent(
     "collections,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp\n" +
       "Shared,0,login,Example,,,0,https://example.com,user,pass,\n",
   )
+  flush()
   await ready.handleImport(new Event("submit"))
   expect(ready.importValidationMessage()).toBeNull()
   expect(ready.importSummary()?.cipherCount).toBe(1)
@@ -355,6 +386,7 @@ test("zip export offers no clipboard action and personal formats stay available"
   expect(state.exportFormatOptions()).toContain("json-account-encrypted")
 
   state.setExportFormat("zip")
+  flush()
   expect(state.canCopyExport()).toBe(false)
   expect(state.lastExportData()).toBeNull()
 })

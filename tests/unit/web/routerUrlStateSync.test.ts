@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { adminDashboardViewStateCreate } from "../../../src/web/admin/ui/adminDashboardViewStateCreate.js"
 import { cipherDialogStateCreate } from "../../../src/web/ciphers/ui/cipherDialogStateCreate.js"
@@ -34,6 +34,7 @@ describe("router-backed URL state synchronization", () => {
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(replaced).toEqual(["/ciphers?keep=1&dialog=cipher#details"])
     dispose?.()
+    flush()
   })
 
   test("settings and admin state follow router location inputs and replace through callbacks", async () => {
@@ -65,19 +66,30 @@ describe("router-backed URL state synchronization", () => {
       expect(settings.currentTab()).toBe("security")
       expect(admin.currentTab()).toBe("organizations")
 
-      settings.setTab("email")
-      admin.setCurrentTab("tools")
-      expect(settingsReplaced).toEqual(["/settings?tab=email#settings"])
-      expect(adminReplaced).toEqual(["/admin-ui?tab=tools#admin"])
+      return () => {
+        try {
+          settings.setTab("email")
+          flush()
+          admin.setCurrentTab("tools")
+          flush()
+          expect(settingsReplaced).toEqual(["/settings?tab=email#settings"])
+          expect(adminReplaced).toEqual(["/admin-ui?tab=tools#admin"])
 
-      settingsSearch.set("?tab=devices")
-      adminSearch.set("?tab=diagnostics")
-    })
+          settingsSearch.set("?tab=devices")
+          flush()
+          adminSearch.set("?tab=diagnostics")
+          flush()
+        } finally {
+          rootDispose()
+        }
+      }
+    })()
 
     await Promise.resolve()
     expect(settings.currentTab()).toBe("devices")
     expect(admin.currentTab()).toBe("diagnostics")
     dispose()
+    flush()
   })
 
   test("organization state follows router location inputs and preserves replace URL values", async () => {
@@ -99,16 +111,26 @@ describe("router-backed URL state synchronization", () => {
       })
 
       expect(state.activeTab()).toBe("members")
-      search.set("?tab=collections&keep=1")
-    })
+      return () => {
+        try {
+          search.set("?tab=collections&keep=1")
+          flush()
+        } finally {
+          rootDispose()
+        }
+      }
+    })()
 
     await Promise.resolve()
     expect(state.activeTab()).toBe("collections")
     state.handleSelectTab("groups")
+    flush()
+    await Promise.resolve()
     expect(replaced).toEqual([
       "/organizations?tab=groups&keep=1&orgId=org-acme-corp-001&groupId=grp-engineering-001#organization",
     ])
     dispose()
+    flush()
   })
 
   test("vault URL synchronization delegates debounced replace navigation", async () => {

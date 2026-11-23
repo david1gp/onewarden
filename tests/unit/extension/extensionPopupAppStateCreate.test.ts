@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import type { Result } from "#result"
 import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"
 import {
@@ -19,10 +19,12 @@ const messageSend: ExtensionPopupAppOptions["messageSend"] = async <T = unknown>
 ): Promise<Result<T>> => resultCreate(extensionPopupViewModelCreate({ status: "loggedOut" })) as Result<T>
 
 function appStateRootCreate(storage: PopupStorage) {
-  return createRoot((dispose) => ({
+  const root = createRoot((dispose) => ({
     dispose,
     state: extensionPopupAppStateCreate({ messageSend, storage }),
   }))
+  flush()
+  return root
 }
 
 const preferencesStorage: Pick<PopupStorage, "generatorPreferencesLoad" | "generatorPreferencesSave"> = {
@@ -52,11 +54,13 @@ test("extensionPopupAppStateCreate hydrates the persisted content pane without w
 
   resolveLoad?.(resultCreate("generator"))
   await Promise.resolve()
+  flush()
 
   expect(root.state.popupPaneLoaded()).toBe(true)
   expect(root.state.popupPane()).toBe("generator")
   expect(saves).toEqual([])
   root.dispose()
+  flush()
 })
 
 test("extensionPopupAppStateCreate falls back to Vault when pane storage fails", async () => {
@@ -68,8 +72,10 @@ test("extensionPopupAppStateCreate falls back to Vault when pane storage fails",
   const root = appStateRootCreate(storage)
 
   await Promise.resolve()
+  flush()
 
   expect(root.state.popupPaneLoaded()).toBe(true)
   expect(root.state.popupPane()).toBe("vault")
   root.dispose()
+  flush()
 })

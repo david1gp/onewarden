@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -95,6 +96,7 @@ test("checked-in upstream route manifest has a valid, unique route inventory", (
     const aliasKey = [...alias.routeIds].sort().join("|")
     expect(aliasKeys.has(aliasKey)).toBe(false)
     aliasKeys.add(aliasKey)
+    flush()
 
     if (alias.kind === "legacy") {
       const canonicalRouteId = alias.canonicalRouteId
@@ -185,6 +187,7 @@ test("manifest aliases preserve explicit legacy aliases and every route collisio
   for (const route of manifest.routes) {
     const key = `${route.method} ${route.path}`
     registrations.set(key, [...(registrations.get(key) ?? []), route.id])
+    flush()
   }
   const collisionGroups = [...registrations.values()]
     .filter((routeIds) => routeIds.length > 1)

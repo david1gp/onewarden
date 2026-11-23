@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
@@ -23,14 +24,17 @@ test("CipherCustomFieldsView preserves field reveal, badges, copy feedback, and 
 
   const revealButton = screen.getByRole("button", { name: "Show field value" })
   revealButton.click()
+  flush()
   expect(screen.getByText("secret")).toBeDefined()
   expect(screen.getByRole("button", { name: "Hide field value" })).toBeDefined()
 
   const copyButtons = screen.getAllByRole("button", { name: "Copy field value" })
   copyButtons[0]?.click()
+  flush()
   expect(screen.getByRole("button", { name: "Copied" })).toBeDefined()
   expect(screen.getAllByRole("button", { name: "Copy field value" })).toHaveLength(1)
   screen.getByRole("button", { name: "Copy field value" }).click()
+  flush()
   expect(screen.getByRole("button", { name: "Copied" })).toBeDefined()
   expect(screen.getAllByRole("button", { name: "Copy field value" })).toHaveLength(1)
 

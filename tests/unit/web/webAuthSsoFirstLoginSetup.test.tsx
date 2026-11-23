@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import type { BitwardenPasswordTokenResponse } from "../../../src/shared/api/bitwardenPasswordTokenResponseSchema.js"
@@ -151,16 +152,22 @@ describe("SSO first-login master password setup", () => {
     const submit = screen.getByText("Set Master Password")
 
     fireEvent.input(password, { target: { value: "short" } })
+    flush()
     fireEvent.input(confirm, { target: { value: "short" } })
+    flush()
     fireEvent.click(submit)
+    flush()
     await new Promise((r) => setTimeout(r, 10))
 
     expect(screen.getByText(/at least 8 characters long/i)).toBeDefined()
     expect(harness.requests.filter((r) => r.url.endsWith("/api/accounts/set-password"))).toHaveLength(0)
 
     fireEvent.input(password, { target: { value: "correct-horse" } })
+    flush()
     fireEvent.input(confirm, { target: { value: "different-horse" } })
+    flush()
     fireEvent.click(submit)
+    flush()
     await new Promise((r) => setTimeout(r, 10))
 
     expect(screen.getByText("Master passwords do not match.")).toBeDefined()
@@ -197,11 +204,15 @@ describe("SSO first-login master password setup", () => {
     await new Promise((r) => setTimeout(r, 15))
 
     fireEvent.input(screen.getByLabelText("Master Password *"), { target: { value: "correct-horse-battery" } })
+    flush()
     fireEvent.input(screen.getByLabelText("Confirm Master Password *"), {
       target: { value: "correct-horse-battery" },
     })
+    flush()
     fireEvent.input(screen.getByLabelText("Master Password Hint (Optional)"), { target: { value: "  my hint  " } })
+    flush()
     fireEvent.click(screen.getByText("Set Master Password"))
+    flush()
 
     await new Promise((r) => setTimeout(r, 2000))
     window.history.replaceState = originalReplaceState
@@ -279,7 +290,9 @@ describe("SSO first-login master password setup", () => {
     await new Promise((r) => setTimeout(r, 15))
 
     fireEvent.input(screen.getByLabelText("Master Password *"), { target: { value: "correct-horse-battery" } })
+    flush()
     fireEvent.click(screen.getByText("Cancel"))
+    flush()
     await new Promise((r) => setTimeout(r, 10))
 
     expect(harness.pendingSetupStorage.load(nowMs + 1000).data).toBeNull()
@@ -311,10 +324,13 @@ describe("SSO first-login master password setup", () => {
     await new Promise((r) => setTimeout(r, 15))
 
     fireEvent.input(screen.getByLabelText("Master Password *"), { target: { value: "correct-horse-battery" } })
+    flush()
     fireEvent.input(screen.getByLabelText("Confirm Master Password *"), {
       target: { value: "correct-horse-battery" },
     })
+    flush()
     fireEvent.click(screen.getByText("Set Master Password"))
+    flush()
     await new Promise((r) => setTimeout(r, 2000))
 
     expect(screen.getByText("SSO Authentication Failed")).toBeDefined()

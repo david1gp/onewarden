@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { vaultEntryDetailStateCreate } from "../../../src/web/demo/vaultEntryDetailStateCreate.js"
 import type { VaultItem } from "../../../src/web/demo/vaultItemSchema.js"
@@ -26,6 +27,7 @@ test("vaultEntryDetailStateCreate triggers clone handler with item id", () => {
   })
 
   state.handleClone()
+  flush()
   expect(clonedId).toBe("item-detail-test")
 })
 
@@ -39,17 +41,26 @@ test("vaultEntryDetailStateCreate manages trash confirmation dialog open state a
   })
 
   expect(state.isTrashDialogOpen()).toBe(false)
+  flush()
 
   state.openTrashDialog()
+  flush()
   expect(state.isTrashDialogOpen()).toBe(true)
+  flush()
 
   state.closeTrashDialog()
+  flush()
   expect(state.isTrashDialogOpen()).toBe(false)
+  flush()
 
   state.openTrashDialog()
+  flush()
   expect(state.isTrashDialogOpen()).toBe(true)
+  flush()
 
   state.confirmMoveToTrash()
+  flush()
   expect(state.isTrashDialogOpen()).toBe(false)
+  flush()
   expect(trashedId).toBe("item-detail-test")
 })

@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { afterEach, expect, test } from "bun:test"
 import { fireEvent, render, within } from "@solidjs/testing-library"
 import { ExtensionFullWindowView } from "../../../src/extension/fullwindow/ExtensionFullWindowView.jsx"
@@ -38,6 +39,7 @@ test("extension demo frames isolate popup and frame themes from siblings and the
   expect(siblingPreview.dataset.extensionTheme).toBe("dark")
 
   fireEvent.click(within(popupPreview).getByRole("button", { name: "Switch to dark theme" }))
+  flush()
   expect(popupPreview.dataset.extensionTheme).toBe("dark")
   expect(siblingPreview.dataset.extensionTheme).toBe("dark")
   expect(document.documentElement.classList.contains("dark")).toBe(true)
@@ -54,6 +56,7 @@ test("extension demo frames isolate popup and frame themes from siblings and the
   fireEvent.click(
     within(root.getByRole("group", { name: "Sibling fixture preview theme" })).getByRole("button", { name: "Light" }),
   )
+  flush()
   expect(siblingPreview.dataset.extensionTheme).toBe("light")
   expect(popupPreview.dataset.extensionTheme).toBe("dark")
   expect(popupThemeControls.dataset.extensionThemeSource).toBe("host")

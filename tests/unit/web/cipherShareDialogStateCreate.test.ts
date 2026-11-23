@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherItem } from "../../../src/web/ciphers/schemas/cipherItemSchema.js"
 import { cipherShareDialogStateCreate } from "../../../src/web/ciphers/ui/cipherShareDialogStateCreate.js"
@@ -32,13 +32,16 @@ test("cipherShareDialogStateCreate requires a collection when sharing", async ()
   if (!state) return
 
   state.organizationId.set("org-acme")
+  flush()
   state.collectionIds.set([])
+  flush()
   await state.handleShare()
 
   expect(shareCalls).toBe(0)
   expect(state.errorMessage()).toBe("At least one Collection ID is required.")
   expect(state.isSharing()).toBe(false)
   dispose?.()
+  flush()
 })
 
 test("cipherShareDialogStateCreate submits collection IDs and resets them when the item changes", async () => {
@@ -66,11 +69,15 @@ test("cipherShareDialogStateCreate submits collection IDs and resets them when t
   expect(state.collectionOptions()).toEqual(["col-engineering", "col-finance"])
   expect(state.collectionName("col-engineering")).toBe("Engineering")
   state.organizationId.set("org-acme")
+  flush()
   state.collectionIds.set(["col-finance"])
+  flush()
   await state.handleShare()
   expect(submissions).toEqual([["col-finance"]])
 
   item.set({ ...shareableItem, id: "second-item", collectionIds: ["col-engineering"] })
+  flush()
   expect(state.collectionIds.get()).toEqual(["col-engineering"])
   dispose?.()
+  flush()
 })

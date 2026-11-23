@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import type { Result } from "#result"
 import {
   type ExtensionFullWindowAppOptions,
@@ -21,10 +21,12 @@ const messageSend: ExtensionFullWindowAppOptions["messageSend"] = async <T = unk
 ): Promise<Result<T>> => resultCreate(extensionFullWindowViewModelCreate({ status: "loggedOut" })) as Result<T>
 
 function appStateRootCreate(storage: GeneratorPreferencesStorage) {
-  return createRoot((dispose) => ({
+  const root = createRoot((dispose) => ({
     dispose,
     state: extensionFullWindowAppStateCreate({ messageSend, storage }),
   }))
+  flush()
+  return root
 }
 
 test("extensionFullWindowAppStateCreate hydrates every preference without writing defaults first", async () => {
@@ -69,11 +71,13 @@ test("extensionFullWindowAppStateCreate hydrates every preference without writin
 
   resolveLoad?.(resultCreate(hydratedPreferences))
   await Promise.resolve()
+  flush()
 
   expect(root.state.generatorPreferencesLoaded()).toBe(true)
   expect(root.state.generatorPreferences()).toEqual(hydratedPreferences)
   expect(saves).toEqual([])
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate falls back to defaults and remains usable when storage fails", async () => {
@@ -88,6 +92,7 @@ test("extensionFullWindowAppStateCreate falls back to defaults and remains usabl
   const root = appStateRootCreate(storage)
 
   await Promise.resolve()
+  flush()
   expect(root.state.generatorPreferencesLoaded()).toBe(true)
   expect(root.state.generatorPreferences()).toEqual(extensionGeneratorPreferencesDefault)
   expect(saves).toEqual([])
@@ -98,10 +103,12 @@ test("extensionFullWindowAppStateCreate falls back to defaults and remains usabl
   }
   expect(() => root.state.onGeneratorPreferencesChange(updatedPreferences)).not.toThrow()
   await Promise.resolve()
+  flush()
 
   expect(root.state.generatorPreferences()).toEqual(updatedPreferences)
   expect(saves).toEqual([updatedPreferences])
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate keeps the latest preference save ordered during rapid changes", async () => {
@@ -136,10 +143,14 @@ test("extensionFullWindowAppStateCreate keeps the latest preference save ordered
   }
   const root = appStateRootCreate(storage)
   await Promise.resolve()
+  flush()
 
   root.state.onGeneratorPreferencesChange(firstPreferences)
+  flush()
   root.state.onGeneratorPreferencesChange(secondPreferences)
+  flush()
   await Promise.resolve()
+  flush()
 
   expect(pendingSaves.map(({ preferences }) => preferences)).toEqual([firstPreferences])
 
@@ -151,6 +162,7 @@ test("extensionFullWindowAppStateCreate keeps the latest preference save ordered
   await new Promise((resolve) => setTimeout(resolve, 0))
   expect(persistedPreferences).toEqual(secondPreferences)
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate does not overwrite a preference changed during hydration", async () => {
@@ -176,12 +188,15 @@ test("extensionFullWindowAppStateCreate does not overwrite a preference changed 
   const root = appStateRootCreate(storage)
 
   root.state.onGeneratorPreferencesChange(changedPreferences)
+  flush()
   resolveLoad?.(resultCreate(hydratedPreferences))
   await Promise.resolve()
+  flush()
 
   expect(root.state.generatorPreferences()).toEqual(changedPreferences)
   expect(root.state.generatorPreferencesLoaded()).toBe(true)
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate hydrates and saves vault sorting without overwriting a change during hydration", async () => {
@@ -206,14 +221,18 @@ test("extensionFullWindowAppStateCreate hydrates and saves vault sorting without
   expect(root.state.vaultSortLoaded()).toBe(false)
   expect(root.state.vaultSort()).toBe("name-az")
   root.state.onVaultSortChange(changedSort)
+  flush()
   resolveLoad?.(resultCreate(hydratedSort))
   await Promise.resolve()
+  flush()
   await Promise.resolve()
+  flush()
 
   expect(root.state.vaultSort()).toBe(changedSort)
   expect(root.state.vaultSortLoaded()).toBe(true)
   expect(saves).toEqual([changedSort])
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate hydrates every persisted vault sort without writing defaults", async () => {
@@ -230,6 +249,7 @@ test("extensionFullWindowAppStateCreate hydrates every persisted vault sort with
     expect(root.state.vaultSort()).toBe(sort)
     expect(root.state.vaultSortLoaded()).toBe(true)
     root.dispose()
+    flush()
   }
 })
 
@@ -251,6 +271,7 @@ test("extensionFullWindowAppStateCreate falls back to Name A–Z when vault sort
   expect(root.state.vaultSortLoaded()).toBe(true)
   expect(saves).toEqual([])
   root.dispose()
+  flush()
 })
 
 test("extensionFullWindowAppStateCreate keeps rapid vault sort saves ordered", async () => {
@@ -278,8 +299,11 @@ test("extensionFullWindowAppStateCreate keeps rapid vault sort saves ordered", a
   await new Promise((resolve) => setTimeout(resolve, 0))
 
   root.state.onVaultSortChange("created-oldest")
+  flush()
   root.state.onVaultSortChange("updated-newest")
+  flush()
   await Promise.resolve()
+  flush()
   expect(pendingSaves.map(({ sort }) => sort)).toEqual(["created-oldest"])
 
   pendingSaves[0]?.resolve(resultCreate(undefined))
@@ -291,4 +315,5 @@ test("extensionFullWindowAppStateCreate keeps rapid vault sort saves ordered", a
   expect(root.state.vaultSort()).toBe("updated-newest")
   expect(persistedSort).toBe("updated-newest")
   root.dispose()
+  flush()
 })

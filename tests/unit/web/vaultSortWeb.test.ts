@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
-import { createComponent } from "solid-js"
+import { createComponent, flush } from "solid-js"
 import { vaultSortDefault } from "../../../src/shared/vault/vaultSortDefault.js"
 import { vaultSortOptions } from "../../../src/shared/vault/vaultSortOptions.js"
 import { VaultWorkspace } from "../../../src/web/demo/VaultWorkspace.jsx"
@@ -135,11 +135,13 @@ test("vaultWorkspaceStateCreate initializes with persisted sort and applies sort
   expect(state.filteredItems().map((i) => i.id)).toEqual(["item-3", "item-2", "item-1"])
 
   state.selectSort("name-az")
+  flush()
   expect(state.selectedSort()).toBe("name-az")
   expect(state.filteredItems().map((i) => i.id)).toEqual(["item-1", "item-2", "item-3"])
 
   // Changing to invalid sort ignores mutation
   state.selectSort("unknown-sort")
+  flush()
   expect(state.selectedSort()).toBe("name-az")
 
   await new Promise((resolve) => setTimeout(resolve, 200))
@@ -174,6 +176,7 @@ test("vaultSortStorageSave ignores stale idle callbacks after rapid changes", as
   } finally {
     if (originalRequestIdleCallback === undefined) {
       Reflect.deleteProperty(globalThis, "requestIdleCallback")
+      flush()
     } else {
       Object.defineProperty(globalThis, "requestIdleCallback", {
         configurable: true,
@@ -203,6 +206,7 @@ test("vaultEntryListStateCreate exposes sort options, labels, and handles sort s
   expect(state.sortSignal.get()).toBe("name-az")
 
   state.sortSignal.set("created-newest")
+  flush()
   expect(state.sortSignal.get()).toBe("created-newest")
 })
 
@@ -230,6 +234,7 @@ test("VaultWorkspace exposes and applies all six sort options through its contro
   expect([...sortSelect.options].map((option) => option.value)).toEqual(vaultSortOptions.map((option) => option.value))
   for (const [sort, expectedNames] of sortCases) {
     fireEvent.change(sortSelect, { target: { value: sort } })
+    flush()
     expect(sortSelect.value).toBe(sort)
     expect(itemNames()).toEqual(expectedNames)
   }

@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render, waitFor } from "@solidjs/testing-library"
 import * as v from "valibot"
@@ -101,16 +102,24 @@ test("task14 full-window logged-out registration validates and transitions to ve
   expect(accountButtons.filter((button) => button.classList.contains("extension-selected-control")).length).toBe(2)
 
   fireEvent.input(root.getByLabelText("Email address"), { target: { value: "new@example.com" } })
+  flush()
   fireEvent.input(root.getByLabelText("Master password"), { target: { value: "long-password" } })
+  flush()
   fireEvent.input(root.getByLabelText("Confirm master password"), { target: { value: "different-password" } })
+  flush()
   fireEvent.click(root.getAllByRole("button", { name: "Create account" }).at(-1) as HTMLButtonElement)
+  flush()
   expect(root.getByRole("alert").textContent).toContain("do not match")
 
   fireEvent.input(root.getByLabelText("Confirm master password"), { target: { value: "long-password" } })
+  flush()
   fireEvent.click(root.getAllByRole("button", { name: "Create account" }).at(-1) as HTMLButtonElement)
+  flush()
 
-  await waitFor(() => expect(requests).toEqual([{ email: "new@example.com", masterPassword: "long-password" }]))
-  expect(root.getByRole("status").textContent).toContain("Account created")
+  await waitFor(() => {
+    expect(requests).toEqual([{ email: "new@example.com", masterPassword: "long-password" }])
+    expect(root.getByRole("status").textContent).toContain("Account created")
+  })
   expect(root.getByRole("button", { name: "Send verification email" })).toBeDefined()
   expect(root.queryByLabelText("Master password")).toBeNull()
   root.unmount()

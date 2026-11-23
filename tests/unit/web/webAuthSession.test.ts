@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { webAuthApiClientCreate } from "../../../src/web/auth/model/webAuthApiClientCreate.js"
 import { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
@@ -86,6 +87,7 @@ test("webAuthSession handles login, lock, unlock, and logout lifecycle", async (
 
   // Lock
   sessionManager.lock()
+  flush()
   expect(sessionManager.status()).toBe("locked")
   expect(sessionManager.isLocked()).toBe(true)
   expect(sessionManager.getUserKey()).toBeNull()
@@ -99,12 +101,14 @@ test("webAuthSession handles login, lock, unlock, and logout lifecycle", async (
 
   // Lock again & attempt unlock with wrong password
   sessionManager.lock()
+  flush()
   const wrongUnlockResult = await sessionManager.unlock("wrongPassword")
   expect(wrongUnlockResult.success).toBe(false)
   expect(sessionManager.status()).toBe("locked")
 
   // Logout
   sessionManager.logout()
+  flush()
   expect(sessionManager.status()).toBe("unauthenticated")
   expect(sessionManager.session()).toBeNull()
 })
@@ -277,7 +281,9 @@ test("webAuthSession coalesces concurrent refreshes for the same session", async
   const sessionManager = webAuthSessionCreate({ storage, apiClient })
 
   const firstRestore = sessionManager.restore()
+  flush()
   const secondRestore = sessionManager.restore()
+  flush()
 
   expect(refreshCalls).toBe(1)
   refreshResolve(
@@ -366,8 +372,10 @@ test("webAuthSession does not overwrite a newer persisted session after refresh"
   const sessionManager = webAuthSessionCreate({ storage, apiClient })
 
   const restorePromise = sessionManager.restore()
+  flush()
   const newerSession = { ...storedSession, accessToken: "new-access-token", refreshToken: "new-refresh-token" }
   storageValues.set("onewarden_web_auth_session", JSON.stringify(newerSession))
+  flush()
   refreshResolve(
     new Response(
       JSON.stringify({
@@ -417,6 +425,7 @@ test("webAuthSession does not invalidate a newer session after a rejected refres
   const sessionManager = webAuthSessionCreate({ storage, apiClient })
 
   const restorePromise = sessionManager.restore()
+  flush()
   const acceptResult = sessionManager.sessionHandoffAccept(
     {
       operation: "create",

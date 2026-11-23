@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { vaultDemoStoreCreate } from "../../../src/web/demo/vaultDemoStoreCreate.js"
 import type { VaultItem } from "../../../src/web/demo/vaultItemSchema.js"
@@ -38,6 +39,7 @@ test("vault demo store saves new personal item and persists across store reload"
   }
 
   const result = store.saveItem(newItem)
+  flush()
   expect(result.success).toBe(true)
   if (!result.success) return
 
@@ -72,6 +74,7 @@ test("vault demo store requires at least one collection for organization items a
   }
 
   const invalidResult = store.saveItem(invalidOrgItem)
+  flush()
   expect(invalidResult.success).toBe(false)
 
   const validOrgItem: VaultItem = {
@@ -80,6 +83,7 @@ test("vault demo store requires at least one collection for organization items a
   }
 
   const validResult = store.saveItem(validOrgItem)
+  flush()
   expect(validResult.success).toBe(true)
   if (!validResult.success) return
 
@@ -102,6 +106,7 @@ test("vault demo store updates existing item fields and synchronizes favorite st
     title: "GitHub Enterprise (Updated)",
     username: "updated.admin@acme.internal",
   })
+  flush()
 
   expect(updatedResult.success).toBe(true)
   if (!updatedResult.success) return

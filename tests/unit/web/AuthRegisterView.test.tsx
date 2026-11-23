@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
 import { AuthRegisterView } from "../../../src/web/auth/ui/AuthRegisterView.jsx"
@@ -20,11 +21,15 @@ test("AuthRegisterView renders registration fields and validates matching passwo
   const confirmInput = screen.getByLabelText("Confirm Master Password *") as HTMLInputElement
 
   fireEvent.input(emailInput, { target: { value: "alice@example.com" } })
+  flush()
   fireEvent.input(passwordInput, { target: { value: "password123" } })
+  flush()
   fireEvent.input(confirmInput, { target: { value: "mismatch456" } })
+  flush()
 
   const submitButton = screen.getByRole("button", { name: "Create Account" })
   fireEvent.click(submitButton)
+  flush()
 
   const alert = screen.getByRole("alert")
   expect(alert.textContent).toBe("Master passwords do not match.")

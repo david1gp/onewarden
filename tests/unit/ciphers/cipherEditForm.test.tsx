@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { render } from "@solidjs/testing-library"
 import type { CipherFormData } from "../../../src/web/ciphers/schemas/cipherFormDataSchema.js"
@@ -27,21 +28,25 @@ describe("CipherEditForm component", () => {
     const nameInput = screen.getByPlaceholderText(/e\.g\. GitHub Account/i) as HTMLInputElement
     nameInput.value = "Stripe Dashboard"
     nameInput.dispatchEvent(new Event("input", { bubbles: true }))
+    flush()
 
     // Fill username
     const usernameInput = screen.getByPlaceholderText(/e\.g\. user@example\.com/i) as HTMLInputElement
     usernameInput.value = "stripe@company.com"
     usernameInput.dispatchEvent(new Event("input", { bubbles: true }))
+    flush()
 
     // Fill password
     const passwordInput = screen.getByPlaceholderText(/Enter password/i) as HTMLInputElement
     passwordInput.value = "MySecretPass99$"
     passwordInput.dispatchEvent(new Event("input", { bubbles: true }))
+    flush()
 
     // Submit form
     const saveButtons = screen.getAllByText("Save Item")
     expect(saveButtons.length).toBeGreaterThanOrEqual(1)
     saveButtons[0]!.click()
+    flush()
 
     expect(savedData).not.toBeNull()
     if (savedData) {
@@ -55,6 +60,7 @@ describe("CipherEditForm component", () => {
     const cancelBtns = screen.getAllByText("Cancel")
     expect(cancelBtns.length).toBeGreaterThanOrEqual(1)
     cancelBtns[0]!.click()
+    flush()
     expect(cancelCalled).toBe(true)
 
     screen.unmount()
@@ -126,6 +132,7 @@ describe("CipherEditForm component", () => {
     ))
 
     screen.getAllByText("Save Item")[0]!.click()
+    flush()
 
     expect(savedData).not.toBeNull()
     expect((savedData as CipherFormData | null)?.fido2Credentials).toEqual([fixtures.fido2Credential.plain])

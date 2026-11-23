@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
@@ -43,6 +44,7 @@ test("ExtensionPopupLoginCard uses semantic field icons and preserves password i
 
   const passwordButton = screen.getByRole("button", { name: "Copy Password of Example Mail" })
   fireEvent.click(passwordButton)
+  flush()
   expect(passwordButton.textContent).toBe("Password copied")
   expect(passwordButton.querySelector("path")?.getAttribute("d")).toBe(fieldIconPathGet("Password"))
   expect(

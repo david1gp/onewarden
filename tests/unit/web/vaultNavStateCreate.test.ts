@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultNavStateCreate } from "../../../src/web/demo/vaultNavStateCreate.js"
 import type { VaultItem } from "../../../src/web/vault/model/vaultItemSchema.js"
@@ -22,7 +22,7 @@ function testItemCreate(overrides: Partial<VaultItem>): VaultItem {
 }
 
 test("vault nav ownership counts react to active item changes and ignore legacy peer labels", () => {
-  createRoot(() => {
+  createRoot((dispose) => {
     const items = createSignalObject<readonly VaultItem[]>([
       testItemCreate({ id: "item-personal", vault: "Personal" }),
       testItemCreate({
@@ -60,8 +60,16 @@ test("vault nav ownership counts react to active item changes and ignore legacy 
 
     expect(state.vaultCounts()).toEqual({ personal: 1, organization: 2 })
 
-    items.set([...items.get(), testItemCreate({ id: "item-new-personal" })])
+    return () => {
+      try {
+        items.set([...items.get(), testItemCreate({ id: "item-new-personal" })])
+        flush()
 
-    expect(state.vaultCounts()).toEqual({ personal: 2, organization: 2 })
-  })
+        expect(state.vaultCounts()).toEqual({ personal: 2, organization: 2 })
+      } finally {
+        dispose()
+        flush()
+      }
+    }
+  })()
 })

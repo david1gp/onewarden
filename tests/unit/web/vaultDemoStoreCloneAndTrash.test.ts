@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { vaultDemoStoreCreate } from "../../../src/web/demo/vaultDemoStoreCreate.js"
 import type { VaultItem } from "../../../src/web/demo/vaultItemSchema.js"
@@ -20,6 +21,7 @@ test("vault demo store clones personal items with distinct ID, Clone prefix titl
   const store = vaultDemoStoreCreate({ storage, userId: "user-test" })
 
   const cloneResult = store.cloneItem("item-proton-mail")
+  flush()
   expect(cloneResult.success).toBe(true)
   if (!cloneResult.success) return
 
@@ -46,6 +48,7 @@ test("vault demo store clones organization items with distinct ID and valid coll
   const store = vaultDemoStoreCreate({ storage, userId: "user-test" })
 
   const cloneResult = store.cloneItem("item-github-enterprise")
+  flush()
   expect(cloneResult.success).toBe(true)
   if (!cloneResult.success) return
 
@@ -74,6 +77,7 @@ test("vault demo store moves items to trash: soft-deletes, hides active favorite
   expect(store.activeItems().some((item) => item.id === "item-proton-mail")).toBe(true)
 
   const trashResult = store.moveToTrash("item-proton-mail")
+  flush()
   expect(trashResult.success).toBe(true)
   if (!trashResult.success) return
 
@@ -105,6 +109,7 @@ test("vault demo store restores a personal favorite after a trash round-trip", (
   const store = vaultDemoStoreCreate({ storage, userId: "user-test" })
 
   const trashResult = store.moveToTrash("item-proton-mail")
+  flush()
   expect(trashResult.success).toBe(true)
   expect(store.deletedItems().find((item) => item.id === "item-proton-mail")?.favorite).toBe(false)
   expect(store.favoriteItemIds()).not.toContain("item-proton-mail")
@@ -112,6 +117,7 @@ test("vault demo store restores a personal favorite after a trash round-trip", (
 
   const reloaded = vaultDemoStoreCreate({ storage, userId: "user-test" })
   reloaded.restoreItem("item-proton-mail")
+  flush()
 
   const restored = reloaded.activeItems().find((item) => item.id === "item-proton-mail")
   expect(restored?.favorite).toBe(true)
@@ -147,12 +153,15 @@ test("vault demo store generates distinct readable IDs for add and clone at the 
   const store = vaultDemoStoreCreate({ storage, userId: "user-test", now: () => 1_725_000_000_000 })
 
   const firstResult = store.saveItem(personalItemCreate("First generated item"))
+  flush()
   const secondResult = store.saveItem(personalItemCreate("Second generated item"))
+  flush()
   expect(firstResult.success).toBe(true)
   expect(secondResult.success).toBe(true)
   if (!firstResult.success || !secondResult.success) return
 
   const cloneResult = store.cloneItem(firstResult.data.id)
+  flush()
   expect(cloneResult.success).toBe(true)
   if (!cloneResult.success) return
 
@@ -167,8 +176,10 @@ test("vault demo store returns error when cloning or trashing non-existent items
   const store = vaultDemoStoreCreate({ storage, userId: "user-test" })
 
   const cloneErr = store.cloneItem("item-does-not-exist")
+  flush()
   expect(cloneErr.success).toBe(false)
 
   const trashErr = store.moveToTrash("item-does-not-exist")
+  flush()
   expect(trashErr.success).toBe(false)
 })

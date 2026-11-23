@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { render } from "@solidjs/testing-library"
 import { within } from "@testing-library/dom"
@@ -67,26 +68,32 @@ describe("CipherDetailView component", () => {
 
     // Test copy action feedback
     screen.getByLabelText("Copy username").click()
+    flush()
     expect(screen.getByLabelText("Copied username")).toBeDefined()
     screen.getByLabelText("Copy password").click()
+    flush()
     expect(screen.getByLabelText("Copied password")).toBeDefined()
     screen.getByLabelText("Copy OTP").click()
+    flush()
     expect(screen.getByLabelText("Copied OTP")).toBeDefined()
 
     // Test show/hide password toggle
     const hideShowButton = screen.getByLabelText("Show password")
     expect(hideShowButton).toBeDefined()
     hideShowButton.click()
+    flush()
     expect(screen.getByText("SuperSecretPassword123!")).toBeDefined()
 
     // Test favorite action button
     const favButton = screen.getByLabelText("Remove from Favorites")
     favButton.click()
+    flush()
     expect(favoriteClicked).toBe(true)
 
     // Test edit action button
     const editBtn = screen.getByText("Edit")
     editBtn.click()
+    flush()
     expect(editClicked).toBe(true)
 
     screen.unmount()
@@ -134,6 +141,7 @@ describe("CipherDetailView component", () => {
     expect(notesHeading.parentElement?.classList.contains("flex")).toBe(true)
     expect(notesHeading.parentElement?.nextElementSibling?.tagName).toBe("PRE")
     screen.getByLabelText("Copy Notes").click()
+    flush()
     expect(screen.getByRole("button", { name: "Copy Notes" }).textContent).toContain("Copied")
 
     const contentGrid = Array.from(screen.container.querySelectorAll("div")).find(
@@ -173,16 +181,19 @@ describe("CipherDetailView component", () => {
     // Copy actions retain their keys, labels, feedback, and grouping.
     const cardholderCopy = screen.getByRole("button", { name: "Copy Cardholder Name" })
     cardholderCopy.click()
+    flush()
     expect(cardholderCopy.textContent).toContain("Copied")
 
     const cardNumberCopy = screen.getByRole("button", { name: "Copy Card Number" })
     const cardNumberReveal = screen.getByRole("button", { name: "Show card number" })
     expect(cardNumberReveal.parentElement).toBe(cardNumberCopy.parentElement)
     cardNumberCopy.click()
+    flush()
     expect(cardNumberCopy.textContent).toContain("Copied")
 
     // Toggle card number reveal
     cardNumberReveal.click()
+    flush()
     expect(screen.getByText("4242 4242 4242 8819")).toBeDefined()
 
     // Toggle CVV reveal
@@ -190,8 +201,10 @@ describe("CipherDetailView component", () => {
     const cvvCopy = screen.getByRole("button", { name: "Copy CVV" })
     expect(revealCvvBtn.parentElement).toBe(cvvCopy.parentElement)
     cvvCopy.click()
+    flush()
     expect(cvvCopy.textContent).toContain("Copied")
     revealCvvBtn.click()
+    flush()
     expect(screen.getByText("714")).toBeDefined()
 
     screen.unmount()
@@ -250,17 +263,20 @@ describe("CipherDetailView component", () => {
     ]) {
       const copyButton = screen.getByRole("button", { name: label })
       copyButton.click()
+      flush()
       expect(copyButton.textContent).toContain("Copied")
     }
 
     // Toggle SSN reveal
     const revealSsnBtn = screen.getByLabelText("Show SSN")
     revealSsnBtn.click()
+    flush()
     expect(screen.getByText("123-45-6789")).toBeDefined()
     expect(screen.getByLabelText("Hide SSN")).toBeDefined()
 
     // Toggle passport reveal, while the license remains copy-only.
     screen.getByLabelText("Show Passport").click()
+    flush()
     expect(screen.getByText("P981247")).toBeDefined()
     expect(screen.queryByLabelText("Show License")).toBeNull()
 
@@ -305,6 +321,7 @@ describe("CipherDetailView component", () => {
 
     const deleteBtn = screen.getByLabelText("Delete attachment server.cert")
     deleteBtn.click()
+    flush()
     expect(deletedAttId).toBe("att-1" as any)
 
     screen.unmount()
@@ -387,6 +404,7 @@ describe("CipherDetailView component", () => {
     expect(screen.getByText(/This cipher is in your Trash/)).toBeDefined()
     const restoreBtn = screen.getByText("Restore Cipher")
     restoreBtn.click()
+    flush()
     expect(restoreCalled).toBe(true)
 
     expect(screen.getByText("Delete Permanently")).toBeDefined()
@@ -421,11 +439,14 @@ describe("CipherDetailView component", () => {
 
     const cloneBtn = screen.getByTitle("Clone cipher item")
     cloneBtn.click()
+    flush()
     await Promise.resolve()
+    flush()
     expect(cloneCalled).toBe(true)
 
     const archiveBtn = screen.getByTitle("Archive cipher")
     archiveBtn.click()
+    flush()
     await Promise.resolve()
     expect(archiveCalled).toBe(true)
 
@@ -463,6 +484,7 @@ describe("CipherDetailView component", () => {
         item={selectedItem.get}
         onDelete={() => {
           selectedItem.set(nextItem)
+          flush()
           return deletePending
         }}
       />
@@ -470,10 +492,12 @@ describe("CipherDetailView component", () => {
 
     const body = within(document.body)
     screen.getByTitle("Move cipher to trash").click()
+    flush()
     await Promise.resolve()
     const dialog = body.getByRole("dialog", { name: "Move to Trash" })
     expect(dialog).toBeDefined()
     within(dialog).getByRole("button", { name: "Move to Trash" }).click()
+    flush()
     await Promise.resolve()
 
     expect(screen.getByText("Next Cipher")).toBeDefined()

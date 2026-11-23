@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { render } from "@solidjs/testing-library"
 import { describe, expect, test } from "bun:test"
 import { within } from "@testing-library/dom"
@@ -44,16 +45,20 @@ describe("CipherShareDialog and CipherDeleteDialog", () => {
     const orgInput = body.getByLabelText(/Organization ID/) as HTMLInputElement
     orgInput.value = "org-abc-123"
     orgInput.dispatchEvent(new Event("input", { bubbles: true }))
+    flush()
 
     const engineering = body.getByRole("option", { name: "Engineering" })
     const finance = body.getByRole("option", { name: "Finance" })
     expect(engineering.getAttribute("aria-selected")).toBe("false")
     engineering.click()
+    flush()
     finance.click()
+    flush()
     expect(engineering.getAttribute("aria-selected")).toBe("true")
 
     const submitBtn = body.getByText("Share Item")
     submitBtn.click()
+    flush()
     await Promise.resolve()
 
     expect(sharedOrg).toBe("org-abc-123" as any)
@@ -90,8 +95,10 @@ describe("CipherShareDialog and CipherDeleteDialog", () => {
     const orgInput = body.getByLabelText(/Organization ID/) as HTMLInputElement
     orgInput.value = "org-abc-123"
     orgInput.dispatchEvent(new Event("input", { bubbles: true }))
+    flush()
 
     body.getByRole("button", { name: "Share Item" }).click()
+    flush()
     await Promise.resolve()
 
     expect(body.getByText("At least one Collection ID is required.")).toBeDefined()
@@ -126,6 +133,7 @@ describe("CipherShareDialog and CipherDeleteDialog", () => {
     expect(body.getAllByText("Move to Trash").length).toBeGreaterThanOrEqual(1)
     const confirmBtn = body.getByRole("button", { name: "Move to Trash" })
     confirmBtn.click()
+    flush()
     expect(confirmCalled).toBe(true)
 
     screen.unmount()
@@ -158,6 +166,7 @@ describe("CipherShareDialog and CipherDeleteDialog", () => {
     expect(body.getAllByText("Delete Permanently").length).toBeGreaterThanOrEqual(1)
     const confirmBtn = body.getByRole("button", { name: "Delete Permanently" })
     confirmBtn.click()
+    flush()
     expect(confirmCalled).toBe(true)
 
     screen.unmount()

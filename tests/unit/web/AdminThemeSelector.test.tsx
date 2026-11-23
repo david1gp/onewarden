@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { themeSet } from "#ui/interactive/theme/themeSignal.js"
@@ -15,16 +16,19 @@ test("AdminThemeSelector persists explicit light, dark, and auto choices", () =>
     expect(lightButton.getAttribute("aria-pressed")).toBe("true")
 
     fireEvent.click(darkButton)
+    flush()
     expect(document.documentElement.classList.contains("dark")).toBe(true)
     expect(localStorage.getItem("theme")).toBe(themeVariant.dark)
     expect(darkButton.getAttribute("aria-pressed")).toBe("true")
 
     fireEvent.click(autoButton)
+    flush()
     expect(localStorage.getItem("theme")).toBe(themeVariant.os)
     expect(autoButton.getAttribute("aria-pressed")).toBe("true")
   } finally {
     rendered.unmount()
     themeSet(themeVariant.light, false)
+    flush()
     localStorage.removeItem("theme")
   }
 })

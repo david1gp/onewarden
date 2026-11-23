@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { cipherItemFromDemo } from "../../../src/web/ciphers/model/cipherItemFromDemo.js"
 import { webCipherPresentationAdapterCreate } from "../../../src/web/ciphers/actions/webCipherPresentationAdapterCreate.js"
@@ -19,6 +20,7 @@ test("vault workspace hides detail when vault, category, folder, or search filte
 
     expect(state.selectedItem()?.id).toBe(selectedItemId)
     applyFilter(state)
+    flush()
     expect(state.filteredItems().some((item) => item.id === selectedItemId)).toBe(false)
     expect(state.selectedItem()).toBeNull()
   }
@@ -28,6 +30,7 @@ test("vault workspace keeps detail when the selection remains in the filtered li
   const state = vaultWorkspaceStateCreate({ defaultSelectedId: selectedItemId })
 
   state.selectVault("organization")
+  flush()
 
   expect(state.filteredItems().some((item) => item.id === selectedItemId)).toBe(true)
   expect(state.selectedItem()?.id).toBe(selectedItemId)
@@ -68,11 +71,15 @@ test("vault workspace favorites contain only eligible personal items and remain 
   })
 
   state.toggleFavorite("personal-saved")
+  flush()
   state.selectCategory("favorites")
+  flush()
   expect(state.filteredItems().map((item) => item.id)).toEqual(["personal-favorite", "personal-saved"])
 
   state.resetFilter()
+  flush()
   state.selectCategory("favorites")
+  flush()
   expect(state.filteredItems().map((item) => item.id)).toEqual(["personal-favorite", "personal-saved"])
 })
 
@@ -91,11 +98,14 @@ test("vault workspace resetFilter resets all active filters", () => {
   const state = vaultWorkspaceStateCreate({ defaultSelectedId: selectedItemId })
 
   state.selectVault("personal")
+  flush()
   state.setSearchQuery("test")
+  flush()
   expect(state.selectedVault()).toBe("personal")
   expect(state.searchQuery()).toBe("test")
 
   state.resetFilter()
+  flush()
   expect(state.selectedVault()).toBe("all")
   expect(state.selectedCategory()).toBe("all")
   expect(state.selectedFolder()).toBeNull()
@@ -109,6 +119,7 @@ test("vault workspace toggles favorite on items", () => {
   const initialFav = state.items().find((item) => item.id === favoriteId)?.favorite
 
   state.toggleFavorite(favoriteId)
+  flush()
   const updatedFav = state.items().find((item) => item.id === favoriteId)?.favorite
   expect(updatedFav).toBe(!initialFav)
 })
@@ -125,11 +136,13 @@ test("vault workspace moves selection to the current-list replacement after demo
 
   const cloneState = vaultWorkspaceStateCreate({ initialItems: activeItems, defaultSelectedId: "action-source" })
   cloneState.cloneItem("action-source")
+  flush()
   expect(cloneState.selectedItem()?.title).toBe("Clone - Action source")
   expect(cloneState.activeMobileTab()).toBe("detail")
 
   const trashState = vaultWorkspaceStateCreate({ initialItems: activeItems, defaultSelectedId: "action-source" })
   trashState.moveToTrash("action-source")
+  flush()
   expect(trashState.selectedItem()?.id).toBe("action-next")
   expect(trashState.activeMobileTab()).toBe("list")
 
@@ -139,6 +152,7 @@ test("vault workspace moves selection to the current-list replacement after demo
     defaultSelectedId: "trash-source",
   })
   restoreState.restoreItem("trash-source")
+  flush()
   expect(restoreState.selectedItem()?.id).toBe("trash-next")
 
   const deleteState = vaultWorkspaceStateCreate({
@@ -147,6 +161,7 @@ test("vault workspace moves selection to the current-list replacement after demo
     defaultSelectedId: "trash-source",
   })
   deleteState.permanentlyDeleteItem("trash-source")
+  flush()
   expect(deleteState.selectedItem()?.id).toBe("trash-next")
 })
 
@@ -164,6 +179,7 @@ test("api-backed injected workspace propagates cipher mutations to its item owne
   const saved = cipherItemFromDemo(alignedItemCreate({ id: "saved-item", title: "Saved item" }))
 
   state.handleCipherSaved(saved)
+  flush()
   expect(state.items().map((item) => item.id)).toEqual(["saved-item", "existing-item"])
   expect(items.map((item) => item.id)).toEqual(["saved-item", "existing-item"])
 

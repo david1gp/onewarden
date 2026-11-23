@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
 import { AuthLoginView } from "../../../src/web/auth/ui/AuthLoginView.jsx"
@@ -28,6 +29,7 @@ test("AuthLoginView renders accessible form, accepts inputs, and toggles passwor
 
   const toggleButton = screen.getByLabelText("Show master password")
   fireEvent.click(toggleButton)
+  flush()
   expect(passwordInput.type).toBe("text")
 
   const rememberLabel = screen.getByText("Remember email")

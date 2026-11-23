@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { mdiPlus } from "@adaptive-ds/mdi/mdiPlus.js"
 import { fireEvent, render } from "@solidjs/testing-library"
@@ -73,6 +74,7 @@ test("extensionPopupView offers login when logged out and hides lock control", (
   const login = root.getByRole("button", { name: "Log in" })
   expect(login.classList.contains("extension-primary-control")).toBe(true)
   fireEvent.click(login)
+  flush()
 
   expect(loginCalls).toBe(1)
   expect(root.queryByRole("button", { name: "Lock" })).toBeNull()
@@ -87,7 +89,9 @@ test("extensionPopupView unlocks with the typed master password and clears the f
 
   const input = root.getByLabelText("Master password") as HTMLInputElement
   fireEvent.input(input, { target: { value: "correct horse" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Unlock" }))
+  flush()
 
   expect(passwords).toEqual(["correct horse"])
   expect(input.value).toBe("")
@@ -100,6 +104,7 @@ test("extensionPopupView ignores an unlock attempt without a master password", (
   const root = popupRender({ status: "locked" }, { vaultUnlock: (value) => passwords.push(value) })
 
   fireEvent.click(root.getByRole("button", { name: "Unlock" }))
+  flush()
 
   expect(passwords).toEqual([])
 
@@ -115,6 +120,7 @@ test("extensionPopupView renders the error state with a retry that syncs", () =>
 
   expect(root.getByRole("alert").textContent).toContain("Server unreachable")
   fireEvent.click(root.getByRole("button", { name: "Retry" }))
+  flush()
 
   expect(syncCalls).toBe(1)
 
@@ -160,6 +166,7 @@ test("extensionPopupView filters logins by the search query", () => {
   })
 
   fireEvent.input(root.getByLabelText("Search logins"), { target: { value: "admin" } })
+  flush()
 
   expect(root.queryByLabelText("Example Mail")).toBeNull()
   expect(root.getByLabelText("Example Admin")).toBeDefined()
@@ -174,6 +181,7 @@ test("extensionPopupView explains an empty search result separately from an empt
 
   const filtered = popupRender({ status: "ready", hostname: "example.com", logins: [exampleLogin] })
   fireEvent.input(filtered.getByLabelText("Search logins"), { target: { value: "nothing matches" } })
+  flush()
   expect(filtered.getByText("No logins match your search.")).toBeDefined()
   filtered.unmount()
 })
@@ -186,6 +194,7 @@ test("extensionPopupView fills only the explicitly selected login", () => {
   )
 
   fireEvent.click(root.getByRole("button", { name: "Fill Example Admin" }))
+  flush()
 
   expect(filled).toEqual(["login-2"])
 
@@ -200,6 +209,7 @@ test("extensionPopupView edits only the explicitly selected login", () => {
   )
 
   fireEvent.click(root.getByRole("button", { name: "Edit Example Admin" }))
+  flush()
 
   expect(edited).toEqual(["login-2"])
 
@@ -228,6 +238,7 @@ test("extensionPopupView copies standard and custom fields without rendering sec
 
   for (const label of ["Username", "Password", "URI", "Notes", "API key"]) {
     fireEvent.click(root.getByRole("button", { name: `Copy ${label} of Example Mail` }))
+    flush()
   }
 
   expect(copied).toEqual(["username", "password", "uri", "notes", "custom:API key"])
@@ -244,6 +255,7 @@ test("extensionPopupView exposes only a generated TOTP-code copy action", () => 
   )
 
   fireEvent.click(root.getByRole("button", { name: "Copy TOTP code of Example Mail" }))
+  flush()
 
   expect(copied).toEqual(["login-1"])
   expect(root.container.textContent).not.toContain("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ")
@@ -294,15 +306,18 @@ test("extensionPopupView renders text tabs and an icon-only add action beside se
   expect(root.queryByRole("heading", { name: "Generator" })).toBeNull()
 
   fireEvent.click(root.getByRole("button", { name: "Generator" }))
+  flush()
   expect(root.getByRole("button", { name: "Generator" }).getAttribute("aria-current")).toBe("page")
   expect(root.getByRole("button", { name: "Vault" }).hasAttribute("aria-current")).toBe(false)
   expect(root.queryByRole("heading", { name: "Generator" })).toBeNull()
   expect(root.container.textContent).not.toContain("Generated securely on this device.")
   expect(root.queryByRole("button", { name: "Open full generator" })).toBeNull()
   fireEvent.click(root.getByRole("button", { name: "Settings" }))
+  flush()
   expect(root.getByRole("button", { name: "Settings" }).hasAttribute("aria-current")).toBe(false)
   expect(root.getByRole("button", { name: "Generator" }).getAttribute("aria-current")).toBe("page")
   fireEvent.click(root.getByRole("button", { name: "Vault" }))
+  flush()
   const addLogin = root.getByRole("button", { name: "Add login" })
   expect(addLogin.querySelector("path")?.getAttribute("d")).toBe(mdiPlus)
   expect(addLogin.textContent).toBe("")
@@ -313,6 +328,7 @@ test("extensionPopupView renders text tabs and an icon-only add action beside se
   for (const name of ["Sync", "Lock", "Log out", "Open full vault"])
     expect(root.queryByRole("button", { name })).toBeNull()
   fireEvent.click(addLogin)
+  flush()
 
   expect(calls).toEqual(["settings", "add"])
 
@@ -333,10 +349,12 @@ test("extensionPopupView restores the content pane and does not persist Settings
 
   expect(root.getByRole("button", { name: "Generator" }).getAttribute("aria-current")).toBe("page")
   fireEvent.click(root.getByRole("button", { name: "Settings" }))
+  flush()
   expect(root.getByRole("button", { name: "Settings" }).hasAttribute("aria-current")).toBe(false)
   expect(root.getByRole("button", { name: "Generator" }).getAttribute("aria-current")).toBe("page")
   expect(panes).toEqual([])
   fireEvent.click(root.getByRole("button", { name: "Vault" }))
+  flush()
   expect(panes).toEqual(["vault"])
 
   root.unmount()
@@ -357,6 +375,7 @@ test("extensionPopupView renders the inline generator and keeps its controls com
   )
 
   fireEvent.click(root.getByRole("button", { name: "Generator" }))
+  flush()
 
   expect(root.queryByRole("heading", { name: "Generator" })).toBeNull()
   expect(root.getByLabelText("Generated passphrase")).toBeDefined()
@@ -378,16 +397,20 @@ test("extensionPopupView renders the inline generator and keeps its controls com
   expect(root.container.querySelector(".extension-separator")).toBeNull()
 
   fireEvent.click(root.getByRole("radio", { name: "Password" }))
+  flush()
   const password = root.getByLabelText("Generated password") as HTMLInputElement
   expect(password.type).toBe("text")
   expect(root.getByRole("button", { name: "Hide generated secret" })).toBeDefined()
   fireEvent.input(root.getByLabelText("Password length"), { target: { value: "32" } })
+  flush()
   expect(password.value).toHaveLength(32)
 
   fireEvent.click(root.getByRole("button", { name: "Hide generated secret" }))
+  flush()
   expect(password.type).toBe("password")
   expect(preferenceChanges).toEqual([true, true, false])
   fireEvent.click(root.getByRole("button", { name: "Copy generated password" }))
+  flush()
   await new Promise((resolve) => setTimeout(resolve, 0))
 
   expect(copied).toEqual([password.value])
@@ -415,6 +438,7 @@ test("extensionPopupView hydrates popup generator preferences before rendering c
   )
 
   fireEvent.click(root.getByRole("button", { name: "Generator" }))
+  flush()
 
   expect(root.getByRole("radio", { name: "Password" }).getAttribute("aria-checked")).toBe("true")
   expect((root.getByLabelText("Password length") as HTMLInputElement).value).toBe("47")
@@ -447,6 +471,7 @@ test("extensionPopupView disables the add login search action while a command is
   const addLogin = root.getByRole("button", { name: "Add login" }) as HTMLButtonElement
   expect(addLogin.disabled).toBe(true)
   fireEvent.click(addLogin)
+  flush()
   expect(addCalls).toBe(0)
 
   root.unmount()

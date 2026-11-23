@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { organizationCollectionListStateCreate } from "../../../src/web/organizations/ui/organizationCollectionListStateCreate.js"
 import { organizationMemberInviteDialogStateCreate } from "../../../src/web/organizations/ui/organizationMemberInviteDialogStateCreate.js"
 import { organizationMemberListStateCreate } from "../../../src/web/organizations/ui/organizationMemberListStateCreate.js"
@@ -25,9 +25,13 @@ describe("organizationWorkspaceState and child state creators", () => {
       expect(state.selectedMemberId()).toBe("mem-bob-002")
       expect(state.selectedCollectionId()).toBe("col-finance-002")
       expect(state.selectedGroupId()).toBe("grp-finance-002")
-      expect(state.isCreateGroupOpen()).toBe(true)
-      dispose()
-    })
+      return () => {
+        expect(state.isCreateGroupOpen()).toBe(true)
+        flush()
+        dispose()
+        flush()
+      }
+    })()
 
     window.history.replaceState(null, "", "http://localhost/?tab=unknown&orgId=%20&memberId=%20&dialog=unknown")
     createRoot((dispose) => {
@@ -36,9 +40,13 @@ describe("organizationWorkspaceState and child state creators", () => {
       expect(state.activeOrg()?.id).toBe("org-acme-corp-001")
       expect(state.activeTab()).toBe("members")
       expect(state.selectedMemberId()).toBe("mem-alice-001")
-      expect(state.isCreateGroupOpen()).toBe(false)
-      dispose()
-    })
+      return () => {
+        expect(state.isCreateGroupOpen()).toBe(false)
+        flush()
+        dispose()
+        flush()
+      }
+    })()
     window.history.replaceState(null, "", initialUrl)
   })
 
@@ -52,14 +60,19 @@ describe("organizationWorkspaceState and child state creators", () => {
       expect(state.members().length).toBeGreaterThan(0)
       expect(state.collections().length).toBeGreaterThan(0)
 
-      state.handleSelectTab("collections")
-      expect(state.activeTab()).toBe("collections")
+      return () => {
+        state.handleSelectTab("collections")
+        flush()
+        expect(state.activeTab()).toBe("collections")
 
-      state.handleSelectTab("settings")
-      expect(state.activeTab()).toBe("settings")
+        state.handleSelectTab("settings")
+        flush()
+        expect(state.activeTab()).toBe("settings")
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationNavState handles tab and org changes", () => {
@@ -93,17 +106,23 @@ describe("organizationWorkspaceState and child state creators", () => {
       expect(navState.memberCount()).toBe(12)
       expect(navState.collectionCount()).toBe(5)
 
-      navState.handleSelectTab("collections")
-      expect(selectedTab).toBe("collections")
+      return () => {
+        navState.handleSelectTab("collections")
+        flush()
+        expect(selectedTab).toBe("collections")
 
-      navState.handleSelectOrgChange({ target: { value: "org-2" } } as any)
-      expect(selectedOrg).toBe("org-2")
+        navState.handleSelectOrgChange({ target: { value: "org-2" } } as any)
+        flush()
+        expect(selectedOrg).toBe("org-2")
 
-      navState.handleNewOrgClick()
-      expect(openCreateOrgCalled).toBe(true)
+        navState.handleNewOrgClick()
+        flush()
+        expect(openCreateOrgCalled).toBe(true)
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationMemberListState filters members by search query", () => {
@@ -125,19 +144,25 @@ describe("organizationWorkspaceState and child state creators", () => {
 
       expect(listState.filteredMembers()).toHaveLength(2)
 
-      listState.handleSearchChange("bob")
-      expect(listState.filteredMembers()).toHaveLength(1)
-      expect(listState.filteredMembers()[0]?.name).toBe("Bob")
+      return () => {
+        listState.handleSearchChange("bob")
+        flush()
+        expect(listState.filteredMembers()).toHaveLength(1)
+        expect(listState.filteredMembers()[0]?.name).toBe("Bob")
 
-      listState.handleSearchChange("alice")
-      expect(listState.filteredMembers()).toHaveLength(1)
-      expect(listState.filteredMembers()[0]?.name).toBe("Alice")
+        listState.handleSearchChange("alice")
+        flush()
+        expect(listState.filteredMembers()).toHaveLength(1)
+        expect(listState.filteredMembers()[0]?.name).toBe("Alice")
 
-      listState.handleSearchChange("")
-      expect(listState.filteredMembers()).toHaveLength(2)
+        listState.handleSearchChange("")
+        flush()
+        expect(listState.filteredMembers()).toHaveLength(2)
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationCollectionListState filters collections by search query", () => {
@@ -159,12 +184,16 @@ describe("organizationWorkspaceState and child state creators", () => {
 
       expect(listState.filteredCollections()).toHaveLength(2)
 
-      listState.handleSearchChange("eng")
-      expect(listState.filteredCollections()).toHaveLength(1)
-      expect(listState.filteredCollections()[0]?.name).toBe("Engineering")
+      return () => {
+        listState.handleSearchChange("eng")
+        flush()
+        expect(listState.filteredCollections()).toHaveLength(1)
+        expect(listState.filteredCollections()[0]?.name).toBe("Engineering")
 
-      dispose()
-    })
+        dispose()
+        flush()
+      }
+    })()
   })
 
   test("organizationMemberInviteDialogState manages emails, roles, and collection access", async () => {
@@ -186,29 +215,37 @@ describe("organizationWorkspaceState and child state creators", () => {
           },
         })
 
-        dialogState.handleEmailsInput({ target: { value: "user1@example.com, user2@example.com" } } as any)
-        expect(dialogState.emailsInput()).toBe("user1@example.com, user2@example.com")
+        return () => {
+          flush()
+          dialogState.handleEmailsInput({ target: { value: "user1@example.com, user2@example.com" } } as any)
+          flush()
+          expect(dialogState.emailsInput()).toBe("user1@example.com, user2@example.com")
 
-        dialogState.handleAccessAllToggle()
-        expect(dialogState.accessAll()).toBe(false)
+          dialogState.handleAccessAllToggle()
+          flush()
+          expect(dialogState.accessAll()).toBe(false)
 
-        dialogState.toggleCollectionIncluded("col-1")
-        expect(dialogState.isCollectionIncluded("col-1")).toBe(true)
+          dialogState.toggleCollectionIncluded("col-1")
+          flush()
+          expect(dialogState.isCollectionIncluded("col-1")).toBe(true)
 
-        dialogState.updateCollectionPerm("col-1", "readOnly", true)
-        expect(dialogState.collectionAccess()["col-1"]?.readOnly).toBe(true)
+          dialogState.updateCollectionPerm("col-1", "readOnly", true)
+          flush()
+          expect(dialogState.collectionAccess()["col-1"]?.readOnly).toBe(true)
 
-        void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
-          expect(invitedInput).not.toBeNull()
-          expect(invitedInput.emails).toEqual(["user1@example.com", "user2@example.com"])
-          expect(invitedInput.accessAll).toBe(false)
-          expect(invitedInput.collections).toEqual([
-            { hidePasswords: false, id: "col-1", manage: false, readOnly: true },
-          ])
-          dispose()
-          resolve()
-        })
-      })
+          void dialogState.handleSubmit({ preventDefault: () => {} } as any).then(() => {
+            expect(invitedInput).not.toBeNull()
+            expect(invitedInput.emails).toEqual(["user1@example.com", "user2@example.com"])
+            expect(invitedInput.accessAll).toBe(false)
+            expect(invitedInput.collections).toEqual([
+              { hidePasswords: false, id: "col-1", manage: false, readOnly: true },
+            ])
+            dispose()
+            flush()
+            resolve()
+          })
+        }
+      })()
     })
   })
 })

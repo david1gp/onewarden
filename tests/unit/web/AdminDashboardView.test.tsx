@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { webAdminApiClientCreate } from "../../../src/web/admin/model/webAdminApiClientCreate.js"
@@ -16,6 +17,7 @@ test("AdminDashboardView uses the shared admin shell without losing production s
 
     const organizationsButton = rendered.getByRole("button", { name: "Organizations" })
     fireEvent.click(organizationsButton)
+    flush()
 
     expect(organizationsButton.getAttribute("aria-current")).toBe("page")
     expect(rendered.getByRole("heading", { level: 2, name: "Organizations" })).toBeDefined()

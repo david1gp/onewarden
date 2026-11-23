@@ -132,6 +132,31 @@ test("vaultKeyboardWorkflowHandle switches mobile tab to list on Escape in detai
   expect(tabSwitched).toBe("list")
 })
 
+test("vaultKeyboardWorkflowHandle leaves Escape inside a modal to the modal", () => {
+  const modal = document.createElement("div")
+  modal.setAttribute("role", "dialog")
+  const button = document.createElement("button")
+  modal.append(button)
+  let handled = true
+  const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })
+  modal.addEventListener("keydown", (event) => {
+    handled = vaultKeyboardWorkflowHandle(event, {
+      filteredItems: () => items,
+      selectedItemId: () => "item-1",
+      searchQuery: () => "query",
+      activeMobileTab: () => "detail",
+      onSelectItem: () => {},
+      onClearSearch: () => {
+        throw new Error("The modal must own the Escape key")
+      },
+    })
+  })
+  button.dispatchEvent(event)
+
+  expect(handled).toBe(false)
+  expect(event.defaultPrevented).toBe(false)
+})
+
 test("vaultKeyboardWorkflowHandle focuses search input and switches mobile tab on / key", () => {
   let tabSwitched = ""
   const event = new KeyboardEvent("keydown", { key: "/" })

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Route, Router } from "@solidjs/router"
+import { createRouter } from "@solidjs/router"
 import { fireEvent, render, waitFor } from "@solidjs/testing-library"
 import { AuthUnlockCard } from "../../src/web/auth/ui/AuthUnlockCard.jsx"
 import { DemoAllItems } from "../../src/web/demo/DemoAllItems.jsx"
@@ -8,6 +8,8 @@ import { DemoLocked } from "../../src/web/demo/DemoLocked.jsx"
 import { DemoSelectedLogin } from "../../src/web/demo/DemoSelectedLogin.jsx"
 import { WebApp } from "../../src/web/ui/WebApp.jsx"
 import { badgeCva1 } from "../../ui/static/badge/badgeCva.jsx"
+
+const Router = createRouter({ routes: [{ path: "/*", component: WebApp }] })
 
 test("WebApp routes /unlock to login when startup rejects the persisted refresh token", async () => {
   window.happyDOM.setURL("http://localhost/unlock")
@@ -36,11 +38,7 @@ test("WebApp routes /unlock to login when startup rejects the persisted refresh 
     })
 
   try {
-    const screen = render(() => (
-      <Router>
-        <Route path="/*" component={WebApp} />
-      </Router>
-    ))
+    const screen = render(() => <Router />)
 
     await waitFor(() => {
       expect(window.location.pathname).toBe("/login")
@@ -58,11 +56,7 @@ test("WebApp routes /unlock to login when startup rejects the persisted refresh 
 })
 
 test("WebApp renders the OneWarden app shell landmarks", async () => {
-  const screen = render(() => (
-    <Router>
-      <Route path="/*" component={WebApp} />
-    </Router>
-  ))
+  const screen = render(() => <Router />)
 
   await waitFor(() => {
     expect(screen.getByRole("banner")).toBeDefined()

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { adminSettingsViewStateCreate } from "../../../src/web/admin/adminSettingsViewStateCreate.js"
 import { adminShellStateCreate } from "../../../src/web/admin/adminShellStateCreate.js"
 import { adminDemoStateCreate } from "../../../src/web/demo/adminDemoStateCreate.js"
@@ -9,81 +9,104 @@ test("admin demo state filters users and switches search scope with sections", (
   createRoot((dispose) => {
     const state = adminDemoStateCreate()
 
-    try {
-      state.selectSection("users")
-      state.setSearchQuery("disabled")
+    return () => {
+      flush()
+      try {
+        state.selectSection("users")
+        flush()
+        state.setSearchQuery("disabled")
+        flush()
 
-      expect(state.search()).toEqual({ query: "disabled", scope: "users" })
-      expect(state.filteredUsers().map((user) => user.name)).toEqual(["Jamie Patel"])
+        expect(state.search()).toEqual({ query: "disabled", scope: "users" })
+        expect(state.filteredUsers().map((user) => user.name)).toEqual(["Jamie Patel"])
 
-      state.selectSection("organizations")
+        state.selectSection("organizations")
+        flush()
 
-      expect(state.search()).toEqual({ query: "", scope: "organizations" })
-      expect(state.filteredOrganizations().map((organization) => organization.name)).toEqual([
-        "Acme Core Infrastructure",
-        "Acme Design Studio",
-        "Legacy Labs",
-      ])
-    } finally {
-      dispose()
+        expect(state.search()).toEqual({ query: "", scope: "organizations" })
+        expect(state.filteredOrganizations().map((organization) => organization.name)).toEqual([
+          "Acme Core Infrastructure",
+          "Acme Design Studio",
+          "Legacy Labs",
+        ])
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo state tracks setting overrides and feedback lifecycle", () => {
   createRoot((dispose) => {
     const state = adminDemoStateCreate()
 
-    try {
-      expect(state.settings().signupsAllowed).toBe(true)
-      expect(state.settings().overrides).not.toContain("signupsAllowed")
+    return () => {
+      flush()
+      try {
+        expect(state.settings().signupsAllowed).toBe(true)
+        expect(state.settings().overrides).not.toContain("signupsAllowed")
 
-      state.toggleSetting("signupsAllowed")
+        state.toggleSetting("signupsAllowed")
+        flush()
 
-      expect(state.settings().signupsAllowed).toBe(false)
-      expect(state.settings().overrides).toContain("signupsAllowed")
+        expect(state.settings().signupsAllowed).toBe(false)
+        expect(state.settings().overrides).toContain("signupsAllowed")
 
-      state.showFeedback({ kind: "success", message: "Demo feedback" })
-      expect(state.feedback()).toEqual({ kind: "success", message: "Demo feedback" })
+        state.showFeedback({ kind: "success", message: "Demo feedback" })
+        flush()
+        expect(state.feedback()).toEqual({ kind: "success", message: "Demo feedback" })
 
-      state.clearFeedback()
+        state.clearFeedback()
+        flush()
 
-      expect(state.feedback()).toBeNull()
-    } finally {
-      dispose()
+        expect(state.feedback()).toBeNull()
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo grouped settings update derived values and disable dependent fields", () => {
   createRoot((dispose) => {
     const state = adminDemoStateCreate()
 
-    try {
-      expect(state.settingDisabled("ssoClientId")).toBe(true)
-      state.toggleSetting("ssoEnabled")
-      expect(state.settingDisabled("ssoClientId")).toBe(false)
+    return () => {
+      flush()
+      try {
+        expect(state.settingDisabled("ssoClientId")).toBe(true)
+        state.toggleSetting("ssoEnabled")
+        flush()
+        expect(state.settingDisabled("ssoClientId")).toBe(false)
 
-      state.updateTextSetting("domain", "https://vault.demo.internal/team/")
-      expect(state.settings().readOnly.domainOrigin).toBe("https://vault.demo.internal")
-      expect(state.settings().readOnly.domainPath).toBe("/team")
-      expect(state.settings().readOnly.ssoCallbackPath).toBe(
-        "https://vault.demo.internal/team/identity/connect/oidc-signin",
-      )
+        state.updateTextSetting("domain", "https://vault.demo.internal/team/")
+        flush()
+        expect(state.settings().readOnly.domainOrigin).toBe("https://vault.demo.internal")
+        expect(state.settings().readOnly.domainPath).toBe("/team")
+        expect(state.settings().readOnly.ssoCallbackPath).toBe(
+          "https://vault.demo.internal/team/identity/connect/oidc-signin",
+        )
 
-      state.toggleSetting("mailEnabled")
-      expect(state.settingDisabled("smtpFrom")).toBe(true)
-      expect(state.settingDisabled("emailTokenSize")).toBe(true)
-      state.toggleSetting("mailEnabled")
-      expect(state.settingDisabled("emailTokenSize")).toBe(false)
+        state.toggleSetting("mailEnabled")
+        flush()
+        expect(state.settingDisabled("smtpFrom")).toBe(true)
+        expect(state.settingDisabled("emailTokenSize")).toBe(true)
+        state.toggleSetting("mailEnabled")
+        flush()
+        expect(state.settingDisabled("emailTokenSize")).toBe(false)
 
-      state.toggleSetting("useSendmail")
-      expect(state.settingDisabled("smtpHost")).toBe(true)
-      expect(state.settings().readOnly.email2faEnabled).toBe(true)
-    } finally {
-      dispose()
+        state.toggleSetting("useSendmail")
+        flush()
+        expect(state.settingDisabled("smtpHost")).toBe(true)
+        expect(state.settings().readOnly.email2faEnabled).toBe(true)
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo settings supports password visibility, save state, warnings, and guarded submit", () => {
@@ -91,30 +114,40 @@ test("admin demo settings supports password visibility, save state, warnings, an
     const state = adminDemoStateCreate()
     const settingsViewState = adminSettingsViewStateCreate(state)
 
-    try {
-      expect(state.adminTokenWarning()).toBe(true)
-      expect(settingsViewState.passwordType("adminToken")).toBe("password")
-      settingsViewState.togglePasswordVisibility("adminToken")()
-      expect(settingsViewState.passwordType("adminToken")).toBe("text")
+    return () => {
+      flush()
+      try {
+        expect(state.adminTokenWarning()).toBe(true)
+        expect(settingsViewState.passwordType("adminToken")).toBe("password")
+        flush()
+        settingsViewState.togglePasswordVisibility("adminToken")()
+        flush()
+        expect(settingsViewState.passwordType("adminToken")).toBe("text")
+        flush()
 
-      state.updateTextSetting("adminToken", "$argon2id$v=19$demo")
-      expect(state.adminTokenWarning()).toBe(false)
-      state.updateTextSetting("domain", "https://saved.demo.internal")
-      expect(state.settingsDirty()).toBe(true)
-      state.saveSettings()
-      expect(state.settingsDirty()).toBe(false)
-      expect(state.feedback()).toEqual({ kind: "success", message: "Configuration saved in demo state." })
+        state.updateTextSetting("adminToken", "$argon2id$v=19$demo")
+        flush()
+        expect(state.adminTokenWarning()).toBe(false)
+        state.updateTextSetting("domain", "https://saved.demo.internal")
+        flush()
+        expect(state.settingsDirty()).toBe(true)
+        state.saveSettings()
+        flush()
+        expect(state.settingsDirty()).toBe(false)
+        expect(state.feedback()).toEqual({ kind: "success", message: "Configuration saved in demo state." })
 
-      let prevented = false
-      settingsViewState.preventEnter({
-        key: "Enter",
-        preventDefault: () => (prevented = true),
-      } as unknown as KeyboardEvent)
-      expect(prevented).toBe(true)
-    } finally {
-      dispose()
+        let prevented = false
+        settingsViewState.preventEnter({
+          key: "Enter",
+          preventDefault: () => (prevented = true),
+        } as unknown as KeyboardEvent)
+        expect(prevented).toBe(true)
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo reset confirmation restores defaults before showing success", () => {
@@ -122,27 +155,34 @@ test("admin demo reset confirmation restores defaults before showing success", (
     const state = adminDemoStateCreate()
     const shell = adminShellStateCreate(state)
 
-    try {
-      state.toggleSetting("signupsAllowed")
-      state.requestConfirmation({
-        action: "resetSettings",
-        entityId: null,
-        title: "Reset overridden settings?",
-        message: "This will restore all demo settings to their server defaults.",
-      })
+    return () => {
+      flush()
+      try {
+        state.toggleSetting("signupsAllowed")
+        flush()
+        state.requestConfirmation({
+          action: "resetSettings",
+          entityId: null,
+          title: "Reset overridden settings?",
+          message: "This will restore all demo settings to their server defaults.",
+        })
+        flush()
 
-      shell.confirm()
+        shell.confirm()
+        flush()
 
-      expect(state.settings()).toEqual({ ...adminSettingsDemoData, overrides: [] })
-      expect(state.confirmation()).toBeNull()
-      expect(state.feedback()).toEqual({
-        kind: "success",
-        message: "Reset overridden settings Demo state confirmed.",
-      })
-    } finally {
-      dispose()
+        expect(state.settings()).toEqual({ ...adminSettingsDemoData, overrides: [] })
+        expect(state.confirmation()).toBeNull()
+        expect(state.feedback()).toEqual({
+          kind: "success",
+          message: "Reset overridden settings Demo state confirmed.",
+        })
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo confirms user actions and updates user state", () => {
@@ -150,35 +190,46 @@ test("admin demo confirms user actions and updates user state", () => {
     const state = adminDemoStateCreate()
     const shell = adminShellStateCreate(state)
 
-    try {
-      state.selectUser("user-alex-rivera")
-      state.openDialog({ kind: "userDetails", entityId: "user-alex-rivera" })
-      shell.remove2fa()
+    return () => {
+      flush()
+      try {
+        state.selectUser("user-alex-rivera")
+        flush()
+        state.openDialog({ kind: "userDetails", entityId: "user-alex-rivera" })
+        flush()
+        shell.remove2fa()
+        flush()
 
-      expect(state.confirmation()).toMatchObject({ action: "remove2fa", entityId: "user-alex-rivera" })
-      shell.confirm()
-      expect(state.users().find((user) => user.id === "user-alex-rivera")?.twoFactorEnabled).toBe(false)
+        expect(state.confirmation()).toMatchObject({ action: "remove2fa", entityId: "user-alex-rivera" })
+        shell.confirm()
+        flush()
+        expect(state.users().find((user) => user.id === "user-alex-rivera")?.twoFactorEnabled).toBe(false)
 
-      state.userDeauthorizeSessions("user-alex-rivera")
-      state.userRemoveSsoAssociation("user-alex-rivera")
-      const alex = state.users().find((user) => user.id === "user-alex-rivera")
-      expect(alex?.sessionsDeauthorizedAt).toEqual(expect.any(String))
-      expect(alex?.ssoIdentifier).toBeNull()
+        state.userDeauthorizeSessions("user-alex-rivera")
+        state.userRemoveSsoAssociation("user-alex-rivera")
+        flush()
+        const alex = state.users().find((user) => user.id === "user-alex-rivera")
+        expect(alex?.sessionsDeauthorizedAt).toEqual(expect.any(String))
+        expect(alex?.ssoIdentifier).toBeNull()
 
-      state.userSetStatus("user-jamie-patel", "active")
-      state.userResendInvitation("user-taylor-nguyen")
-      state.usersReload()
-      state.clientsForceResync()
-      expect(state.users().find((user) => user.id === "user-jamie-patel")?.status).toBe("active")
-      expect(state.users().find((user) => user.id === "user-taylor-nguyen")?.invitationSentAt).toEqual(
-        expect.any(String),
-      )
-      expect(state.lastUsersReloadedAt()).toEqual(expect.any(String))
-      expect(state.lastClientResyncAt()).toEqual(expect.any(String))
-    } finally {
-      dispose()
+        state.userSetStatus("user-jamie-patel", "active")
+        state.userResendInvitation("user-taylor-nguyen")
+        state.usersReload()
+        flush()
+        state.clientsForceResync()
+        flush()
+        expect(state.users().find((user) => user.id === "user-jamie-patel")?.status).toBe("active")
+        expect(state.users().find((user) => user.id === "user-taylor-nguyen")?.invitationSentAt).toEqual(
+          expect.any(String),
+        )
+        expect(state.lastUsersReloadedAt()).toEqual(expect.any(String))
+        expect(state.lastClientResyncAt()).toEqual(expect.any(String))
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo edits organization membership roles through the role dialog", () => {
@@ -186,27 +237,34 @@ test("admin demo edits organization membership roles through the role dialog", (
     const state = adminDemoStateCreate()
     const shell = adminShellStateCreate(state)
 
-    try {
-      state.openUserOrganizationRole("user-alex-rivera", "organization-acme-core")
+    return () => {
+      flush()
+      try {
+        state.openUserOrganizationRole("user-alex-rivera", "organization-acme-core")
+        flush()
 
-      expect(state.dialog()).toEqual({ kind: "organizationRole", entityId: "organization-acme-core" })
-      expect(state.selectedUserOrganization()?.role).toBe("owner")
+        expect(state.dialog()).toEqual({ kind: "organizationRole", entityId: "organization-acme-core" })
+        expect(state.selectedUserOrganization()?.role).toBe("owner")
 
-      state.organizationRole.set("manager")
-      shell.saveOrganizationRole({ preventDefault: () => undefined } as SubmitEvent)
+        state.organizationRole.set("manager")
+        flush()
+        shell.saveOrganizationRole({ preventDefault: () => undefined } as SubmitEvent)
+        flush()
 
-      expect(state.dialog()).toBeNull()
-      expect(
-        state
-          .users()
-          .find((user) => user.id === "user-alex-rivera")
-          ?.organizations?.find((organization) => organization.id === "organization-acme-core")?.role,
-      ).toBe("manager")
-      expect(state.feedback()?.message).toBe("Updated alex.rivera@acme.internal's role in Acme Core Infrastructure.")
-    } finally {
-      dispose()
+        expect(state.dialog()).toBeNull()
+        expect(
+          state
+            .users()
+            .find((user) => user.id === "user-alex-rivera")
+            ?.organizations?.find((organization) => organization.id === "organization-acme-core")?.role,
+        ).toBe("manager")
+        expect(state.feedback()?.message).toBe("Updated alex.rivera@acme.internal's role in Acme Core Infrastructure.")
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo reloads and updates organization administration state", () => {
@@ -214,37 +272,49 @@ test("admin demo reloads and updates organization administration state", () => {
     const state = adminDemoStateCreate()
     const shell = adminShellStateCreate(state)
 
-    try {
-      const organization = state.organizations().find((item) => item.id === "organization-acme-core")
-      expect(organization).toMatchObject({
-        billingEmail: "billing@acme.internal",
-        memberCount: 24,
-        cipherCount: 148,
-        attachmentCount: 12,
-        collectionCount: 9,
-        groupCount: 4,
-        eventCount: 312,
-      })
-      expect(organization?.uuid).toMatch(/^[0-9a-f-]{36}$/)
+    return () => {
+      flush()
+      try {
+        const organization = state.organizations().find((item) => item.id === "organization-acme-core")
+        expect(organization).toMatchObject({
+          billingEmail: "billing@acme.internal",
+          memberCount: 24,
+          cipherCount: 148,
+          attachmentCount: 12,
+          collectionCount: 9,
+          groupCount: 4,
+          eventCount: 312,
+        })
+        expect(organization?.uuid).toMatch(/^[0-9a-f-]{36}$/)
 
-      state.selectOrganization("organization-acme-core")
-      state.openDialog({ kind: "organizationDetails", entityId: "organization-acme-core" })
-      shell.toggleOrganizationStatus()
-      shell.confirm()
-      expect(state.selectedOrganization()?.status).toBe("disabled")
+        state.selectOrganization("organization-acme-core")
+        flush()
+        state.openDialog({ kind: "organizationDetails", entityId: "organization-acme-core" })
+        flush()
+        shell.toggleOrganizationStatus()
+        flush()
+        shell.confirm()
+        flush()
+        expect(state.selectedOrganization()?.status).toBe("disabled")
 
-      state.openDialog({ kind: "organizationDetails", entityId: "organization-acme-core" })
-      shell.toggleOrganizationStatus()
-      shell.confirm()
-      expect(state.selectedOrganization()?.status).toBe("active")
+        state.openDialog({ kind: "organizationDetails", entityId: "organization-acme-core" })
+        flush()
+        shell.toggleOrganizationStatus()
+        flush()
+        shell.confirm()
+        flush()
+        expect(state.selectedOrganization()?.status).toBe("active")
 
-      state.organizationsReload()
-      expect(state.lastOrganizationsReloadedAt()).toEqual(expect.any(String))
-      expect(state.organizations()).toHaveLength(3)
-    } finally {
-      dispose()
+        state.organizationsReload()
+        flush()
+        expect(state.lastOrganizationsReloadedAt()).toEqual(expect.any(String))
+        expect(state.organizations()).toHaveLength(3)
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo requires an exact organization UUID before destructive deletion", () => {
@@ -252,36 +322,47 @@ test("admin demo requires an exact organization UUID before destructive deletion
     const state = adminDemoStateCreate()
     const shell = adminShellStateCreate(state)
 
-    try {
-      const organization = state.organizations().find((item) => item.id === "organization-acme-design")
-      expect(organization).toBeDefined()
-      if (!organization) return
+    return () => {
+      flush()
+      try {
+        const organization = state.organizations().find((item) => item.id === "organization-acme-design")
+        expect(organization).toBeDefined()
+        if (!organization) return
 
-      state.selectOrganization(organization.id)
-      state.openDialog({ kind: "organizationDetails", entityId: organization.id })
-      shell.deleteOrganization()
+        state.selectOrganization(organization.id)
+        flush()
+        state.openDialog({ kind: "organizationDetails", entityId: organization.id })
+        flush()
+        shell.deleteOrganization()
+        flush()
 
-      expect(state.confirmation()).toMatchObject({
-        action: "deleteOrganization",
-        entityId: organization.id,
-        requiredInput: organization.uuid,
-      })
-      state.setConfirmationInput(`${organization.uuid} `)
-      shell.confirm()
-      expect(state.organizations()).toHaveLength(3)
-      expect(state.confirmation()).not.toBeNull()
-      expect(state.feedback()).toEqual({ kind: "error", message: "The organization UUID does not match." })
+        expect(state.confirmation()).toMatchObject({
+          action: "deleteOrganization",
+          entityId: organization.id,
+          requiredInput: organization.uuid,
+        })
+        state.setConfirmationInput(`${organization.uuid} `)
+        flush()
+        shell.confirm()
+        flush()
+        expect(state.organizations()).toHaveLength(3)
+        expect(state.confirmation()).not.toBeNull()
+        expect(state.feedback()).toEqual({ kind: "error", message: "The organization UUID does not match." })
 
-      state.setConfirmationInput(organization.uuid)
-      shell.confirm()
-      expect(state.organizations().some((item) => item.id === organization.id)).toBe(false)
-      expect(state.selectedOrganization()).toBeNull()
-      expect(state.dialog()).toBeNull()
-      expect(state.users().find((user) => user.id === "user-alex-rivera")?.organizationCount).toBe(1)
-    } finally {
-      dispose()
+        state.setConfirmationInput(organization.uuid)
+        flush()
+        shell.confirm()
+        flush()
+        expect(state.organizations().some((item) => item.id === organization.id)).toBe(false)
+        expect(state.selectedOrganization()).toBeNull()
+        expect(state.dialog()).toBeNull()
+        expect(state.users().find((user) => user.id === "user-alex-rivera")?.organizationCount).toBe(1)
+      } finally {
+        dispose()
+        flush()
+      }
     }
-  })
+  })()
 })
 
 test("admin demo diagnostics generates redacted support information and copies it", async () => {
@@ -299,7 +380,10 @@ test("admin demo diagnostics generates redacted support information and copies i
 
   try {
     root.state.updateTextSetting("domain", "https://changed.demo.internal")
+    flush()
     root.state.generateSupportInformation()
+    flush()
+    flush()
 
     const supportInformation = root.state.supportInformation()
     expect(supportInformation).toEqual(expect.any(String))
@@ -314,5 +398,6 @@ test("admin demo diagnostics generates redacted support information and copies i
     expect(root.state.feedback()).toEqual({ kind: "success", message: "Support information copied to clipboard." })
   } finally {
     root.dispose()
+    flush()
   }
 })

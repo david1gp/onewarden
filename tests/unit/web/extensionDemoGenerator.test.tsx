@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { ExtensionFullWindowView } from "../../../src/extension/fullwindow/ExtensionFullWindowView.jsx"
@@ -33,6 +34,7 @@ test("full-window generator demo uses live password generation after the fixture
   expect(actions.map((button) => button.textContent?.trim())).toEqual(["Copied", "Regenerate", "Hide"])
 
   fireEvent.click(root.getByRole("radio", { name: "Password" }))
+  flush()
 
   const password = root.getByLabelText("Generated password") as HTMLInputElement
   expect(password.value).not.toBe("Northstar!Demo-2026")
@@ -40,6 +42,7 @@ test("full-window generator demo uses live password generation after the fixture
 
   const firstGeneratedPassword = password.value
   fireEvent.click(root.getByRole("button", { name: "Regenerate password" }))
+  flush()
 
   expect(password.value).not.toBe(firstGeneratedPassword)
   expect(password.value).toHaveLength(20)

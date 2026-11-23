@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { mdiAccountPlus } from "@adaptive-ds/mdi/mdiAccountPlus.js"
 import { mdiLock } from "@adaptive-ds/mdi/mdiLock.js"
@@ -190,6 +191,7 @@ test.serial("extensionFullWindowView offers login when logged out and hides lock
   const root = fullWindowRender({ status: "loggedOut" }, { accountLogin: () => (loginCalls += 1) })
 
   fireEvent.click(root.getByRole("button", { name: "Log in" }))
+  flush()
 
   expect(loginCalls).toBe(1)
   expect(root.queryByRole("button", { name: "Lock" })).toBeNull()
@@ -203,7 +205,9 @@ test.serial("extensionFullWindowView unlocks with the typed master password and 
 
   const input = root.getByLabelText("Master password") as HTMLInputElement
   fireEvent.input(input, { target: { value: "correct horse" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Unlock" }))
+  flush()
 
   expect(passwords).toEqual(["correct horse"])
   expect(input.value).toBe("")
@@ -219,6 +223,7 @@ test.serial("extensionFullWindowView renders the error state with a retry that s
 
   expect(root.getByRole("alert").textContent).toContain("Server unreachable")
   fireEvent.click(root.getByRole("button", { name: "Retry" }))
+  flush()
   expect(syncCalls).toBe(1)
   root.unmount()
 })
@@ -276,26 +281,34 @@ test.serial("extensionFullWindowView renders all injected cipher types through t
   )
 
   fireEvent.click(root.getByRole("button", { name: /Secure Notes/ }))
+  flush()
   fireEvent.click(root.getByRole("button", { name: /Recovery note/ }))
+  flush()
   await Promise.resolve()
   expect(root.getAllByText("Backup codes").length).toBeGreaterThan(0)
 
   fireEvent.click(root.getByRole("button", { name: /Credit Cards/ }))
+  flush()
   fireEvent.click(root.getByRole("button", { name: /Travel card/ }))
+  flush()
   await Promise.resolve()
   expect(root.getByText("Card Credentials")).toBeDefined()
 
   fireEvent.click(root.getByRole("button", { name: /Identities/ }))
+  flush()
   fireEvent.click(root.getByRole("button", { name: /Ada identity/ }))
+  flush()
   await Promise.resolve()
   expect(root.getByText("Personal & Identity Profile")).toBeDefined()
 
   fireEvent.click(root.getByRole("button", { name: /SSH Keys/ }))
+  flush()
   fireEvent.click(root.getByRole("button", { name: /Deploy key/ }))
-  await Promise.resolve()
-  expect(root.getByText("SHA256:abc")).toBeDefined()
+  flush()
+  expect(await root.findByText("SHA256:abc")).toBeDefined()
   expect(root.container.textContent).not.toContain("private-key")
   fireEvent.click(root.getByRole("button", { name: "Reveal private key" }))
+  flush()
   expect(root.getByText("private-key")).toBeDefined()
   root.unmount()
 })
@@ -305,6 +318,7 @@ test.serial("extensionFullWindowView filters shared vault items", () => {
   const search = root.getByPlaceholderText(/Search items/) as HTMLInputElement
 
   fireEvent.input(search, { target: { value: "admin" } })
+  flush()
 
   expect(root.queryByRole("button", { name: /Example Mail/ })).toBeNull()
   expect(root.getByRole("button", { name: /Other Admin/ })).toBeDefined()
@@ -320,6 +334,7 @@ test.serial("extensionFullWindowView delegates shared detail copying to the inje
   )
 
   fireEvent.click(root.getByRole("button", { name: "Copy username" }))
+  flush()
 
   expect(copied).toEqual(["ada@example.com"])
   root.unmount()
@@ -333,6 +348,7 @@ test.serial("extensionFullWindowView preserves extension fill through the shared
   )
 
   fireEvent.click(root.getByRole("button", { name: "Fill Example Mail" }))
+  flush()
 
   expect(filled).toEqual(["login-1"])
   root.unmount()
@@ -359,9 +375,13 @@ test.serial("extensionFullWindowView preserves extension vault commands alongsid
   expect(lock.querySelector("path")?.getAttribute("d")).toBe(mdiLock)
   expect(logout.querySelector("path")?.getAttribute("d")).toBe(mdiLogout)
   fireEvent.click(addLogin)
+  flush()
   fireEvent.click(sync)
+  flush()
   fireEvent.click(lock)
+  flush()
   fireEvent.click(logout)
+  flush()
 
   expect(calls).toEqual(["add", "sync", "lock", "logout"])
   root.unmount()
@@ -374,6 +394,7 @@ test.serial("extensionFullWindowView keeps settings separate from the shared vau
   expect(root.queryByRole("region", { name: "Vault Items" })).toBeNull()
 
   fireEvent.click(extensionNavigation(root).getByRole("button", { name: "Vault" }))
+  flush()
   expect(root.getByRole("region", { name: "Vault Items" })).toBeDefined()
   root.unmount()
 })
@@ -386,8 +407,11 @@ test.serial("extensionFullWindowView saves the extension server settings", () =>
   )
 
   fireEvent.click(extensionNavigation(root).getByRole("button", { name: "Settings" }))
+  flush()
   fireEvent.input(root.getByLabelText("Server URL"), { target: { value: "https://vault.example.com" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Save settings" }))
+  flush()
 
   expect(saved).toEqual([{ ...extensionFullWindowEnvironmentSettingsCreate(), base: "https://vault.example.com" }])
   root.unmount()
@@ -417,10 +441,12 @@ test.serial("extensionFullWindowView retains the generator pane", () => {
   const root = fullWindowRender({ status: "loggedOut" })
 
   fireEvent.click(extensionNavigation(root).getByRole("button", { name: "Generator" }))
+  flush()
   expect(root.getByRole("region", { name: "Generator configuration" })).toBeDefined()
   const passphrase = root.getByLabelText("Generated passphrase") as HTMLInputElement
   expect(passphrase.type).toBe("text")
   fireEvent.click(root.getByRole("button", { name: "Hide generated secret" }))
+  flush()
   expect(passphrase.type).toBe("password")
   root.unmount()
 })
@@ -459,11 +485,13 @@ test.serial("extensionFullWindowView uses the shared theme state", () => {
       onThemeChange: (next) => {
         changed.push(next)
         theme.set(next)
+        flush()
       },
     },
   )
 
   fireEvent.click(root.getByRole("button", { name: "Switch to dark theme" }))
+  flush()
 
   expect(changed).toEqual(["dark"])
   root.unmount()
@@ -486,6 +514,7 @@ test.serial("extensionFullWindowView keeps persisted vault timeout policy contro
   const root = fullWindowRender({ status: "ready", lockPolicy: { timeoutMinutes: 60, action: "logout" } })
 
   fireEvent.click(extensionNavigation(root).getByRole("button", { name: "Settings" }))
+  flush()
 
   expect((root.getByLabelText("Vault timeout") as HTMLSelectElement).value).toBe("60")
   expect(root.getByRole("radio", { name: "Log out" }).getAttribute("aria-checked")).toBe("true")
@@ -529,7 +558,9 @@ test.serial("extensionFullWindowView saves long vault timeouts with both existin
       const timeout = root.getByLabelText("Vault timeout") as HTMLSelectElement
 
       fireEvent.change(timeout, { target: { value: timeoutMinutes.toString() } })
+      flush()
       fireEvent.click(root.getByRole("button", { name: "Save security settings" }))
+      flush()
       root.unmount()
     }
   }

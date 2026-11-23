@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
@@ -60,6 +61,7 @@ test("SettingsView and tabs render accurately and allow navigation", async () =>
   expect(toolsNavBtn).toBeDefined()
   if (toolsNavBtn) {
     fireEvent.click(toolsNavBtn)
+    flush()
     expect(container.textContent).toContain("Import Into")
     expect(container.textContent).toContain("An Organization")
   }
@@ -71,6 +73,7 @@ test("SettingsView and tabs render accurately and allow navigation", async () =>
   expect(securityNavBtn).toBeDefined()
   if (securityNavBtn) {
     fireEvent.click(securityNavBtn)
+    flush()
   }
 
   // Click on Two-Factor button
@@ -80,6 +83,7 @@ test("SettingsView and tabs render accurately and allow navigation", async () =>
   expect(twoFactorBtn).toBeDefined()
   if (twoFactorBtn) {
     fireEvent.click(twoFactorBtn)
+    flush()
     expect(twoFactorNavigated).toBe(1)
   }
 
@@ -88,6 +92,7 @@ test("SettingsView and tabs render accurately and allow navigation", async () =>
   expect(backBtn).toBeDefined()
   if (backBtn) {
     fireEvent.click(backBtn)
+    flush()
     expect(vaultNavigated).toBe(1)
   }
 

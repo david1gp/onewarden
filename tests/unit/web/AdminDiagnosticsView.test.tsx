@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { AdminDiagnosticsView } from "../../../src/web/admin/AdminDiagnosticsView.jsx"
@@ -24,6 +25,7 @@ test("AdminDiagnosticsView renders the Vaultwarden diagnostic surface and suppor
     expect(rendered.container.querySelectorAll("details")).toHaveLength(17)
 
     fireEvent.click(rendered.getByRole("button", { name: "Generate Support String" }))
+    flush()
 
     expect(rendered.container.textContent).toContain("current configuration")
     expect(rendered.container.textContent).toContain("Vaultwarden version: v1.34.1")

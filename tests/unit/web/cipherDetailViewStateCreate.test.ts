@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherItem } from "../../../src/web/ciphers/schemas/cipherItemSchema.js"
 import { cipherDetailViewStateCreate } from "../../../src/web/ciphers/ui/cipherDetailViewStateCreate.js"
@@ -42,16 +42,20 @@ test("cipher detail resets reveal and copy state when the selected item changes"
   if (!state) return
 
   state.togglePasswordReveal()
+  flush()
   state.copyToClipboard("password", "secret")
+  flush()
   expect(state.isPasswordRevealed()).toBe(true)
   expect(state.copiedField()).toBe("password")
 
   selectedItem.set(loginItemCreate("second-item"))
+  flush()
   await Promise.resolve()
 
   expect(state.isPasswordRevealed()).toBe(false)
   expect(state.copiedField()).toBeNull()
   dispose?.()
+  flush()
 })
 
 test("cipher detail surfaces favorite callback failures", async () => {
@@ -76,6 +80,7 @@ test("cipher detail surfaces favorite callback failures", async () => {
   expect(state.actionErrorMessage()).toBe("Favorite update failed")
   expect(state.isActionLoading()).toBe(false)
   dispose?.()
+  flush()
 })
 
 test("cipher detail settles clone loading when the callback selects another item", async () => {
@@ -90,6 +95,7 @@ test("cipher detail settles clone loading when the callback selects another item
       item: selectedItem.get,
       onClone: () => {
         selectedItem.set(loginItemCreate("clone-result"))
+        flush()
         return deferred.promise
       },
     })
@@ -97,6 +103,7 @@ test("cipher detail settles clone loading when the callback selects another item
 
   if (!state) return
   const action = state.handleClone()
+  flush()
   await Promise.resolve()
 
   expect(state.itemId()).toBe("clone-result")
@@ -105,6 +112,7 @@ test("cipher detail settles clone loading when the callback selects another item
   deferred.resolve()
   await action
   dispose?.()
+  flush()
 })
 
 test("cipher detail closes delete confirmation when soft delete selects another item", async () => {
@@ -119,6 +127,7 @@ test("cipher detail closes delete confirmation when soft delete selects another 
       item: selectedItem.get,
       onDelete: () => {
         selectedItem.set(loginItemCreate("trash-next"))
+        flush()
         return deferred.promise
       },
     })
@@ -126,7 +135,9 @@ test("cipher detail closes delete confirmation when soft delete selects another 
 
   if (!state) return
   state.openDeleteDialog(false)
+  flush()
   const action = state.handleConfirmDelete()
+  flush()
   await Promise.resolve()
 
   expect(state.itemId()).toBe("trash-next")
@@ -136,6 +147,7 @@ test("cipher detail closes delete confirmation when soft delete selects another 
   deferred.resolve()
   await action
   dispose?.()
+  flush()
 })
 
 test("cipher detail settles restore loading when the callback selects another item", async () => {
@@ -150,6 +162,7 @@ test("cipher detail settles restore loading when the callback selects another it
       item: selectedItem.get,
       onRestore: () => {
         selectedItem.set(loginItemCreate("restore-result"))
+        flush()
         return deferred.promise
       },
     })
@@ -157,6 +170,7 @@ test("cipher detail settles restore loading when the callback selects another it
 
   if (!state) return
   const action = state.handleRestore()
+  flush()
   await Promise.resolve()
 
   expect(state.itemId()).toBe("restore-result")
@@ -165,6 +179,7 @@ test("cipher detail settles restore loading when the callback selects another it
   deferred.resolve()
   await action
   dispose?.()
+  flush()
 })
 
 test("cipher detail closes permanent-delete confirmation when the item is removed", async () => {
@@ -179,6 +194,7 @@ test("cipher detail closes permanent-delete confirmation when the item is remove
       item: selectedItem.get,
       onDelete: () => {
         selectedItem.set(null)
+        flush()
         return deferred.promise
       },
     })
@@ -186,7 +202,9 @@ test("cipher detail closes permanent-delete confirmation when the item is remove
 
   if (!state) return
   state.openDeleteDialog(true)
+  flush()
   const action = state.handleConfirmDelete()
+  flush()
   await Promise.resolve()
 
   expect(state.item()).toBeNull()
@@ -196,6 +214,7 @@ test("cipher detail closes permanent-delete confirmation when the item is remove
   deferred.resolve()
   await action
   dispose?.()
+  flush()
 })
 
 test("cipher detail clears in-flight loading and confirmation when its state is disposed", async () => {
@@ -214,10 +233,13 @@ test("cipher detail clears in-flight loading and confirmation when its state is 
 
   if (!state) return
   state.openDeleteDialog(false)
+  flush()
   const action = state.handleConfirmDelete()
+  flush()
   expect(state.isActionLoading()).toBe(true)
 
   dispose?.()
+  flush()
   expect(state.isActionLoading()).toBe(false)
   expect(state.isDeleteDialogOpen.get()).toBe(false)
 

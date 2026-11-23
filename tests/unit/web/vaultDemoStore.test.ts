@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { vaultDemoStoreCreate } from "../../../src/web/demo/vaultDemoStoreCreate.js"
 
@@ -22,6 +23,7 @@ test("vault demo store persists active, deleted, and user-scoped favorite state"
   expect(first.deletedItems().every((item) => item.deletedAt !== null)).toBe(true)
 
   first.toggleFavorite("item-personal-sapphire")
+  flush()
   expect(first.favoriteItemIds()).toContain("item-personal-sapphire")
   expect(first.favoriteItemIds()).not.toContain("item-github-enterprise")
 

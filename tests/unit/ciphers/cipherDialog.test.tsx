@@ -1,4 +1,5 @@
-import { render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
+import { render, waitFor } from "@solidjs/testing-library"
 import { describe, expect, test } from "bun:test"
 import { within } from "@testing-library/dom"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
@@ -32,8 +33,9 @@ describe("CipherDialog component", () => {
     // Switch to edit mode by clicking the action toolbar button.
     const editBtn = body.getByRole("button", { name: "Edit" })
     editBtn.click()
+    flush()
 
-    expect(body.getAllByText(/Edit AWS Root Console/).length).toBeGreaterThanOrEqual(1)
+    await waitFor(() => expect(body.getAllByText(/Edit AWS Root Console/).length).toBeGreaterThanOrEqual(1))
 
     screen.unmount()
   })

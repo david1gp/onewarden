@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render, within } from "@solidjs/testing-library"
 import { AdminCollectionsPanel } from "../../../src/web/admin/AdminCollectionsPanel.jsx"
@@ -33,11 +34,13 @@ test("AdminCollectionsPanel switches organizations and selects collections", () 
 
   try {
     fireEvent.click(screen.getByRole("button", { name: "Acme Design Studio" }))
+    flush()
 
     expect(state.collectionState.selectedOrganization()?.id).toBe("organization-acme-design")
     expect(screen.getByText("Collections (4)")).toBeDefined()
 
     fireEvent.click(screen.getByText("Brand Studio"))
+    flush()
 
     expect(state.collectionState.selectedCollectionId()).toBe("collection-acme-design-002")
     expect(screen.getByRole("heading", { level: 2, name: "Brand Studio" })).toBeDefined()
@@ -51,6 +54,7 @@ test("AdminCollectionsPanel searches collections in the selected organization", 
 
   try {
     fireEvent.input(screen.getByPlaceholderText("Search collections..."), { target: { value: "COL-CORE-FIN" } })
+    flush()
 
     expect(screen.getByText("Collections (1)")).toBeDefined()
     expect(screen.getByText("Finance & Banking")).toBeDefined()
@@ -65,6 +69,7 @@ test("AdminCollectionsPanel renders the empty collection state with AA contrast 
 
   try {
     fireEvent.input(screen.getByPlaceholderText("Search collections..."), { target: { value: "no-such-collection" } })
+    flush()
 
     const empty = screen.getByText("No collections found.")
     const container = empty.parentElement as HTMLElement
@@ -82,6 +87,7 @@ test("AdminCollectionsPanel deletes a collection, syncs counts, and reports feed
 
   try {
     fireEvent.click(screen.getByRole("button", { name: "Delete Collection" }))
+    flush()
     await Promise.resolve()
 
     expect(state.collectionState.collectionCount("organization-acme-core")).toBe(8)
@@ -102,6 +108,7 @@ test("AdminCollectionsPanel opens the create dialog with organization members", 
 
   try {
     fireEvent.click(screen.getByRole("button", { name: "New Collection" }))
+    flush()
     const dialog = within(await within(document.body).findByRole("dialog"))
 
     expect(dialog.getByLabelText("Collection Name")).toBeDefined()
@@ -118,6 +125,7 @@ test("AdminCollectionsPanel opens the edit dialog prefilled from the selected co
 
   try {
     fireEvent.click(screen.getByRole("button", { name: "Edit Collection" }))
+    flush()
     const dialog = within(await within(document.body).findByRole("dialog"))
 
     expect((dialog.getByLabelText("Collection Name") as HTMLInputElement).value).toBe("Engineering Infrastructure")

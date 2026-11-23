@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import type { ExtensionFullWindowCommands } from "../../../src/extension/fullwindow/ExtensionFullWindowCommands.js"
@@ -66,12 +67,15 @@ test("extensionFullWindowView shows biometric unlock button when locked and biom
   expect(biometricButton).toBeDefined()
 
   fireEvent.click(biometricButton)
+  flush()
   expect(biometricUnlockCalls).toBe(1)
 
   // Password unlock fallback remains functional
   const input = root.getByLabelText("Master password") as HTMLInputElement
   fireEvent.input(input, { target: { value: "fallback-secret" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Unlock" }))
+  flush()
   expect(passwordUnlockValue).toBe("fallback-secret")
 
   root.unmount()
@@ -136,11 +140,14 @@ test("extensionPopupView renders biometric unlock button and password fallback w
   expect(biometricButton).toBeDefined()
 
   fireEvent.click(biometricButton)
+  flush()
   expect(biometricUnlockCalls).toBe(1)
 
   const input = root.getByLabelText("Master password") as HTMLInputElement
   fireEvent.input(input, { target: { value: "popup-password" } })
+  flush()
   fireEvent.click(root.getByRole("button", { name: "Unlock" }))
+  flush()
   expect(passwordUnlockValue).toBe("popup-password")
 
   root.unmount()
@@ -207,6 +214,7 @@ test("extensionFullWindowSettingsPane supports enrollment and revocation actions
   expect(unenrolledRoot.getByText("Biometric unlock is disabled")).toBeDefined()
   const enrollButton = unenrolledRoot.getByRole("button", { name: "Enable biometric unlock" })
   fireEvent.click(enrollButton)
+  flush()
   expect(enrollCalls).toBe(1)
   unenrolledRoot.unmount()
 
@@ -231,6 +239,7 @@ test("extensionFullWindowSettingsPane supports enrollment and revocation actions
   expect(enrolledRoot.getByText("Biometric settings saved.")).toBeDefined()
   const revokeButton = enrolledRoot.getByRole("button", { name: "Disable biometric unlock" })
   fireEvent.click(revokeButton)
+  flush()
   expect(revokeCalls).toBe(1)
   enrolledRoot.unmount()
 })

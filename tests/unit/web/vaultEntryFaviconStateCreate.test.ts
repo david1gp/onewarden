@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot, createSignal } from "solid-js"
+import { createRoot, createSignal, flush } from "solid-js"
 import { vaultEntryFaviconStateCreate } from "../../../src/web/demo/vaultEntryFaviconStateCreate.js"
 
 test("vaultEntryFaviconStateCreate exposes the resolved path and hides the category icon once loaded", () => {
@@ -12,11 +12,15 @@ test("vaultEntryFaviconStateCreate exposes the resolved path and hides the categ
     expect(state.faviconPath()).toBe("/icons/example.com/icon.png?fallback=error")
     expect(state.isLoaded()).toBe(false)
 
-    state.markLoaded(state.faviconImage()!)
-    expect(state.isLoaded()).toBe(true)
+    return () => {
+      state.markLoaded(state.faviconImage()!)
+      flush()
+      expect(state.isLoaded()).toBe(true)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })
 
 test("vaultEntryFaviconStateCreate requests no favicon for missing or unsupported URLs", () => {
@@ -26,12 +30,16 @@ test("vaultEntryFaviconStateCreate requests no favicon for missing or unsupporte
 
     expect(state.faviconPath()).toBeNull()
 
-    setUrl("ssh://bastion.example.net:2222")
-    expect(state.faviconPath()).toBeNull()
-    expect(state.isLoaded()).toBe(false)
+    return () => {
+      setUrl("ssh://bastion.example.net:2222")
+      flush()
+      expect(state.faviconPath()).toBeNull()
+      expect(state.isLoaded()).toBe(false)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })
 
 test("vaultEntryFaviconStateCreate falls back on error and resets when the URL changes", () => {
@@ -39,17 +47,23 @@ test("vaultEntryFaviconStateCreate falls back on error and resets when the URL c
     const [url, setUrl] = createSignal<string | undefined>("https://example.com")
     const state = vaultEntryFaviconStateCreate({ url, categoryIcon: () => "M0 0" })
 
-    state.markLoaded(state.faviconImage()!)
-    state.markFailed(state.faviconImage()!)
-    expect(state.faviconPath()).toBeNull()
-    expect(state.isLoaded()).toBe(false)
+    return () => {
+      state.markLoaded(state.faviconImage()!)
+      flush()
+      state.markFailed(state.faviconImage()!)
+      flush()
+      expect(state.faviconPath()).toBeNull()
+      expect(state.isLoaded()).toBe(false)
 
-    setUrl("https://other.example.com/login")
-    expect(state.faviconPath()).toBe("/icons/other.example.com/icon.png?fallback=error")
-    expect(state.isLoaded()).toBe(false)
+      setUrl("https://other.example.com/login")
+      flush()
+      expect(state.faviconPath()).toBe("/icons/other.example.com/icon.png?fallback=error")
+      expect(state.isLoaded()).toBe(false)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })
 
 test("vaultEntryFaviconStateCreate ignores events from a previous image", () => {
@@ -59,22 +73,30 @@ test("vaultEntryFaviconStateCreate ignores events from a previous image", () => 
     const previousImage = state.faviconImage()!
     const currentPath = "/icons/other.example.com/icon.png?fallback=error"
 
-    setUrl("https://other.example.com/login")
-    state.markFailed(previousImage)
-    state.markLoaded(previousImage)
+    return () => {
+      setUrl("https://other.example.com/login")
+      flush()
+      state.markFailed(previousImage)
+      flush()
+      state.markLoaded(previousImage)
+      flush()
 
-    expect(state.faviconPath()).toBe(currentPath)
-    expect(state.isLoaded()).toBe(false)
+      expect(state.faviconPath()).toBe(currentPath)
+      expect(state.isLoaded()).toBe(false)
 
-    state.markLoaded(state.faviconImage()!)
-    expect(state.isLoaded()).toBe(true)
+      state.markLoaded(state.faviconImage()!)
+      flush()
+      expect(state.isLoaded()).toBe(true)
 
-    state.markFailed(previousImage)
-    expect(state.faviconPath()).toBe(currentPath)
-    expect(state.isLoaded()).toBe(true)
+      state.markFailed(previousImage)
+      flush()
+      expect(state.faviconPath()).toBe(currentPath)
+      expect(state.isLoaded()).toBe(true)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })
 
 test("vaultEntryFaviconStateCreate ignores a detached first A image load after A to B to A", () => {
@@ -83,21 +105,28 @@ test("vaultEntryFaviconStateCreate ignores a detached first A image load after A
     const state = vaultEntryFaviconStateCreate({ url, categoryIcon: () => "M0 0" })
     const firstA = state.faviconImage()!
 
-    setUrl("https://other.example.com")
-    setUrl("https://example.com")
-    const secondA = state.faviconImage()!
+    return () => {
+      setUrl("https://other.example.com")
+      flush()
+      setUrl("https://example.com")
+      flush()
+      const secondA = state.faviconImage()!
 
-    expect(secondA).not.toBe(firstA)
-    state.markLoaded(firstA)
+      expect(secondA).not.toBe(firstA)
+      state.markLoaded(firstA)
+      flush()
 
-    expect(state.faviconPath()).toBe(firstA.path)
-    expect(state.isLoaded()).toBe(false)
+      expect(state.faviconPath()).toBe(firstA.path)
+      expect(state.isLoaded()).toBe(false)
 
-    state.markLoaded(secondA)
-    expect(state.isLoaded()).toBe(true)
+      state.markLoaded(secondA)
+      flush()
+      expect(state.isLoaded()).toBe(true)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })
 
 test("vaultEntryFaviconStateCreate ignores a detached first A image error after A to B to A", () => {
@@ -106,19 +135,26 @@ test("vaultEntryFaviconStateCreate ignores a detached first A image error after 
     const state = vaultEntryFaviconStateCreate({ url, categoryIcon: () => "M0 0" })
     const firstA = state.faviconImage()!
 
-    setUrl("https://other.example.com")
-    setUrl("https://example.com")
-    const secondA = state.faviconImage()!
+    return () => {
+      setUrl("https://other.example.com")
+      flush()
+      setUrl("https://example.com")
+      flush()
+      const secondA = state.faviconImage()!
 
-    expect(secondA).not.toBe(firstA)
-    state.markFailed(firstA)
+      expect(secondA).not.toBe(firstA)
+      state.markFailed(firstA)
+      flush()
 
-    expect(state.faviconPath()).toBe(firstA.path)
-    expect(state.isLoaded()).toBe(false)
+      expect(state.faviconPath()).toBe(firstA.path)
+      expect(state.isLoaded()).toBe(false)
 
-    state.markLoaded(secondA)
-    expect(state.isLoaded()).toBe(true)
+      state.markLoaded(secondA)
+      flush()
+      expect(state.isLoaded()).toBe(true)
 
-    dispose()
-  })
+      dispose()
+      flush()
+    }
+  })()
 })

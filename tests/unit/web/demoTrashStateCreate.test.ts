@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { demoTrashStateCreate } from "../../../src/web/demo/demoTrashStateCreate.js"
 import { vaultTrashDemoData } from "../../../src/web/demo/vaultTrashDemoData.js"
@@ -23,8 +24,10 @@ test("trash state restores items and permanently removes them", () => {
   if (typeof state.restoreItem !== "function" || typeof state.permanentlyDeleteItem !== "function") return
 
   state.restoreItem("item-trash-legacy-db")
+  flush()
   expect(state.items.some((item) => item.id === "item-trash-legacy-db")).toBe(false)
 
   state.permanentlyDeleteItem("item-trash-vpn-cert")
+  flush()
   expect(state.items.some((item) => item.id === "item-trash-vpn-cert")).toBe(false)
 })
