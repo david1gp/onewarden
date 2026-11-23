@@ -1,6 +1,11 @@
 {
   "name": "onewarden",
   "version": "0.1.0",
+  "packageManager": "bun@1.4.0",
+  "engines": {
+    "bun": ">=1.4.0",
+    "node": ">=22"
+  },
   "private": true,
   "license": "MIT",
   "type": "module",
