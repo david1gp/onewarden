@@ -40,7 +40,6 @@ export const CorvuDialogIcon: Component<CorvuDialogIconProps> = (p) => {
   const rest = omit(
     p,
     "variant",
-    "size",
     "class",
     "isLoading",
     "disabled",

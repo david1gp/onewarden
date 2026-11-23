@@ -12,7 +12,6 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
     p,
     "class",
     "variant",
-    "size",
     "newTab",
     "isLoading",
     "icon",

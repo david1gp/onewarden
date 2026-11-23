@@ -33,7 +33,6 @@ export const CorvuPopoverIcon: Component<CorvuPopoverIconProps> = (p) => {
   const rest = omit(
     p,
     "variant",
-    "size",
     "class",
     "isLoading",
     "disabled",

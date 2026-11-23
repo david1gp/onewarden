@@ -10,7 +10,6 @@ function ButtonAnchor(p: ButtonAnchorProps) {
     p,
     "class",
     "variant",
-    "size",
     "newTab",
     "isLoading",
     "icon",
@@ -24,7 +23,6 @@ function ButtonAnchor(p: ButtonAnchorProps) {
     <a
       class={buttonCva2(
         p.variant,
-        p.size,
         "break-all", // line breaks for long links
         p.class,
       )}
