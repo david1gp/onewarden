@@ -1,6 +1,6 @@
-import type { JSX } from "solid-js"
 import { AuthUnlockCard } from "./AuthUnlockCard.jsx"
 import { type AuthUnlockViewProps, authUnlockViewStateCreate } from "./authUnlockViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AuthUnlockView(props: AuthUnlockViewProps): JSX.Element {
   const state = authUnlockViewStateCreate(props)

@@ -1,6 +1,6 @@
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
-import Dialog from "@corvu/dialog"
-import { type JSX, Show } from "solid-js"
+import Dialog from "@corvu-next/dialog"
+import { Show } from "solid-js"
 import { CheckMultiple } from "#ui/input/check/CheckMultiple.jsx"
 import { InputS } from "#ui/input/input/InputS.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -12,12 +12,13 @@ import { classesDialogContentMerge, classesDialogOverlayMerge } from "#ui/intera
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type CipherShareDialogStateProps, cipherShareDialogStateCreate } from "./cipherShareDialogStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function CipherShareDialog(props: CipherShareDialogStateProps): JSX.Element {
   const state = cipherShareDialogStateCreate(props)
 
   return (
-    <Dialog open={state.isOpen()} onOpenChange={state.handleOpenChange}>
+    <Dialog open={state.isOpen()} onOpenChange={state.handleOpenChange} finalFocusEl={props.finalFocusEl}>
       <Dialog.Portal>
         <Dialog.Overlay class={classesDialogOverlayMerge()} />
         <Dialog.Content

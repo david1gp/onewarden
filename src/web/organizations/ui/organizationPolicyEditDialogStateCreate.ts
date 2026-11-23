@@ -45,24 +45,26 @@ export function organizationPolicyEditDialogStateCreate(props: OrganizationPolic
     typeof initialRaw?.maxExpirationDays === "number" ? initialRaw.maxExpirationDays : 7,
   )
 
-  createEffect(() => {
-    const pol = props.policy()
-    if (pol) {
-      enabledSignal.set(pol.enabled)
-      errorMessageSignal.set(null)
+  createEffect(
+    () => props.policy(),
+    (pol) => {
+      if (pol) {
+        enabledSignal.set(pol.enabled)
+        errorMessageSignal.set(null)
 
-      const rawData = pol.data as Record<string, unknown> | null
-      if (rawData && typeof rawData === "object") {
-        if (typeof rawData.minLength === "number") minLengthSignal.set(rawData.minLength)
-        if (typeof rawData.requireUpper === "boolean") requireUpperSignal.set(rawData.requireUpper)
-        if (typeof rawData.requireLower === "boolean") requireLowerSignal.set(rawData.requireLower)
-        if (typeof rawData.requireNumber === "boolean") requireNumberSignal.set(rawData.requireNumber)
-        if (typeof rawData.requireSpecial === "boolean") requireSpecialSignal.set(rawData.requireSpecial)
-        if (typeof rawData.defaultLength === "number") defaultGenLengthSignal.set(rawData.defaultLength)
-        if (typeof rawData.maxExpirationDays === "number") maxExpirationDaysSignal.set(rawData.maxExpirationDays)
+        const rawData = pol.data as Record<string, unknown> | null
+        if (rawData && typeof rawData === "object") {
+          if (typeof rawData.minLength === "number") minLengthSignal.set(rawData.minLength)
+          if (typeof rawData.requireUpper === "boolean") requireUpperSignal.set(rawData.requireUpper)
+          if (typeof rawData.requireLower === "boolean") requireLowerSignal.set(rawData.requireLower)
+          if (typeof rawData.requireNumber === "boolean") requireNumberSignal.set(rawData.requireNumber)
+          if (typeof rawData.requireSpecial === "boolean") requireSpecialSignal.set(rawData.requireSpecial)
+          if (typeof rawData.defaultLength === "number") defaultGenLengthSignal.set(rawData.defaultLength)
+          if (typeof rawData.maxExpirationDays === "number") maxExpirationDaysSignal.set(rawData.maxExpirationDays)
+        }
       }
-    }
-  })
+    },
+  )
 
   const policyName = () => {
     const pol = props.policy()

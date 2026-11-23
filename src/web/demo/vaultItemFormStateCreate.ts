@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultAvailableCollectionsResolve } from "./vaultAvailableCollectionsResolve.js"
 import { vaultAvailableFoldersResolve } from "./vaultAvailableFoldersResolve.js"
@@ -23,11 +23,13 @@ function customFieldValueFind(customFields: readonly VaultItemCustomField[] | un
 
 export function vaultItemFormStateCreate(props: VaultItemFormProps) {
   const currentItem = () => props.item?.() ?? null
-  const initial = currentItem()
+  const initial = untrack(currentItem)
 
   const id = initial?.id ?? ""
   const title = createSignalObject(initial?.title ?? "")
-  const category = createSignalObject<VaultItem["category"]>(initial?.category ?? props.initialCategory ?? "login")
+  const category = createSignalObject<VaultItem["category"]>(
+    initial?.category ?? untrack(() => props.initialCategory) ?? "login",
+  )
   const ownership = createSignalObject<VaultItem["ownership"]>(initial?.ownership ?? "personal")
   const collectionIds = createSignalObject<string[]>(initial?.collectionIds ? [...initial.collectionIds] : [])
   const folder = createSignalObject<string>(initial?.folder ?? "")

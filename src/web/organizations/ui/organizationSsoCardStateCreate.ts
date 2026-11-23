@@ -37,26 +37,28 @@ export function organizationSsoCardStateCreate(props: OrganizationSsoCardProps) 
   const errorMessageSignal = createSignalObject<string | null>(null)
   const successMessageSignal = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    const ssoData = props.sso()
-    if (ssoData) {
-      enabledSignal.set(ssoData.Enabled)
-      identifierSignal.set(ssoData.Identifier ?? "")
+  createEffect(
+    () => props.sso(),
+    (ssoData) => {
+      if (ssoData) {
+        enabledSignal.set(ssoData.Enabled)
+        identifierSignal.set(ssoData.Identifier ?? "")
 
-      const raw = ssoData.Data as Record<string, unknown> | null
-      if (raw) {
-        if (typeof raw.Authority === "string") authoritySignal.set(raw.Authority)
-        if (typeof raw.ClientId === "string") clientIdSignal.set(raw.ClientId)
-        if (typeof raw.ClientSecret === "string") clientSecretSignal.set(raw.ClientSecret)
-        if (typeof raw.MetadataAddress === "string") metadataAddressSignal.set(raw.MetadataAddress)
-        if (raw.SsoType === 2 || raw.ssoType === 2) {
-          ssoTypeSignal.set("saml")
-        } else {
-          ssoTypeSignal.set("oidc")
+        const raw = ssoData.Data as Record<string, unknown> | null
+        if (raw) {
+          if (typeof raw.Authority === "string") authoritySignal.set(raw.Authority)
+          if (typeof raw.ClientId === "string") clientIdSignal.set(raw.ClientId)
+          if (typeof raw.ClientSecret === "string") clientSecretSignal.set(raw.ClientSecret)
+          if (typeof raw.MetadataAddress === "string") metadataAddressSignal.set(raw.MetadataAddress)
+          if (raw.SsoType === 2 || raw.ssoType === 2) {
+            ssoTypeSignal.set("saml")
+          } else {
+            ssoTypeSignal.set("oidc")
+          }
         }
       }
-    }
-  })
+    },
+  )
 
   const urls = () => props.sso()?.Urls ?? null
 

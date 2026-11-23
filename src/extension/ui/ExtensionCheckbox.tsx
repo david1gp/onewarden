@@ -1,6 +1,6 @@
-import type { JSX } from "solid-js"
 import { Label } from "#ui/input/label/Label.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
+import { type JSX } from "@solidjs/web"
 
 interface ExtensionCheckboxProps {
   checked: boolean

@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -8,6 +8,7 @@ import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AccountProfileCardProps, accountProfileCardStateCreate } from "./accountProfileCardStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element {
   const state = accountProfileCardStateCreate(props)
@@ -77,7 +78,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
                 placeholder="Enter your name"
                 value={state.nameInput()}
                 onInput={(e) => state.setNameInput(e.currentTarget.value)}
-                maxLength={50}
+                maxlength={50}
                 class="h-9 w-full max-w-md rounded-md border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>

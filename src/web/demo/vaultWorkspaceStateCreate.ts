@@ -1,4 +1,4 @@
-import { createEffect, createMemo, onCleanup, onMount } from "solid-js"
+import { createEffect, createMemo, onCleanup, onSettled, untrack } from "solid-js"
 import * as v from "valibot"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { type VaultSort, vaultSortSchema } from "../../shared/vault/vaultSortSchema.js"
@@ -95,10 +95,11 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
   const apiItems = createSignalObject<readonly VaultItem[] | null>(null)
   const isApiBacked = props.apiBacked ?? false
   let apiListRequested = false
-  const urlState =
+  const urlState = untrack(() =>
     props.enableUrlSync && (props.search !== undefined || typeof window !== "undefined")
       ? vaultUrlStateParse(props.search?.() ?? window.location.search)
-      : {}
+      : {},
+  )
 
   const localItems =
     props.items === undefined && props.initialItems !== undefined
@@ -130,7 +131,7 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
   const selectedCollection = createSignalObject<string | null>(urlState.collection ?? props.defaultCollection ?? null)
   const searchQuery = createSignalObject(urlState.search ?? "")
   const selectedItemId = createSignalObject<string | null>(
-    urlState.selectedItemId ?? props.defaultSelectedId ?? (items().length > 0 ? (items()[0]?.id ?? null) : null),
+    urlState.selectedItemId ?? untrack(() => props.defaultSelectedId ?? items()[0]?.id) ?? null,
   )
   const formMode = createSignalObject<"none" | "add" | "edit">("none")
   const activeMobileTab = createSignalObject<"nav" | "list" | "detail">("list")
@@ -201,7 +202,7 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     selectedFolder.set(null)
     selectedCollection.set(null)
     activeMobileTab.set("list")
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const selectCategory = (category: string) => {
@@ -209,21 +210,21 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     selectedFolder.set(null)
     selectedCollection.set(null)
     activeMobileTab.set("list")
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const selectFolder = (folder: string | null) => {
     selectedFolder.set(folder)
     selectedCollection.set(null)
     activeMobileTab.set("list")
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const selectCollection = (collection: string | null) => {
     selectedCollection.set(collection)
     selectedFolder.set(null)
     activeMobileTab.set("list")
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const selectItem = (id: string) => {
@@ -232,12 +233,12 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     activeMobileTab.set("detail")
     props.onSelectItem?.(id)
     if (isApiBacked) void cipherRefresh(id).catch(() => {})
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const setSearchQuery = (query: string) => {
     searchQuery.set(query)
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const clearSearch = () => setSearchQuery("")
@@ -248,7 +249,7 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     selectedFolder.set(null)
     selectedCollection.set(null)
     searchQuery.set("")
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const startAdd = () => {
@@ -268,7 +269,7 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     selectedItemId.set(id)
     formMode.set("none")
     activeMobileTab.set(mobileTab)
-    syncUrlIfEnabled()
+    queueMicrotask(syncUrlIfEnabled)
   }
 
   const saveItem = (itemToSave: VaultItem) => {
@@ -545,46 +546,55 @@ export function vaultWorkspaceStateCreate(props: VaultWorkspaceProps = {}) {
     })
   }
 
-  createEffect(() => {
-    if (!isApiBacked || apiListRequested || props.loadItemsOnMount === false) return
-    if (props.loadItemsWhen !== undefined && !props.loadItemsWhen()) return
-    if (props.adapter === undefined && !session.isUnlocked()) return
-    apiListRequested = true
-    void adapter.list().then((result) => {
-      if (!result.success) return
-      cipherItems.set(result.data)
-      apiItems.set(result.data.map(vaultItemFromCipher))
-      localItems?.set(result.data.map(vaultItemFromCipher))
-      const selectedId = selectedItemId.get()
-      if (selectedId === null || !result.data.some((cipher) => cipher.id === selectedId)) {
-        selectedItemId.set(result.data[0]?.id ?? null)
-      }
-      const detailId = result.data.some((cipher) => cipher.id === selectedId)
-        ? selectedId
-        : (result.data[0]?.id ?? null)
-      if (detailId !== null) void cipherRefresh(detailId).catch(() => {})
-    })
-  })
+  createEffect(
+    () =>
+      isApiBacked &&
+      props.loadItemsOnMount !== false &&
+      (props.loadItemsWhen?.() ?? true) &&
+      (props.adapter !== undefined || session.isUnlocked()),
+    (shouldLoad) => {
+      if (!shouldLoad || apiListRequested) return
+      apiListRequested = true
+      void adapter.list().then((result) => {
+        if (!result.success) return
+        cipherItems.set(result.data)
+        apiItems.set(result.data.map(vaultItemFromCipher))
+        localItems?.set(result.data.map(vaultItemFromCipher))
+        const selectedId = selectedItemId.get()
+        if (selectedId === null || !result.data.some((cipher) => cipher.id === selectedId)) {
+          selectedItemId.set(result.data[0]?.id ?? null)
+        }
+        const detailId = result.data.some((cipher) => cipher.id === selectedId)
+          ? selectedId
+          : (result.data[0]?.id ?? null)
+        if (detailId !== null) void cipherRefresh(detailId).catch(() => {})
+      })
+    },
+  )
 
   let initialDetailLoadedId: string | null = null
-  createEffect(() => {
-    if (!isApiBacked || props.loadItemsOnMount !== false) return
-    const availableItems = items()
-    const selectedId = selectedItemId.get()
-    const detailId = availableItems.some((item) => item.id === selectedId)
-      ? selectedId
-      : (availableItems[0]?.id ?? null)
-    if (detailId === null || initialDetailLoadedId === detailId) return
-    initialDetailLoadedId = detailId
-    if (selectedId !== detailId) {
-      selectedItemId.set(detailId)
-      activeMobileTab.set("detail")
-      props.onSelectItem?.(detailId)
-    }
-    void cipherRefresh(detailId).catch(() => {})
-  })
+  createEffect(
+    () => {
+      if (!isApiBacked || props.loadItemsOnMount !== false) return null
+      const availableItems = items()
+      const selectedId = selectedItemId.get()
+      return availableItems.some((item) => item.id === selectedId) ? selectedId : (availableItems[0]?.id ?? null)
+    },
+    (detailId) => {
+      if (detailId === null || initialDetailLoadedId === detailId) return
+      initialDetailLoadedId = detailId
+      if (untrack(selectedItemId.get) !== detailId) {
+        queueMicrotask(() => {
+          selectedItemId.set(detailId)
+          activeMobileTab.set("detail")
+          props.onSelectItem?.(detailId)
+        })
+      }
+      void cipherRefresh(detailId).catch(() => {})
+    },
+  )
 
-  onMount(() => {
+  onSettled(() => {
     if (typeof document !== "undefined" && props.enableKeyboardWorkflows !== false) {
       document.addEventListener("keydown", handleKeyDown)
     }

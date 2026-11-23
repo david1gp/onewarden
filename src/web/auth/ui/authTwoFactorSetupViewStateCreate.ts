@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import * as v from "valibot"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { base64UrlDecode } from "../../../shared/crypto/base64UrlDecode.js"
@@ -96,7 +96,7 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     webAuthnEnabled.set(enabledList.includes(twoFactorProviderType.webauthn))
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (session.session()) {
       void loadProviders()
     }

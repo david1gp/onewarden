@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { OrganizationNav } from "./OrganizationNav.jsx"
@@ -27,6 +27,7 @@ import {
   type OrganizationWorkspaceProps,
   organizationWorkspaceStateCreate,
 } from "./organizationWorkspaceStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.Element {
   const state = organizationWorkspaceStateCreate(props)

@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -6,6 +6,7 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AccountDevicesCardProps, accountDevicesCardStateCreate } from "./accountDevicesCardStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AccountDevicesCard(props: AccountDevicesCardProps): JSX.Element {
   const state = accountDevicesCardStateCreate(props)

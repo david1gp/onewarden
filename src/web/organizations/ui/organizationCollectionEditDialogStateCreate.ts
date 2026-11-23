@@ -22,23 +22,25 @@ export function organizationCollectionEditDialogStateCreate(props: OrganizationC
   const isSubmitting = createSignalObject(false)
   const errorSignal = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    const col = props.collection()
-    if (props.isOpen() && col) {
-      nameSignal.set(col.name)
-      externalIdSignal.set(col.externalId ?? "")
-      const initialMap: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
-      for (const u of col.users ?? []) {
-        initialMap[u.id] = {
-          hidePasswords: u.hidePasswords,
-          manage: u.manage,
-          readOnly: u.readOnly,
+  createEffect(
+    () => (props.isOpen() ? props.collection() : null),
+    (col) => {
+      if (col) {
+        nameSignal.set(col.name)
+        externalIdSignal.set(col.externalId ?? "")
+        const initialMap: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
+        for (const u of col.users ?? []) {
+          initialMap[u.id] = {
+            hidePasswords: u.hidePasswords,
+            manage: u.manage,
+            readOnly: u.readOnly,
+          }
         }
+        memberAccessSignal.set(initialMap)
+        errorSignal.set(null)
       }
-      memberAccessSignal.set(initialMap)
-      errorSignal.set(null)
-    }
-  })
+    },
+  )
 
   const handleNameInput = (event: Event) => {
     const target = event.target as HTMLInputElement

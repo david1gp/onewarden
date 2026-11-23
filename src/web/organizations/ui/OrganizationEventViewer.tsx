@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
@@ -8,6 +8,7 @@ import {
   type OrganizationEventViewerProps,
   organizationEventViewerStateCreate,
 } from "./organizationEventViewerStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationEventViewer(props: OrganizationEventViewerProps): JSX.Element {
   const state = organizationEventViewerStateCreate(props)

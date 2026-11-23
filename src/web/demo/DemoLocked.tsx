@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -9,6 +9,7 @@ import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function DemoLocked(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoLockedStateCreate()

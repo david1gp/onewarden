@@ -1,6 +1,6 @@
-import type { JSX } from "solid-js"
 import { VaultShell } from "./VaultShell.jsx"
 import { vaultShellStateCreate, type WebVaultShellProps } from "./vaultShellStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function WebVaultShell(props: WebVaultShellProps = {}): JSX.Element {
   const state = vaultShellStateCreate(props)

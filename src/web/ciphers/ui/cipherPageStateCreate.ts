@@ -1,4 +1,4 @@
-import { createEffect } from "solid-js"
+import { createEffect, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherDialogMode } from "../schemas/cipherDialogModeSchema.js"
 import type { CipherFormData } from "../schemas/cipherFormDataSchema.js"
@@ -17,7 +17,7 @@ export interface CipherPageStateProps {
 }
 
 export function cipherPageStateCreate(props: CipherPageStateProps) {
-  const mode = createSignalObject<CipherDialogMode>(props.initialMode ? props.initialMode() : "view")
+  const mode = createSignalObject<CipherDialogMode>(untrack(() => props.initialMode?.() ?? "view"))
   const currentItem = createSignalObject<CipherItem | null>(null)
   const isLoading = createSignalObject(false)
   const isSaving = createSignalObject(false)
@@ -42,11 +42,12 @@ export function cipherPageStateCreate(props: CipherPageStateProps) {
     throw new Error(message)
   }
 
-  createEffect(() => {
-    if (props.initialMode) {
-      mode.set(props.initialMode())
-    }
-  })
+  createEffect(
+    () => props.initialMode?.(),
+    (initialMode) => {
+      if (initialMode !== undefined) mode.set(initialMode)
+    },
+  )
 
   const loadCipher = async (id: string) => {
     const requestId = ++loadRequestId
@@ -64,17 +65,19 @@ export function cipherPageStateCreate(props: CipherPageStateProps) {
     }
   }
 
-  createEffect(() => {
-    const id = props.cipherId?.()
-    if (id) {
-      void loadCipher(id)
-      return
-    }
-    currentItem.set(null)
-    loadRequestId += 1
-    mutationRequestBegin()
-    isLoading.set(false)
-  })
+  createEffect(
+    () => props.cipherId?.(),
+    (id) => {
+      if (id) {
+        void loadCipher(id)
+        return
+      }
+      currentItem.set(null)
+      loadRequestId += 1
+      mutationRequestBegin()
+      isLoading.set(false)
+    },
+  )
 
   const handleSwitchToEdit = () => {
     mode.set("edit")

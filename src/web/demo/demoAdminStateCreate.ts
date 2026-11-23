@@ -1,4 +1,4 @@
-import { createEffect } from "solid-js"
+import { createEffect, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { adminDemoStateCreate } from "./adminDemoStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
@@ -19,9 +19,14 @@ function demoAdminLoginPathCheck(pathname: string) {
 export function demoAdminStateCreate(props: DemoAdminStateProps = {}) {
   const adminState = adminDemoStateCreate()
   const pathname = props.pathname ?? (() => urlDemo(pageNameDemo.admin))
-  const loginVisible = createSignalObject(demoAdminLoginPathCheck(pathname()))
+  const loginVisible = createSignalObject(untrack(() => demoAdminLoginPathCheck(pathname())))
 
-  createEffect(() => loginVisible.set(demoAdminLoginPathCheck(pathname())))
+  createEffect(
+    () => demoAdminLoginPathCheck(pathname()),
+    (value) => {
+      loginVisible.set(value)
+    },
+  )
   const loginShow = () => {
     loginVisible.set(true)
     props.navigate?.(`${urlDemo(pageNameDemo.admin)}/login${props.search?.() ?? ""}${props.hash?.() ?? ""}`)

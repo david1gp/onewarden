@@ -1,4 +1,4 @@
-import { createEffect } from "solid-js"
+import { createEffect, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { webAdminApiClientCreate } from "../model/webAdminApiClientCreate.js"
@@ -33,12 +33,19 @@ export function adminDashboardViewStateCreate(props: AdminDashboardViewProps) {
   const pathname = props.pathname ?? (() => (typeof window === "undefined" ? "/admin-ui" : window.location.pathname))
   const search = props.search ?? (() => (typeof window === "undefined" ? "" : window.location.search))
   const hash = props.hash ?? (() => (typeof window === "undefined" ? "" : window.location.hash))
-  const currentTab = createSignalObject<AdminDashboardTab>(adminDashboardTabResolve(pathname(), search()))
+  const currentTab = createSignalObject<AdminDashboardTab>(
+    untrack(() => adminDashboardTabResolve(pathname(), search())),
+  )
   const successMessage = createSignalObject<string | null>(null)
   const errorMessage = createSignalObject<string | null>(null)
   const isLoggingOut = createSignalObject(false)
 
-  createEffect(() => currentTab.set(adminDashboardTabResolve(pathname(), search())))
+  createEffect(
+    () => adminDashboardTabResolve(pathname(), search()),
+    (value) => {
+      currentTab.set(value)
+    },
+  )
 
   const notifySuccess = (msg: string) => {
     successMessage.set(msg)

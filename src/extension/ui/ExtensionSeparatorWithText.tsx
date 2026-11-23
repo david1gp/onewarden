@@ -1,5 +1,5 @@
-import type { ComponentProps } from "solid-js"
 import { SeparatorWithText } from "#ui/static/separator/SeparatorWithText.jsx"
+import { type ComponentProps } from "@solidjs/web"
 
 /** Text separator using the extension semantic boundary color. */
 export function ExtensionSeparatorWithText(p: ComponentProps<typeof SeparatorWithText>) {

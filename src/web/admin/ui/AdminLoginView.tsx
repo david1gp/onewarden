@@ -1,10 +1,11 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AdminLoginViewProps, adminLoginViewStateCreate } from "./adminLoginViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AdminLoginView(props: AdminLoginViewProps): JSX.Element {
   const state = adminLoginViewStateCreate(props)

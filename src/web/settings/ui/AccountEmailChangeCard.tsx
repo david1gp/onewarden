@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -9,6 +9,7 @@ import {
   type AccountEmailChangeCardProps,
   accountEmailChangeCardStateCreate,
 } from "./accountEmailChangeCardStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AccountEmailChangeCard(props: AccountEmailChangeCardProps): JSX.Element {
   const state = accountEmailChangeCardStateCreate(props)

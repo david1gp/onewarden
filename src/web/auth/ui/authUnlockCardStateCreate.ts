@@ -1,5 +1,5 @@
-import type { JSX } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
+import { type JSX } from "@solidjs/web"
 
 export type AuthUnlockHeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 

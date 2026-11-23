@@ -1,10 +1,11 @@
-import { createMemo, type JSX } from "solid-js"
+import { createMemo } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { passphraseGenerate } from "../../shared/crypto/passphraseGenerate.js"
 import { passwordGenerate } from "../../shared/crypto/passwordGenerate.js"
 import { extensionGeneratorPreferencesDefault } from "../storage/extensionGeneratorPreferencesDefault.js"
 import type { ExtensionGeneratorPreferences } from "../storage/extensionGeneratorPreferencesSchema.js"
 import { extensionFullWindowGeneratorMode } from "./ExtensionFullWindowGeneratorMode.js"
+import { type JSX } from "@solidjs/web"
 
 type PasswordCopyStatus = "idle" | "copying" | "copied" | "error"
 
@@ -26,73 +27,40 @@ export function extensionFullWindowGeneratorPaneStateCreate(
     onPreferencesChange?: (preferences: ExtensionGeneratorPreferences) => void
   } = {},
 ) {
-  const initialPreferences: ExtensionGeneratorPreferences = options.initialPreferences ?? {
+  type Preferences = ExtensionGeneratorPreferences
+  type CharacterGroup = keyof Preferences["password"]["characterPolicy"]
+  const initialPreferences: Preferences = options.initialPreferences ?? {
     ...extensionGeneratorPreferencesDefault,
     mode: options.initialMode ?? extensionFullWindowGeneratorMode.passphrase,
   }
-  const modeValueSignal = createSignalObject<string>(initialPreferences.mode)
-  const lengthSignal = createSignalObject(initialPreferences.password.length)
-  const lowercaseSignal = createSignalObject(initialPreferences.password.characterPolicy.lowercase)
-  const uppercaseSignal = createSignalObject(initialPreferences.password.characterPolicy.uppercase)
-  const numbersSignal = createSignalObject(initialPreferences.password.characterPolicy.numbers)
-  const symbolsSignal = createSignalObject(initialPreferences.password.characterPolicy.symbols)
-  const wordCountSignal = createSignalObject(initialPreferences.passphrase.numWords)
-  const wordSeparatorSignal = createSignalObject(initialPreferences.passphrase.wordSeparator)
-  const includeNumberSignal = createSignalObject(initialPreferences.passphrase.includeNumber)
-  const passwordSignal = createSignalObject(options.initialPassword ?? "")
-  const passwordVisibleSignal = createSignalObject(
-    options.initialPasswordVisible ?? initialPreferences.passwordVisible ?? true,
+  const preferences = createSignalObject({
+    ...initialPreferences,
+    passwordVisible: options.initialPasswordVisible ?? initialPreferences.passwordVisible ?? true,
+  })
+
+  const generate = (next: Preferences) =>
+    next.mode === extensionFullWindowGeneratorMode.passphrase
+      ? (options.passphraseGenerate ?? passphraseGenerate)(next.passphrase)
+      : (options.passwordGenerate ?? passwordGenerate)(next.password)
+
+  const initialGeneration = options.initialPassword === undefined ? generate(initialPreferences) : undefined
+  const passwordSignal = createSignalObject(
+    options.initialPassword ?? (initialGeneration?.success ? initialGeneration.data : ""),
   )
   const copyStatusSignal = createSignalObject<PasswordCopyStatus>(options.initialCopyStatus ?? "idle")
-  const errorMessageSignal = createSignalObject<string | null>(options.initialErrorMessage ?? null)
-
-  const passphraseMode = () => modeValueSignal.get() === extensionFullWindowGeneratorMode.passphrase
-
-  const enabledCharacterGroupCount = createMemo(
-    () =>
-      Number(lowercaseSignal.get()) +
-      Number(uppercaseSignal.get()) +
-      Number(numbersSignal.get()) +
-      Number(symbolsSignal.get()),
+  const errorMessageSignal = createSignalObject<string | null>(
+    options.initialErrorMessage ?? (initialGeneration?.success === false ? initialGeneration.errorMessage : null),
   )
 
-  const preferencesChanged = () => {
-    options.onPreferencesChange?.({
-      mode: modeValueSignal.get() as ExtensionGeneratorPreferences["mode"],
-      passwordVisible: passwordVisibleSignal.get(),
-      password: {
-        length: lengthSignal.get(),
-        characterPolicy: {
-          lowercase: lowercaseSignal.get(),
-          uppercase: uppercaseSignal.get(),
-          numbers: numbersSignal.get(),
-          symbols: symbolsSignal.get(),
-        },
-      },
-      passphrase: {
-        numWords: wordCountSignal.get(),
-        wordSeparator: wordSeparatorSignal.get(),
-        includeNumber: includeNumberSignal.get(),
-      },
-    })
-  }
+  const passphraseMode = () => preferences.get().mode === extensionFullWindowGeneratorMode.passphrase
+  const wordCount = () => preferences.get().passphrase.numWords
+  const characterGroupEnabled = (group: CharacterGroup) => preferences.get().password.characterPolicy[group]
+  const enabledCharacterGroupCount = createMemo(
+    () => Object.values(preferences.get().password.characterPolicy).filter(Boolean).length,
+  )
 
-  const passwordRegenerate = () => {
-    const result = passphraseMode()
-      ? (options.passphraseGenerate ?? passphraseGenerate)({
-          numWords: wordCountSignal.get(),
-          wordSeparator: wordSeparatorSignal.get(),
-          includeNumber: includeNumberSignal.get(),
-        })
-      : (options.passwordGenerate ?? passwordGenerate)({
-          length: lengthSignal.get(),
-          characterPolicy: {
-            lowercase: lowercaseSignal.get(),
-            uppercase: uppercaseSignal.get(),
-            numbers: numbersSignal.get(),
-            symbols: symbolsSignal.get(),
-          },
-        })
+  const passwordRegenerate = (next = preferences.get()) => {
+    const result = generate(next)
     if (!result.success) {
       errorMessageSignal.set(result.errorMessage)
       return
@@ -102,69 +70,69 @@ export function extensionFullWindowGeneratorPaneStateCreate(
     errorMessageSignal.set(null)
   }
 
+  const preferencesUpdate = (next: Preferences, regenerate = true) => {
+    preferences.set(next)
+    if (regenerate) passwordRegenerate(next)
+    options.onPreferencesChange?.(next)
+  }
+
   const modeSignal: SignalObject<string> = {
-    get: modeValueSignal.get,
+    get: () => preferences.get().mode,
     set: (mode) => {
-      if (!(mode in extensionFullWindowGeneratorMode)) return
-      if (mode === modeValueSignal.get()) return
-      modeValueSignal.set(mode)
-      passwordRegenerate()
-      preferencesChanged()
+      const current = preferences.get()
+      if (mode !== extensionFullWindowGeneratorMode.passphrase && mode !== extensionFullWindowGeneratorMode.password)
+        return
+      if (mode !== current.mode) preferencesUpdate({ ...current, mode })
     },
   }
 
-  const characterGroupSet = (signal: SignalObject<boolean>, enabled: boolean) => {
-    if (!enabled && enabledCharacterGroupCount() === 1) return
-    signal.set(enabled)
-    passwordRegenerate()
-    preferencesChanged()
+  const characterGroupSet = (group: CharacterGroup, enabled: boolean) => {
+    if (!enabled && characterGroupEnabled(group) && enabledCharacterGroupCount() === 1) return
+    const current = preferences.get()
+    preferencesUpdate({
+      ...current,
+      password: {
+        ...current.password,
+        characterPolicy: { ...current.password.characterPolicy, [group]: enabled },
+      },
+    })
   }
-
-  const lowercaseSet = (enabled: boolean) => characterGroupSet(lowercaseSignal, enabled)
-  const uppercaseSet = (enabled: boolean) => characterGroupSet(uppercaseSignal, enabled)
-  const numbersSet = (enabled: boolean) => characterGroupSet(numbersSignal, enabled)
-  const symbolsSet = (enabled: boolean) => characterGroupSet(symbolsSignal, enabled)
-  const lowercaseDisabled = createMemo(() => lowercaseSignal.get() && enabledCharacterGroupCount() === 1)
-  const uppercaseDisabled = createMemo(() => uppercaseSignal.get() && enabledCharacterGroupCount() === 1)
-  const numbersDisabled = createMemo(() => numbersSignal.get() && enabledCharacterGroupCount() === 1)
-  const symbolsDisabled = createMemo(() => symbolsSignal.get() && enabledCharacterGroupCount() === 1)
+  const characterGroupDisabled = (group: CharacterGroup) =>
+    characterGroupEnabled(group) && enabledCharacterGroupCount() === 1
 
   const passwordVisibilityToggle = () => {
-    passwordVisibleSignal.set(!passwordVisibleSignal.get())
-    preferencesChanged()
+    const current = preferences.get()
+    preferencesUpdate({ ...current, passwordVisible: !current.passwordVisible }, false)
   }
   const passwordLengthSet = (length: number) => {
     if (!Number.isFinite(length)) return
-    lengthSignal.set(Math.min(128, Math.max(5, Math.trunc(length))))
-    passwordRegenerate()
-    preferencesChanged()
+    const current = preferences.get()
+    preferencesUpdate({
+      ...current,
+      password: { ...current.password, length: Math.min(128, Math.max(5, Math.trunc(length))) },
+    })
   }
   const passwordLengthInput: JSX.EventHandlerUnion<HTMLInputElement, InputEvent> = (event) =>
     passwordLengthSet(Number(event.currentTarget.value))
 
-  const wordCountSet = (wordCount: number) => {
-    if (!Number.isFinite(wordCount)) return
-    wordCountSignal.set(Math.min(PASSPHRASE_WORDS_MAX, Math.max(PASSPHRASE_WORDS_MIN, Math.trunc(wordCount))))
-    passwordRegenerate()
-    preferencesChanged()
+  const passphraseUpdate = (update: Partial<Preferences["passphrase"]>) => {
+    const current = preferences.get()
+    preferencesUpdate({ ...current, passphrase: { ...current.passphrase, ...update } })
+  }
+  const wordCountSet = (count: number) => {
+    if (!Number.isFinite(count)) return
+    passphraseUpdate({ numWords: Math.min(PASSPHRASE_WORDS_MAX, Math.max(PASSPHRASE_WORDS_MIN, Math.trunc(count))) })
   }
   const wordCountInput: JSX.EventHandlerUnion<HTMLInputElement, InputEvent> = (event) =>
     wordCountSet(Number(event.currentTarget.value))
 
-  const wordSeparatorSet = (wordSeparator: string) => {
-    const characters = [...wordSeparator]
-    wordSeparatorSignal.set(characters.length === 0 ? "" : (characters.at(-1) ?? ""))
-    passwordRegenerate()
-    preferencesChanged()
-  }
+  const wordSeparatorSet = (separator: string) => passphraseUpdate({ wordSeparator: [...separator].at(-1) ?? "" })
   const wordSeparatorInput: JSX.EventHandlerUnion<HTMLInputElement, InputEvent> = (event) =>
     wordSeparatorSet(event.currentTarget.value)
 
-  const includeNumberSet = (includeNumber: boolean) => {
-    includeNumberSignal.set(includeNumber)
-    passwordRegenerate()
-    preferencesChanged()
-  }
+  const includeNumberSet = (includeNumber: boolean) => passphraseUpdate({ includeNumber })
+  const lengthSignal: SignalObject<number> = { get: () => preferences.get().password.length, set: passwordLengthSet }
+  const wordCountSignal: SignalObject<number> = { get: wordCount, set: wordCountSet }
 
   const passwordCopy = async () => {
     copyStatusSignal.set("copying")
@@ -181,40 +149,38 @@ export function extensionFullWindowGeneratorPaneStateCreate(
     }
   }
 
-  if (options.initialPassword === undefined) passwordRegenerate()
-
   return {
     modeSignal,
     modeOptions: () => [extensionFullWindowGeneratorMode.passphrase, extensionFullWindowGeneratorMode.password],
     passphraseMode,
     lengthSignal,
-    lowercase: lowercaseSignal.get,
-    uppercase: uppercaseSignal.get,
-    numbers: numbersSignal.get,
-    symbols: symbolsSignal.get,
-    lowercaseSet,
-    uppercaseSet,
-    numbersSet,
-    symbolsSet,
-    lowercaseDisabled,
-    uppercaseDisabled,
-    numbersDisabled,
-    symbolsDisabled,
+    lowercase: () => characterGroupEnabled("lowercase"),
+    uppercase: () => characterGroupEnabled("uppercase"),
+    numbers: () => characterGroupEnabled("numbers"),
+    symbols: () => characterGroupEnabled("symbols"),
+    lowercaseSet: (enabled: boolean) => characterGroupSet("lowercase", enabled),
+    uppercaseSet: (enabled: boolean) => characterGroupSet("uppercase", enabled),
+    numbersSet: (enabled: boolean) => characterGroupSet("numbers", enabled),
+    symbolsSet: (enabled: boolean) => characterGroupSet("symbols", enabled),
+    lowercaseDisabled: () => characterGroupDisabled("lowercase"),
+    uppercaseDisabled: () => characterGroupDisabled("uppercase"),
+    numbersDisabled: () => characterGroupDisabled("numbers"),
+    symbolsDisabled: () => characterGroupDisabled("symbols"),
     wordCountSignal,
-    wordCount: wordCountSignal.get,
+    wordCount,
     wordCountSet,
     wordCountInput,
-    wordSeparator: wordSeparatorSignal.get,
+    wordSeparator: () => preferences.get().passphrase.wordSeparator,
     wordSeparatorSet,
     wordSeparatorInput,
-    includeNumber: includeNumberSignal.get,
+    includeNumber: () => preferences.get().passphrase.includeNumber,
     includeNumberSet,
     password: passwordSignal.get,
-    passwordVisible: passwordVisibleSignal.get,
+    passwordVisible: () => preferences.get().passwordVisible,
     passwordVisibilityToggle,
     passwordLengthSet,
     passwordLengthInput,
-    passwordRegenerate,
+    passwordRegenerate: () => passwordRegenerate(),
     passwordCopy,
     copyStatus: copyStatusSignal.get,
     errorMessage: errorMessageSignal.get,

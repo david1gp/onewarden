@@ -14,6 +14,9 @@ export interface VaultKeyboardWorkflowOptions {
 
 export function vaultKeyboardWorkflowHandle(event: KeyboardEvent, options: VaultKeyboardWorkflowOptions): boolean {
   const target = event.target as HTMLElement | null
+  // A focused modal owns keyboard input, including Escape. The document-level
+  // vault listener may run before the dialog's dismissal listener.
+  if (event.defaultPrevented || target?.closest?.('[role="dialog"], dialog, [data-corvu-popover-content]')) return false
   const isFormElement =
     target instanceof HTMLInputElement ||
     target instanceof HTMLTextAreaElement ||

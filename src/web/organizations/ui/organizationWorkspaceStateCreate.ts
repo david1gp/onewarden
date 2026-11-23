@@ -1,4 +1,4 @@
-import { createEffect, createMemo, onMount } from "solid-js"
+import { createEffect, createMemo, onSettled, untrack } from "solid-js"
 import * as v from "valibot"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { organizationApiClientCreate, type OrganizationApiClientOptions } from "../api/organizationApiClientCreate.js"
@@ -43,29 +43,42 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const search = props.search ?? (() => (typeof window === "undefined" ? "" : window.location.search))
   const hash = props.hash ?? (() => (typeof window === "undefined" ? "" : window.location.hash))
 
+  const initialParams = untrack(() => new URLSearchParams(search()))
+  const initialTab = untrack(() => v.safeParse(organizationWorkspaceTabSchema, initialParams.get("tab")))
+  const initialDialog = initialParams.get("dialog")
+  const initialId = (name: string) => {
+    const id = v.safeParse(organizationWorkspaceIdentifierSchema, initialParams.get(name))
+    return id.success ? id.output : undefined
+  }
+
   // Signals
   const organizationsSignal = createSignalObject<Organization[]>(
     useDemoFallback ? organizationDemoData.organizations : [],
   )
   const activeOrgIdSignal = createSignalObject<string | null>(
-    props.initialOrgId ?? (useDemoFallback ? organizationDemoData.organizations[0]?.id : null) ?? null,
+    initialId("orgId") ??
+      untrack(() => props.initialOrgId) ??
+      (useDemoFallback ? organizationDemoData.organizations[0]?.id : null) ??
+      null,
   )
-  const activeTabSignal = createSignalObject<OrganizationWorkspaceTab>(props.initialTab ?? "members")
+  const activeTabSignal = createSignalObject<OrganizationWorkspaceTab>(
+    initialTab.success ? initialTab.output : (untrack(() => props.initialTab) ?? "members"),
+  )
   const membersSignal = createSignalObject<OrganizationMember[]>(useDemoFallback ? organizationDemoData.members : [])
   const selectedMemberIdSignal = createSignalObject<string | null>(
-    useDemoFallback ? (organizationDemoData.members[0]?.id ?? null) : null,
+    initialId("memberId") ?? (useDemoFallback ? (organizationDemoData.members[0]?.id ?? null) : null),
   )
   const collectionsSignal = createSignalObject<OrganizationCollection[]>(
     useDemoFallback ? organizationDemoData.collections : [],
   )
   const selectedCollectionIdSignal = createSignalObject<string | null>(
-    useDemoFallback ? (organizationDemoData.collections[0]?.id ?? null) : null,
+    initialId("collectionId") ?? (useDemoFallback ? (organizationDemoData.collections[0]?.id ?? null) : null),
   )
 
   // Groups
   const groupsSignal = createSignalObject<OrganizationGroup[]>(useDemoFallback ? organizationDemoData.groups : [])
   const selectedGroupIdSignal = createSignalObject<string | null>(
-    useDemoFallback ? (organizationDemoData.groups[0]?.id ?? null) : null,
+    initialId("groupId") ?? (useDemoFallback ? (organizationDemoData.groups[0]?.id ?? null) : null),
   )
 
   // Policies
@@ -86,22 +99,22 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const activeMobilePaneSignal = createSignalObject<"list" | "detail">("list")
 
   // Dialogs
-  const isCreateOrgOpenSignal = createSignalObject(false)
-  const isInviteMemberOpenSignal = createSignalObject(false)
+  const isCreateOrgOpenSignal = createSignalObject(initialDialog === "create-org")
+  const isInviteMemberOpenSignal = createSignalObject(initialDialog === "invite-member")
   const isEditMemberOpenSignal = createSignalObject(false)
   const editingMemberSignal = createSignalObject<OrganizationMember | null>(null)
-  const isCreateCollectionOpenSignal = createSignalObject(false)
+  const isCreateCollectionOpenSignal = createSignalObject(initialDialog === "create-collection")
   const isEditCollectionOpenSignal = createSignalObject(false)
   const editingCollectionSignal = createSignalObject<OrganizationCollection | null>(null)
 
-  const isCreateGroupOpenSignal = createSignalObject(false)
+  const isCreateGroupOpenSignal = createSignalObject(initialDialog === "create-group")
   const isEditGroupOpenSignal = createSignalObject(false)
   const editingGroupSignal = createSignalObject<OrganizationGroup | null>(null)
 
   const isEditPolicyOpenSignal = createSignalObject(false)
   const editingPolicySignal = createSignalObject<OrganizationPolicy | null>(null)
 
-  const isCreateDomainOpenSignal = createSignalObject(false)
+  const isCreateDomainOpenSignal = createSignalObject(initialDialog === "create-domain")
 
   // Loading & error
   const isLoadingSignal = createSignalObject(false)
@@ -146,8 +159,8 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   }
 
   // URL Sync
-  const syncFromUrl = () => {
-    const params = new URLSearchParams(search())
+  const syncFromUrl = (query: string) => {
+    const params = new URLSearchParams(query)
     const tabResult = v.safeParse(organizationWorkspaceTabSchema, params.get("tab"))
     activeTabSignal.set(tabResult.success ? tabResult.output : (props.initialTab ?? "members"))
 
@@ -211,18 +224,17 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   }
 
   // Data Refresh
-  const refreshData = async () => {
-    const org = activeOrg()
-    if (!org) return
+  const refreshData = async (orgId = activeOrg()?.id) => {
+    if (!orgId) return
     isLoadingSignal.set(true)
     try {
       const [membersRes, collectionsRes, groupsRes, policiesRes, domainsRes, ssoRes] = await Promise.all([
-        apiClient.organizationMemberList(org.id),
-        apiClient.organizationCollectionList(org.id),
-        apiClient.organizationGroupList(org.id),
-        apiClient.organizationPolicyList(org.id),
-        apiClient.organizationDomainList(org.id),
-        apiClient.organizationSsoGet(org.id),
+        apiClient.organizationMemberList(orgId),
+        apiClient.organizationCollectionList(orgId),
+        apiClient.organizationGroupList(orgId),
+        apiClient.organizationPolicyList(orgId),
+        apiClient.organizationDomainList(orgId),
+        apiClient.organizationSsoGet(orgId),
       ])
 
       if (membersRes.success) {
@@ -284,14 +296,13 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
         notificationSignal.set({ error: true, message: failedResult.errorMessage })
       }
 
-      await loadEvents(org.id)
+      await loadEvents(orgId)
     } finally {
       isLoadingSignal.set(false)
     }
   }
 
-  const loadEvents = async (orgId: string, continuationToken?: string | null) => {
-    const filters = eventFiltersSignal.get()
+  const loadEvents = async (orgId: string, continuationToken?: string | null, filters = eventFiltersSignal.get()) => {
     const params = {
       continuationToken: continuationToken ?? undefined,
     }
@@ -342,10 +353,9 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     }
   }
 
-  syncFromUrl()
-  createEffect(syncFromUrl)
+  createEffect(search, syncFromUrl, { defer: true })
 
-  onMount(() => {
+  onSettled(() => {
     void loadOrganizations()
   })
 
@@ -353,15 +363,15 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const handleSelectTab = (tab: OrganizationWorkspaceTab) => {
     activeTabSignal.set(tab)
     activeMobilePaneSignal.set("list")
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleSelectOrg = (orgId: string) => {
     activeOrgIdSignal.set(orgId)
     activeMobilePaneSignal.set("list")
     if (!useDemoFallback) organizationDataClear()
-    updateUrl()
-    void refreshData()
+    queueMicrotask(updateUrl)
+    void refreshData(orgId)
   }
 
   const handleShowMobileList = () => {
@@ -372,17 +382,17 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const handleSelectMember = (memberId: string) => {
     selectedMemberIdSignal.set(memberId)
     activeMobilePaneSignal.set("detail")
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleOpenInviteMember = () => {
     isInviteMemberOpenSignal.set(true)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCloseInviteMember = () => {
     isInviteMemberOpenSignal.set(false)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleInviteMembers = async (input: OrganizationMemberInviteInput): Promise<boolean> => {
@@ -472,17 +482,17 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const handleSelectCollection = (collectionId: string) => {
     selectedCollectionIdSignal.set(collectionId)
     activeMobilePaneSignal.set("detail")
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleOpenCreateCollection = () => {
     isCreateCollectionOpenSignal.set(true)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCloseCreateCollection = () => {
     isCreateCollectionOpenSignal.set(false)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCreateCollection = async (input: OrganizationCollectionInput): Promise<boolean> => {
@@ -538,17 +548,17 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   const handleSelectGroup = (groupId: string) => {
     selectedGroupIdSignal.set(groupId)
     activeMobilePaneSignal.set("detail")
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleOpenCreateGroup = () => {
     isCreateGroupOpenSignal.set(true)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCloseCreateGroup = () => {
     isCreateGroupOpenSignal.set(false)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCreateGroup = async (input: OrganizationGroupInput): Promise<boolean> => {
@@ -687,7 +697,7 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     if (org) {
       isLoadingSignal.set(true)
       try {
-        await loadEvents(org.id)
+        await loadEvents(org.id, undefined, filter)
       } finally {
         isLoadingSignal.set(false)
       }
@@ -697,12 +707,12 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   // Domain Handlers
   const handleOpenCreateDomain = () => {
     isCreateDomainOpenSignal.set(true)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCloseCreateDomain = () => {
     isCreateDomainOpenSignal.set(false)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCreateDomain = async (input: OrganizationDomainInput): Promise<boolean> => {
@@ -768,12 +778,12 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
   // Org Create & Update Handlers
   const handleOpenCreateOrg = () => {
     isCreateOrgOpenSignal.set(true)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCloseCreateOrg = () => {
     isCreateOrgOpenSignal.set(false)
-    updateUrl()
+    queueMicrotask(updateUrl)
   }
 
   const handleCreateOrg = async (input: OrganizationCreateInput): Promise<boolean> => {

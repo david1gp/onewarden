@@ -1,4 +1,4 @@
-import { createEffect, createMemo, onCleanup } from "solid-js"
+import { createEffect, createMemo, onCleanup, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { VaultCollection } from "../../vault/model/vaultCollectionSchema.js"
 import { cipherCardBrandDetect } from "../model/cipherCardBrandDetect.js"
@@ -36,7 +36,8 @@ export interface CipherDetailViewStateProps {
 }
 
 export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
-  const displayedItem = createSignalObject<CipherItem | null>(props.item())
+  const initialItem = untrack(() => props.item())
+  const displayedItem = createSignalObject<CipherItem | null>(initialItem)
   const isPasswordRevealed = createSignalObject(false)
   const isCardNumberRevealed = createSignalObject(false)
   const isCvvRevealed = createSignalObject(false)
@@ -102,17 +103,19 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
     if (copyTimer) clearTimeout(copyTimer)
   })
 
-  let previousItemId = displayedItem.get()?.id ?? null
-  createEffect(() => {
-    const externalItem = props.item()
-    const currentItem = displayedItem.get()
-    if (externalItem !== currentItem) displayedItem.set(externalItem)
-    const itemId = externalItem?.id ?? null
-    if (itemId === previousItemId) return
-    previousItemId = itemId
-    actionRequestInvalidate()
-    resetTransientState()
-  })
+  let previousItemId = initialItem?.id ?? null
+  createEffect(
+    () => props.item(),
+    (externalItem) => {
+      const currentItem = untrack(displayedItem.get)
+      if (externalItem !== currentItem) displayedItem.set(externalItem)
+      const itemId = externalItem?.id ?? null
+      if (itemId === previousItemId) return
+      previousItemId = itemId
+      actionRequestInvalidate()
+      resetTransientState()
+    },
+  )
 
   const copyToClipboard = (fieldName: string, value: string) => {
     void Promise.resolve(actions.copyToClipboard(value)).catch(() => {})
@@ -185,7 +188,11 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
   const isDeleted = createMemo(() => !!displayedItem.get()?.deletedDate)
   const isArchived = createMemo(() => !!displayedItem.get()?.archivedDate)
   const canViewPassword = createMemo(() => displayedItem.get()?.viewPassword !== false)
-  const openShareDialog = () => isShareDialogOpen.set(true)
+  const shareOpener = createSignalObject<HTMLButtonElement | undefined>(undefined)
+  const openShareDialog = (event?: MouseEvent & { currentTarget: HTMLButtonElement }) => {
+    shareOpener.set(event?.currentTarget)
+    isShareDialogOpen.set(true)
+  }
   const handleFill = () => {
     const item = displayedItem.get()
     if (item) props.onFill?.(item.id)
@@ -204,14 +211,14 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
     const it = displayedItem.get()
     if (!it) return
     const requestId = actionRequestBegin()
+    const hard = deleteHardMode.get()
     isActionLoading.set(true)
     actionErrorMessage.set(null)
     try {
-      await actions.delete(it.id, deleteHardMode.get())
+      await actions.delete(it.id, hard)
       if (!actionRequestIsCurrent(requestId, it.id)) return
-      if (deleteHardMode.get()) displayedItem.set(null)
+      if (hard) displayedItem.set(null)
       else displayedItem.set({ ...it, deletedDate: new Date().toISOString() })
-      if (!actionRequestIsCurrent(requestId, it.id)) return
       isDeleteDialogOpen.set(false)
     } catch (err: any) {
       if (!actionRequestIsCurrent(requestId, it.id)) return
@@ -380,6 +387,7 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
     togglePassportReveal,
     toggleSshPrivateKeyReveal,
     openShareDialog,
+    shareOpener: shareOpener.get,
     openDeleteDialog,
     handleConfirmDelete,
     handleRestore,
@@ -389,7 +397,7 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
     handleUploadAttachment,
     handleDeleteAttachment,
     toggleFavorite,
-    fillAvailable: props.fillAvailable ?? (() => false),
+    fillAvailable: () => props.fillAvailable?.() ?? false,
     handleFill,
     editItem: () => {
       const it = displayedItem.get()

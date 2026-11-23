@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { createSignal, onSettled } from "solid-js"
 import type { Result } from "#result"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultSortDefault } from "../../shared/vault/vaultSortDefault.js"
@@ -31,7 +31,7 @@ export type ExtensionFullWindowAppOptions = {
 
 export function extensionFullWindowAppStateCreate(options: ExtensionFullWindowAppOptions = {}) {
   const sender = options.messageSend ?? extensionRuntimeMessageSend
-  const modelSignal = createSignalObject<ExtensionFullWindowViewModel>(
+  const [model, setModel] = createSignal<ExtensionFullWindowViewModel>(
     extensionFullWindowViewModelCreate({ status: "loading" }),
   )
   const generatorPreferencesSignal = createSignalObject<ExtensionGeneratorPreferences>(
@@ -46,7 +46,7 @@ export function extensionFullWindowAppStateCreate(options: ExtensionFullWindowAp
   let vaultSortSaveQueue = Promise.resolve()
 
   const onModelUpdate = (updater: (prev: ExtensionFullWindowViewModel) => ExtensionFullWindowViewModel) => {
-    modelSignal.set(updater(modelSignal.get()))
+    setModel(updater)
   }
 
   const refresh = async (): Promise<void> => {
@@ -55,7 +55,7 @@ export function extensionFullWindowAppStateCreate(options: ExtensionFullWindowAp
       surface: "fullwindow",
     })
     if (result.success) {
-      modelSignal.set(extensionFullWindowViewModelCreate(result.data))
+      setModel(extensionFullWindowViewModelCreate(result.data))
       if (result.data.status === "ready") {
         commands.secureNotesLoad()
         commands.cardsLoad()
@@ -65,8 +65,8 @@ export function extensionFullWindowAppStateCreate(options: ExtensionFullWindowAp
       }
       return
     }
-    modelSignal.set({
-      ...modelSignal.get(),
+    setModel({
+      ...model(),
       status: "error",
       errorMessage: result.errorMessage,
       busy: false,
@@ -146,14 +146,14 @@ export function extensionFullWindowAppStateCreate(options: ExtensionFullWindowAp
     options.cipherAdapter ??
     extensionCipherPresentationAdapterCreate({ messageSend: sender, clipboard: options.clipboard })
 
-  onMount(() => {
+  onSettled(() => {
     void refresh()
     void generatorPreferencesLoad()
     void vaultSortLoad()
   })
 
   return {
-    model: modelSignal.get,
+    model,
     commands,
     cipherAdapter,
     refresh,

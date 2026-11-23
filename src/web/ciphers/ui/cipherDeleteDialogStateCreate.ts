@@ -1,4 +1,4 @@
-import { createEffect, onCleanup } from "solid-js"
+import { createEffect, onCleanup, untrack } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherItem } from "../schemas/cipherItemSchema.js"
 
@@ -17,8 +17,8 @@ export function cipherDeleteDialogStateCreate(props: CipherDeleteDialogStateProp
   const isDeleting = createSignalObject(false)
   const errorMessage = createSignalObject<string | null>(null)
   let requestId = 0
-  let previousItemId = props.item()?.id ?? null
-  let previousOpen = openSignal.get()
+  let previousItemId = untrack(() => props.item()?.id ?? null)
+  let previousOpen = untrack(openSignal.get)
 
   const requestInvalidate = () => {
     requestId += 1
@@ -26,18 +26,19 @@ export function cipherDeleteDialogStateCreate(props: CipherDeleteDialogStateProp
     errorMessage.set(null)
   }
 
-  createEffect(() => {
-    const itemId = props.item()?.id ?? null
-    const isOpen = openSignal.get()
-    const itemChanged = itemId !== previousItemId
-    const closed = previousOpen && !isOpen
-    previousItemId = itemId
-    previousOpen = isOpen
+  createEffect(
+    () => ({ itemId: props.item()?.id ?? null, isOpen: openSignal.get() }),
+    ({ itemId, isOpen }) => {
+      const itemChanged = itemId !== previousItemId
+      const closed = previousOpen && !isOpen
+      previousItemId = itemId
+      previousOpen = isOpen
 
-    if (!itemChanged && !closed) return
-    requestInvalidate()
-    if (itemChanged && isOpen) openSignal.set(false)
-  })
+      if (!itemChanged && !closed) return
+      requestInvalidate()
+      if (itemChanged && isOpen) queueMicrotask(() => openSignal.set(false))
+    },
+  )
 
   onCleanup(requestInvalidate)
 

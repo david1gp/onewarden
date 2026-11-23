@@ -1,8 +1,9 @@
-import { For, Show, type JSX } from "solid-js"
+import { For, Show } from "solid-js"
 import { LinkButtonExternal } from "#ui/interactive/link/LinkButton.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
 import { type VaultDemoHeaderProps, vaultDemoHeaderStateCreate } from "./vaultDemoHeaderStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function VaultDemoHeader(props: VaultDemoHeaderProps): JSX.Element {
   const state = vaultDemoHeaderStateCreate(props)

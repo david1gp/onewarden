@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Label } from "#ui/input/label/Label.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -9,6 +9,7 @@ import type { ExtensionFullWindowEnvironmentSettings } from "../fullwindow/Exten
 import { ExtensionCardWrapper } from "../ui/ExtensionCardWrapper.jsx"
 import { ExtensionInputS } from "../ui/ExtensionInputS.jsx"
 import { extensionAccountAuthViewStateCreate } from "./extensionAccountAuthViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function ExtensionAccountAuthView(p: {
   commands: ExtensionFullWindowCommands

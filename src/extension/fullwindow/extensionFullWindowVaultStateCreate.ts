@@ -1,4 +1,4 @@
-import { createEffect, createMemo } from "solid-js"
+import { createEffect, createMemo, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { cipherTypeToCategory } from "../../web/ciphers/model/cipherTypeToCategory.js"
 import type { CipherPresentationAdapter } from "../../web/ciphers/ui/cipherPresentationAdapter.js"
@@ -22,15 +22,18 @@ export function extensionFullWindowVaultStateCreate(
 ) {
   const cipherAdapter = adapter ?? extensionCipherPresentationAdapterCreate()
   const modelItems = createMemo(() => extensionFullWindowVaultItemsMap(model()))
-  const workspaceItems = createSignalObject<readonly VaultItem[]>([])
-  let modelItemsFingerprint = ""
-  createEffect(() => {
-    const next = modelItems()
-    const fingerprint = extensionFullWindowVaultItemsFingerprint(next)
-    if (fingerprint === modelItemsFingerprint) return
-    modelItemsFingerprint = fingerprint
-    workspaceItems.set(next)
-  })
+  const initialItems = untrack(modelItems)
+  const workspaceItems = createSignalObject(initialItems)
+  let modelItemsFingerprint = extensionFullWindowVaultItemsFingerprint(initialItems)
+  createEffect(
+    () => modelItems(),
+    (next) => {
+      const fingerprint = extensionFullWindowVaultItemsFingerprint(next)
+      if (fingerprint === modelItemsFingerprint) return
+      modelItemsFingerprint = fingerprint
+      workspaceItems.set(next)
+    },
+  )
   const folders = createMemo(() => extensionFullWindowFoldersMap(model().folders))
   const collections = createMemo(() => extensionFullWindowCollectionsMap(model().collections))
   const fillCipher = (item: CipherItem): void => {

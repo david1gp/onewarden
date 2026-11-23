@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { createSignal, onSettled } from "solid-js"
 import type { Result } from "#result"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { ExtensionClipboardAdapter } from "../clipboard/extensionClipboardAdapter.js"
@@ -24,7 +24,7 @@ export type ExtensionPopupAppOptions = {
 
 export function extensionPopupAppStateCreate(options: ExtensionPopupAppOptions = {}) {
   const sender = options.messageSend ?? extensionRuntimeMessageSend
-  const modelSignal = createSignalObject<ExtensionPopupViewModel>(extensionPopupViewModelCreate({ status: "loading" }))
+  const [model, setModel] = createSignal<ExtensionPopupViewModel>(extensionPopupViewModelCreate({ status: "loading" }))
   const generatorPreferencesSignal = createSignalObject<ExtensionGeneratorPreferences>(
     extensionGeneratorPreferencesDefault,
   )
@@ -37,7 +37,7 @@ export function extensionPopupAppStateCreate(options: ExtensionPopupAppOptions =
   let popupPaneSaveQueue = Promise.resolve()
 
   const onModelUpdate = (updater: (prev: ExtensionPopupViewModel) => ExtensionPopupViewModel) => {
-    modelSignal.set(updater(modelSignal.get()))
+    setModel(updater)
   }
 
   const refresh = async (): Promise<void> => {
@@ -46,11 +46,11 @@ export function extensionPopupAppStateCreate(options: ExtensionPopupAppOptions =
       surface: "popup",
     })
     if (result.success) {
-      modelSignal.set(result.data)
+      setModel(result.data)
       return
     }
-    modelSignal.set({
-      ...modelSignal.get(),
+    setModel({
+      ...model(),
       status: "error",
       errorMessage: result.errorMessage,
       busy: false,
@@ -117,14 +117,14 @@ export function extensionPopupAppStateCreate(options: ExtensionPopupAppOptions =
     },
   )
 
-  onMount(() => {
+  onSettled(() => {
     void refresh()
     void generatorPreferencesLoad()
     void popupPaneLoad()
   })
 
   return {
-    model: modelSignal.get,
+    model,
     commands,
     refresh,
     generatorPreferences: generatorPreferencesSignal.get,

@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { AdminDiagnostics } from "../model/adminDiagnosticsSchema.js"
 import { webAdminApiClientCreate } from "../model/webAdminApiClientCreate.js"
@@ -26,7 +26,7 @@ export function adminDiagnosticsCardStateCreate(props: AdminDiagnosticsCardProps
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadDiagnostics()
   })
 

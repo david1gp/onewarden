@@ -1,10 +1,10 @@
-import { type JSX } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AdminMailTestCardProps, adminMailTestCardStateCreate } from "./adminMailTestCardStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AdminMailTestCard(props: AdminMailTestCardProps): JSX.Element {
   const state = adminMailTestCardStateCreate(props)

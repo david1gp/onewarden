@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { SelectSingleNative } from "#ui/input/select/SelectSingleNative.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
@@ -10,6 +10,7 @@ import { classesScrollbar } from "#ui/static/scrollbar/classesScrollbar.js"
 import { VaultEntryFavicon } from "./VaultEntryFavicon.jsx"
 import { type VaultEntryListStateProps, vaultEntryListStateCreate } from "./vaultEntryListStateCreate.js"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
+import { type JSX } from "@solidjs/web"
 
 const mdiClose = "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
 

@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import * as v from "valibot"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { type AdminConfig, adminConfigSchema } from "../model/adminConfigSchema.js"
@@ -32,7 +32,7 @@ export function adminConfigCardStateCreate(props: AdminConfigCardProps) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadConfig()
   })
 

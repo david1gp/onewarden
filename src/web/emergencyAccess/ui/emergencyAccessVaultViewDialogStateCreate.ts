@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { createEffect, onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { EmergencyAccessContact } from "../model/emergencyAccessSchema.js"
@@ -39,11 +39,18 @@ export function emergencyAccessVaultViewDialogStateCreate(props: EmergencyAccess
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (props.isOpen()) {
       loadVaultItems()
     }
   })
+
+  createEffect(
+    () => (props.isOpen() ? props.contact() : null),
+    (contact) => {
+      if (contact) void loadVaultItems()
+    },
+  )
 
   return {
     items: items.get,

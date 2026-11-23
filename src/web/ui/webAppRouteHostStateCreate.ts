@@ -28,9 +28,9 @@ export function webAppRouteHostStateCreate(props: Readonly<{ readonly state: Web
     if (matchingRoutes.length === 0) return fallbackRoute
     return matchingRoutes.find((route) => isDemoRoute(route) === isDemoPath()) ?? matchingRoutes[0] ?? fallbackRoute
   }
-  const loginRoute = routeResolve(pageNameWebApp.authLogin)
-  const unlockRoute = routeResolve(pageNameWebApp.authUnlock)
-  const adminLoginRoute = routeResolve(pageNameWebApp.adminLogin)
+  const loginRoute = () => routeResolve(pageNameWebApp.authLogin)
+  const unlockRoute = () => routeResolve(pageNameWebApp.authUnlock)
+  const adminLoginRoute = () => routeResolve(pageNameWebApp.adminLogin)
   const currentRoute = () => routeResolve(props.state.currentRoute())
   const isDemoAdminRoute = () => currentRoute().pageName === pageNameDemo.admin && isDemoPath()
 
@@ -42,17 +42,32 @@ export function webAppRouteHostStateCreate(props: Readonly<{ readonly state: Web
     if (isDemoAdminRoute()) return { route, component: route.component }
 
     if (route.gate === "auth-unlock") {
-      if (props.state.session.isUnauthenticated()) return { route: loginRoute, component: loginRoute.component }
-      return { route: unlockRoute, component: unlockRoute.component }
+      if (props.state.session.isUnauthenticated()) {
+        const fallback = loginRoute()
+        return { route: fallback, component: fallback.component }
+      }
+      {
+        const fallback = unlockRoute()
+        return { route: fallback, component: fallback.component }
+      }
     }
 
     if (route.gate === "auth-unlocked") {
-      if (props.state.session.isUnauthenticated()) return { route: loginRoute, component: loginRoute.component }
-      if (props.state.session.isLocked()) return { route: unlockRoute, component: unlockRoute.component }
+      if (props.state.session.isUnauthenticated()) {
+        const fallback = loginRoute()
+        return { route: fallback, component: fallback.component }
+      }
+      if (props.state.session.isLocked()) {
+        const fallback = unlockRoute()
+        return { route: fallback, component: fallback.component }
+      }
     }
 
     if (route.gate === "admin" && !props.state.isAdminLoggedIn()) {
-      return { route: adminLoginRoute, component: adminLoginRoute.component }
+      {
+        const fallback = adminLoginRoute()
+        return { route: fallback, component: fallback.component }
+      }
     }
 
     return { route, component: route.component }

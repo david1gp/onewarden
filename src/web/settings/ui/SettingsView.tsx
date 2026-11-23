@@ -1,4 +1,4 @@
-import { type JSX, Match, Show, Switch } from "solid-js"
+import { Match, Show, Switch } from "solid-js"
 import { EmergencyAccessCard } from "../../emergencyAccess/ui/EmergencyAccessCard.jsx"
 import { AccountDangerZoneCard } from "./AccountDangerZoneCard.jsx"
 import { AccountDevicesCard } from "./AccountDevicesCard.jsx"
@@ -8,6 +8,7 @@ import { AccountSecurityCard } from "./AccountSecurityCard.jsx"
 import { SettingsNav } from "./SettingsNav.jsx"
 import { type SettingsViewProps, settingsViewStateCreate } from "./settingsViewStateCreate.js"
 import { VaultImportExportCard } from "./VaultImportExportCard.jsx"
+import { type JSX } from "@solidjs/web"
 
 export function SettingsView(props: SettingsViewProps): JSX.Element {
   const state = settingsViewStateCreate(props)

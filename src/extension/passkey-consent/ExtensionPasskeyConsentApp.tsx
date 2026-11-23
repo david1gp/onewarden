@@ -1,13 +1,14 @@
 import { mdiCheck } from "@adaptive-ds/mdi/mdiCheck.js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
-import { type JSX, Show } from "solid-js"
-import { Dynamic } from "solid-js/web"
+import { Show } from "solid-js"
+import { Dynamic } from "@solidjs/web"
 import { CheckSingle } from "#ui/input/check/CheckSingle.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { LoaderShuffle4Dots } from "#ui/static/loaders/LoaderShuffle4Dots.jsx"
 import { ExtensionInputS } from "../ui/ExtensionInputS.jsx"
 import { extensionPasskeyConsentStateCreate } from "./extensionPasskeyConsentStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export interface ExtensionPasskeyConsentAppProps {
   options?: Parameters<typeof extensionPasskeyConsentStateCreate>[0]
@@ -60,7 +61,7 @@ export function ExtensionPasskeyConsentApp(props: ExtensionPasskeyConsentAppProp
                 when={model().candidates.length > 0}
                 fallback={<p class="text-sm">No matching login or passkey is available.</p>}
               >
-                <div role="listbox" aria-label="Passkey credentials" aria-busy={state.busy()}>
+                <div role="listbox" aria-label="Passkey credentials" aria-busy={state.busy() ? "true" : "false"}>
                   <CheckSingle
                     valueSignal={state.selectedKeySignal}
                     getOptions={() =>

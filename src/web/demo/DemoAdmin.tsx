@@ -1,9 +1,10 @@
-import { type JSX, Match, Switch } from "solid-js"
+import { Match, Switch } from "solid-js"
 import { AdminDemoDashboardView } from "../admin/AdminDemoDashboardView.jsx"
 import { AdminDemoLoginView } from "../admin/AdminDemoLoginView.jsx"
 import { demoAdminStateCreate } from "./demoAdminStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
 import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
+import { type JSX } from "@solidjs/web"
 
 type DemoAdminProps = Readonly<{
   readonly pathname?: () => string

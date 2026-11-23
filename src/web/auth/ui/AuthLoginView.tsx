@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -12,6 +12,7 @@ import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { AuthErrorFeedback } from "./AuthErrorFeedback.jsx"
 import { AuthTwoFactorChallengeCard } from "./AuthTwoFactorChallengeCard.jsx"
 import { type AuthLoginViewProps, authLoginViewStateCreate } from "./authLoginViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AuthLoginView(props: AuthLoginViewProps): JSX.Element {
   const state = authLoginViewStateCreate(props)

@@ -1,9 +1,9 @@
-import type { JSX } from "solid-js"
 import { ExtensionFullWindowView } from "./ExtensionFullWindowView.jsx"
 import {
   type ExtensionFullWindowAppOptions,
   extensionFullWindowAppStateCreate,
 } from "./extensionFullWindowAppStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export interface ExtensionFullWindowAppProps {
   options?: ExtensionFullWindowAppOptions

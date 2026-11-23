@@ -41,28 +41,30 @@ export function organizationGroupEditDialogStateCreate(props: OrganizationGroupE
   const collectionPermissionsSignal =
     createSignalObject<Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }>>(initialColPerms)
 
-  createEffect(() => {
-    const grp = props.group()
-    if (grp) {
-      nameSignal.set(grp.name)
-      externalIdSignal.set(grp.externalId ?? "")
-      accessAllSignal.set(grp.accessAll ?? false)
-      selectedMemberIdsSignal.set(grp.users ?? [])
+  createEffect(
+    () => props.group(),
+    (grp) => {
+      if (grp) {
+        nameSignal.set(grp.name)
+        externalIdSignal.set(grp.externalId ?? "")
+        accessAllSignal.set(grp.accessAll ?? false)
+        selectedMemberIdsSignal.set(grp.users ?? [])
 
-      const colPerms: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
-      if (grp.collections) {
-        for (const col of grp.collections) {
-          colPerms[col.id] = {
-            hidePasswords: col.hidePasswords,
-            manage: col.manage,
-            readOnly: col.readOnly,
+        const colPerms: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
+        if (grp.collections) {
+          for (const col of grp.collections) {
+            colPerms[col.id] = {
+              hidePasswords: col.hidePasswords,
+              manage: col.manage,
+              readOnly: col.readOnly,
+            }
           }
         }
+        collectionPermissionsSignal.set(colPerms)
+        errorMessageSignal.set(null)
       }
-      collectionPermissionsSignal.set(colPerms)
-      errorMessageSignal.set(null)
-    }
-  })
+    },
+  )
 
   const handleClose = () => {
     errorMessageSignal.set(null)

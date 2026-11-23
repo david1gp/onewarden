@@ -1,4 +1,3 @@
-import type { JSX } from "solid-js"
 import { TextareaS } from "#ui/input/textarea/TextareaS.jsx"
 import { InputS } from "#ui/input/input/InputS.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -7,6 +6,7 @@ import {
   type CipherSshKeyFormSectionStateProps,
   cipherSshKeyFormSectionStateCreate,
 } from "./cipherSshKeyFormSectionStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function CipherSshKeyFormSection(props: CipherSshKeyFormSectionStateProps): JSX.Element {
   const state = cipherSshKeyFormSectionStateCreate(props)

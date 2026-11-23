@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, onMount } from "solid-js"
+import { createEffect, onCleanup, onSettled, untrack } from "solid-js"
 import { themeInit } from "#ui/interactive/theme/themeSignal.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { demoNavigationClickHandleCreate } from "./demoNavigationClickHandleCreate.js"
@@ -36,7 +36,7 @@ type DemoSettingsStateProps = Readonly<{
 
 export function demoSettingsStateCreate(props: DemoSettingsStateProps = {}) {
   const pathname = props.pathname ?? (() => pageRouteDemo.demoSettings)
-  const currentSection = createSignalObject<DemoSettingsSection>(demoSettingsSectionResolve(pathname()))
+  const currentSection = createSignalObject<DemoSettingsSection>(untrack(() => demoSettingsSectionResolve(pathname())))
   const feedback = createSignalObject<DemoFeedback | null>(null)
   const name = createSignalObject<string>(demoSettingsData.profile.name)
   const currentEmail = createSignalObject<string>(demoSettingsData.profile.email)
@@ -99,14 +99,19 @@ export function demoSettingsStateCreate(props: DemoSettingsStateProps = {}) {
     feedbackTimer = setTimeout(() => feedback.set(null), 5000)
   }
 
-  onMount(() => {
+  onSettled(() => {
     themeInit()
   })
   onCleanup(() => {
     if (feedbackTimer) clearTimeout(feedbackTimer)
   })
 
-  createEffect(() => currentSection.set(demoSettingsSectionResolve(pathname())))
+  createEffect(
+    () => demoSettingsSectionResolve(pathname()),
+    (value) => {
+      currentSection.set(value)
+    },
+  )
 
   const sectionSelect = (section: DemoSettingsSection) => {
     currentSection.set(section)

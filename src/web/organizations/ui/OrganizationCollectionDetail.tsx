@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -7,6 +7,7 @@ import {
   type OrganizationCollectionDetailProps,
   organizationCollectionDetailStateCreate,
 } from "./organizationCollectionDetailStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationCollectionDetail(props: OrganizationCollectionDetailProps): JSX.Element {
   const state = organizationCollectionDetailStateCreate(props)

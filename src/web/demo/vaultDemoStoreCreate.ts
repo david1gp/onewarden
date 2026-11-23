@@ -185,74 +185,75 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
       ]),
     )
     const favoriteIds = normalizedFavoritesByUser[userId] ?? []
-    const activeItems = createSignalObject<readonly VaultItem[]>(
+    let current = vaultDemoStoreSnapshotCreate(
       vaultDemoStoreItemsFavoriteApply(snapshot.activeItems, new Set(favoriteIds)),
-    )
-    const deletedItems = createSignalObject<readonly VaultItem[]>(
       vaultDemoStoreItemsFavoriteApply(snapshot.deletedItems, new Set()),
+      { ...normalizedFavoritesByUser, [userId]: favoriteIds },
     )
-    const favoritesByUser = createSignalObject<Record<string, readonly string[]>>({
-      ...normalizedFavoritesByUser,
-      [userId]: favoriteIds,
-    })
-
-    const items = createMemo(() => [...activeItems.get(), ...deletedItems.get()])
+    const reactiveSnapshot = createSignalObject(current)
+    const activeItems = createMemo(() => reactiveSnapshot.get().activeItems)
+    const deletedItems = createMemo(() => reactiveSnapshot.get().deletedItems)
+    const favoritesByUser = createMemo(() => reactiveSnapshot.get().favoritesByUser)
+    const items = createMemo(() => [...activeItems(), ...deletedItems()])
     const favoriteItemIds = createMemo(() =>
-      activeItems
-        .get()
+      activeItems()
         .filter((item) => item.ownership === "personal" && item.favorite)
         .map((item) => item.id),
     )
 
-    const persist = () => {
-      vaultDemoStoreSnapshotSave(
-        storage,
-        vaultDemoStoreSnapshotCreate(activeItems.get(), deletedItems.get(), favoritesByUser.get()),
-      )
+    // Commands and session storage use the same next snapshot, even before Solid flushes the UI.
+    const snapshotUpdate = (update: Partial<VaultDemoStoreSnapshot>) => {
+      current = { ...current, ...update }
+      reactiveSnapshot.set(current)
+      vaultDemoStoreSnapshotSave(storage, current)
     }
 
     const toggleFavorite = (id: string): void => {
-      const item = activeItems.get().find((candidate) => candidate.id === id)
+      const item = current.activeItems.find((candidate) => candidate.id === id)
       if (item?.ownership !== "personal") return
 
-      const currentFavoriteIds = favoritesByUser.get()[userId] ?? []
+      const currentFavoriteIds = current.favoritesByUser[userId] ?? []
       const nextFavoriteIds = currentFavoriteIds.includes(id)
         ? currentFavoriteIds.filter((favoriteId) => favoriteId !== id)
         : [...currentFavoriteIds, id]
       const nextFavoriteIdSet = new Set(nextFavoriteIds)
-      activeItems.set(vaultDemoStoreItemsFavoriteApply(activeItems.get(), nextFavoriteIdSet))
-      favoritesByUser.set({ ...favoritesByUser.get(), [userId]: nextFavoriteIds })
-      persist()
+      snapshotUpdate({
+        activeItems: vaultDemoStoreItemsFavoriteApply(current.activeItems, nextFavoriteIdSet),
+        favoritesByUser: { ...current.favoritesByUser, [userId]: nextFavoriteIds },
+      })
     }
 
     const restoreItem = (id: string): void => {
-      const item = deletedItems.get().find((candidate) => candidate.id === id)
+      const item = current.deletedItems.find((candidate) => candidate.id === id)
       if (!item) return
 
-      deletedItems.set(deletedItems.get().filter((candidate) => candidate.id !== id))
-      const favoriteIds = new Set(favoritesByUser.get()[userId] ?? [])
-      activeItems.set([
-        ...activeItems.get(),
-        {
-          ...item,
-          deletedAt: null,
-          deletedDate: null,
-          favorite: item.ownership === "personal" && favoriteIds.has(id),
-        },
-      ])
-      persist()
+      snapshotUpdate({
+        deletedItems: current.deletedItems.filter((candidate) => candidate.id !== id),
+        activeItems: [
+          ...current.activeItems,
+          {
+            ...item,
+            deletedAt: null,
+            deletedDate: null,
+            favorite: item.ownership === "personal" && (current.favoritesByUser[userId]?.includes(id) ?? false),
+          },
+        ],
+      })
     }
 
     const permanentlyDeleteItem = (id: string): void => {
-      if (!deletedItems.get().some((item) => item.id === id)) return
+      if (!current.deletedItems.some((item) => item.id === id)) return
 
-      deletedItems.set(deletedItems.get().filter((item) => item.id !== id))
-      const currentFavoriteIds = favoritesByUser.get()[userId] ?? []
+      const currentFavoriteIds = current.favoritesByUser[userId] ?? []
       const nextFavoriteIds = currentFavoriteIds.filter((favoriteId) => favoriteId !== id)
-      if (nextFavoriteIds.length !== currentFavoriteIds.length) {
-        favoritesByUser.set({ ...favoritesByUser.get(), [userId]: nextFavoriteIds })
-      }
-      persist()
+      snapshotUpdate({
+        deletedItems: current.deletedItems.filter((item) => item.id !== id),
+        ...(nextFavoriteIds.length === currentFavoriteIds.length
+          ? {}
+          : {
+              favoritesByUser: { ...current.favoritesByUser, [userId]: nextFavoriteIds },
+            }),
+      })
     }
 
     const saveItem = (itemInput: VaultItem): Result<VaultItem> => {
@@ -280,10 +281,10 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
       const favorite = isPersonal ? Boolean(itemInput.favorite) : false
       const vault = isPersonal ? "Personal" : (itemInput.vault ?? "Work")
 
-      const existingItem = activeItems.get().find((item) => item.id === itemInput.id)
+      const existingItem = current.activeItems.find((item) => item.id === itemInput.id)
       const id = itemInput.id?.trim()
         ? itemInput.id
-        : vaultDemoStoreItemIdGenerate([...activeItems.get(), ...deletedItems.get()], idTimestampNow)
+        : vaultDemoStoreItemIdGenerate([...current.activeItems, ...current.deletedItems], idTimestampNow)
       const createdAt = existingItem?.createdAt ?? itemInput.createdAt ?? formattedDate
       const updatedAt = formattedDate
 
@@ -308,13 +309,11 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
 
       const validatedItem = parsed.output
 
-      if (existingItem) {
-        activeItems.set(activeItems.get().map((item) => (item.id === validatedItem.id ? validatedItem : item)))
-      } else {
-        activeItems.set([...activeItems.get(), validatedItem])
-      }
+      const updatedItems = existingItem
+        ? current.activeItems.map((item) => (item.id === validatedItem.id ? validatedItem : item))
+        : [...current.activeItems, validatedItem]
 
-      const currentFavoriteIds = favoritesByUser.get()[userId] ?? []
+      const currentFavoriteIds = current.favoritesByUser[userId] ?? []
       let nextFavoriteIds = currentFavoriteIds
       if (validatedItem.ownership === "personal" && validatedItem.favorite) {
         if (!currentFavoriteIds.includes(validatedItem.id)) {
@@ -326,19 +325,19 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
         }
       }
 
-      if (nextFavoriteIds !== currentFavoriteIds) {
-        favoritesByUser.set({ ...favoritesByUser.get(), [userId]: nextFavoriteIds })
-      }
-
-      const nextFavoriteIdSet = new Set(nextFavoriteIds)
-      activeItems.set(vaultDemoStoreItemsFavoriteApply(activeItems.get(), nextFavoriteIdSet))
-
-      persist()
+      snapshotUpdate({
+        activeItems: vaultDemoStoreItemsFavoriteApply(updatedItems, new Set(nextFavoriteIds)),
+        ...(nextFavoriteIds === currentFavoriteIds
+          ? {}
+          : {
+              favoritesByUser: { ...current.favoritesByUser, [userId]: nextFavoriteIds },
+            }),
+      })
       return resultCreate(validatedItem)
     }
 
     const cloneItem = (id: string): Result<VaultItem> => {
-      const source = activeItems.get().find((candidate) => candidate.id === id)
+      const source = current.activeItems.find((candidate) => candidate.id === id)
       if (!source) {
         return resultErrorCreate("vaultDemoStore.cloneItem", "Source item not found.")
       }
@@ -354,7 +353,7 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
           ? [...(source.collectionIds ?? [])]
           : ["collection-engineering"]
       const vault = isPersonal ? "Personal" : (source.vault ?? "Work")
-      const cloneId = vaultDemoStoreItemIdGenerate([...activeItems.get(), ...deletedItems.get()], idTimestampNow)
+      const cloneId = vaultDemoStoreItemIdGenerate([...current.activeItems, ...current.deletedItems], idTimestampNow)
       const cloneTitle = `Clone - ${source.title}`
 
       const candidate: VaultItem = {
@@ -381,13 +380,12 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
       }
 
       const validatedItem = parsed.output
-      activeItems.set([...activeItems.get(), validatedItem])
-      persist()
+      snapshotUpdate({ activeItems: [...current.activeItems, validatedItem] })
       return resultCreate(validatedItem)
     }
 
     const moveToTrash = (id: string): Result<VaultItem> => {
-      const item = activeItems.get().find((candidate) => candidate.id === id)
+      const item = current.activeItems.find((candidate) => candidate.id === id)
       if (!item) {
         return resultErrorCreate("vaultDemoStore.moveToTrash", "Item not found in active vault.")
       }
@@ -412,20 +410,20 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
       }
 
       const validatedItem = parsed.output
-      activeItems.set(activeItems.get().filter((candidate) => candidate.id !== id))
-      deletedItems.set([...deletedItems.get(), validatedItem])
-
-      persist()
+      snapshotUpdate({
+        activeItems: current.activeItems.filter((candidate) => candidate.id !== id),
+        deletedItems: [...current.deletedItems, validatedItem],
+      })
       return resultCreate(validatedItem)
     }
 
     return {
       userId,
       items,
-      activeItems: activeItems.get,
-      deletedItems: deletedItems.get,
+      activeItems,
+      deletedItems,
       favoriteItemIds,
-      favoritesByUser: favoritesByUser.get,
+      favoritesByUser,
       toggleFavorite,
       restoreItem,
       permanentlyDeleteItem,

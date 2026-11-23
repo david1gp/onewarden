@@ -1,4 +1,4 @@
-import { render } from "solid-js/web"
+import { render } from "@solidjs/web"
 import { extensionStorageAdapterCreate } from "../storage/extensionStorageAdapterCreate.js"
 import { extensionStorageCreate } from "../storage/extensionStorageCreate.js"
 import { extensionThemeInit } from "../theme/extensionThemeInit.js"

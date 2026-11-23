@@ -1,4 +1,4 @@
-import { For, type JSX, Match, Show, Switch } from "solid-js"
+import { For, Match, Show, Switch } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -14,6 +14,7 @@ import { demoSettingsStateCreate } from "./demoSettingsStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
 import { urlDemo } from "./demo_url/urlDemo.js"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
+import { type JSX } from "@solidjs/web"
 
 type DemoSettingsState = ReturnType<typeof demoSettingsStateCreate>
 
@@ -1116,7 +1117,7 @@ function ChoiceButtons(props: {
             <Button
               size="sm"
               variant={props.value === option ? "filled" : "outline"}
-              aria-pressed={props.value === option}
+              aria-pressed={props.value === option ? "true" : "false"}
               onClick={() => props.onSelect(option)}
             >
               {option}

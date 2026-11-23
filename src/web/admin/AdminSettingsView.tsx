@@ -1,4 +1,4 @@
-import { type Accessor, type JSX, Show } from "solid-js"
+import { type Accessor, Show } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
@@ -14,6 +14,7 @@ import type { AdminSettingsPasswordKey } from "./adminSettingsSchema.js"
 import { adminSettingsViewStateCreate } from "./adminSettingsViewStateCreate.js"
 import { AdminBackupCard } from "./ui/AdminBackupCard.jsx"
 import { AdminMailTestCard } from "./ui/AdminMailTestCard.jsx"
+import { type JSX } from "@solidjs/web"
 
 type SettingFrameProps = {
   id: string
@@ -60,13 +61,15 @@ type ReadOnlyFieldProps = Omit<SettingFrameProps, "children" | "configOverridden
 function SettingFrame(p: SettingFrameProps) {
   return (
     <div
-      class={classMerge("rounded-lg border p-3", p.class)}
-      classList={{
-        "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30": p.risk === true,
-        "border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30":
-          p.risk !== true && p.configOverridden(),
-        "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900": p.risk !== true && !p.configOverridden(),
-      }}
+      class={[
+        classMerge("rounded-lg border p-3", p.class),
+        {
+          "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30": p.risk === true,
+          "border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30":
+            p.risk !== true && p.configOverridden(),
+          "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900": p.risk !== true && !p.configOverridden(),
+        },
+      ]}
     >
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="min-w-0">
@@ -146,13 +149,15 @@ function EditableNumberField(p: EditableNumberFieldProps) {
 function EditableCheckboxField(p: EditableCheckboxFieldProps) {
   return (
     <div
-      class="rounded-lg border p-3"
-      classList={{
-        "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30": p.risk === true,
-        "border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30":
-          p.risk !== true && p.configOverridden(),
-        "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900": p.risk !== true && !p.configOverridden(),
-      }}
+      class={[
+        "rounded-lg border p-3",
+        {
+          "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30": p.risk === true,
+          "border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30":
+            p.risk !== true && p.configOverridden(),
+          "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900": p.risk !== true && !p.configOverridden(),
+        },
+      ]}
     >
       <div class="flex items-start justify-between gap-2">
         <Checkbox id={p.id} checked={p.checked()} onChange={p.onChange} disabled={p.disabled()} class="min-w-0 flex-1">

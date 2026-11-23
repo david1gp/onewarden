@@ -1,3 +1,4 @@
+import { createEffect } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { SendItem } from "../model/sendItemSchema.js"
@@ -98,6 +99,13 @@ export function sendEditDialogStateCreate(props: SendEditDialogProps) {
       props.onNotifyError?.(result.errorMessage)
     }
   }
+
+  createEffect(
+    () => (props.isOpen() ? props.send() : null),
+    (send) => {
+      if (send) syncFromSend(send)
+    },
+  )
 
   return {
     syncFromSend,

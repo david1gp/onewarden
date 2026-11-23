@@ -1,10 +1,11 @@
-import { type JSX, Show, Suspense } from "solid-js"
-import { Dynamic } from "solid-js/web"
+import { Show, Loading } from "solid-js"
+import { Dynamic } from "@solidjs/web"
 import { LoadingPage } from "#ui/static/loaders/LoadingPage.jsx"
 import { WebAppNavHeaderActions } from "./WebAppNavHeaderActions.jsx"
 import { WebAppShell } from "./WebAppShell.jsx"
 import { webAppRouteHostStateCreate } from "./webAppRouteHostStateCreate.js"
 import type { webAppStateCreate } from "./webAppStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function WebAppRouteHost(props: { readonly state: ReturnType<typeof webAppStateCreate> }): JSX.Element {
   const state = webAppRouteHostStateCreate(props)
@@ -30,7 +31,7 @@ export function WebAppRouteHost(props: { readonly state: ReturnType<typeof webAp
           </WebAppShell>
         }
       >
-        <Suspense
+        <Loading
           fallback={
             <div role="status">
               <LoadingPage loadingItem="page" />
@@ -57,7 +58,7 @@ export function WebAppRouteHost(props: { readonly state: ReturnType<typeof webAp
               <Dynamic component={state.routeComponent()} />
             </WebAppShell>
           </Show>
-        </Suspense>
+        </Loading>
       </Show>
     </Show>
   )

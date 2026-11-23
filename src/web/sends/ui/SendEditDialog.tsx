@@ -1,4 +1,4 @@
-import { createEffect, type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
@@ -6,15 +6,10 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type SendEditDialogProps, sendEditDialogStateCreate } from "./sendEditDialogStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function SendEditDialog(props: SendEditDialogProps): JSX.Element {
   const state = sendEditDialogStateCreate(props)
-
-  createEffect(() => {
-    if (props.isOpen()) {
-      state.syncFromSend(props.send())
-    }
-  })
 
   return (
     <Show when={props.isOpen() && props.send()}>

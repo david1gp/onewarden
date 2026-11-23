@@ -4,7 +4,7 @@ import { mdiEyeOff } from "@adaptive-ds/mdi/mdiEyeOff.js"
 import { mdiFormTextboxPassword } from "@adaptive-ds/mdi/mdiFormTextboxPassword.js"
 import { mdiKeyVariant } from "@adaptive-ds/mdi/mdiKeyVariant.js"
 import { mdiRefresh } from "@adaptive-ds/mdi/mdiRefresh.js"
-import { type JSX, Show } from "solid-js"
+import { Show, untrack } from "solid-js"
 import { Label } from "#ui/input/label/Label.jsx"
 import { NumberInputS } from "#ui/input/number/NumberInputS.jsx"
 import { extensionFullWindowGeneratorPaneStateCreate } from "../fullwindow/extensionFullWindowGeneratorPaneStateCreate.js"
@@ -12,13 +12,14 @@ import { ExtensionButtonIcon } from "../ui/ExtensionButtonIcon.jsx"
 import { ExtensionCardWrapper } from "../ui/ExtensionCardWrapper.jsx"
 import { ExtensionCheckbox } from "../ui/ExtensionCheckbox.jsx"
 import { ExtensionInput } from "../ui/ExtensionInput.jsx"
+import { type JSX } from "@solidjs/web"
 
 /** Compact popup surface backed by the shared extension generator state. */
 export function ExtensionPopupGeneratorPane(p: {
   options?: Parameters<typeof extensionFullWindowGeneratorPaneStateCreate>[0]
   idPrefix?: string
 }): JSX.Element {
-  const state = extensionFullWindowGeneratorPaneStateCreate(p.options)
+  const state = extensionFullWindowGeneratorPaneStateCreate(untrack(() => p.options))
 
   return (
     <section aria-label="Generator" class="flex min-w-0 flex-col gap-1">
@@ -32,7 +33,7 @@ export function ExtensionPopupGeneratorPane(p: {
           variant="ghost"
           icon={mdiKeyVariant}
           role="radio"
-          aria-checked={state.passphraseMode()}
+          aria-checked={state.passphraseMode() ? "true" : "false"}
           disabled={state.copyStatus() === "copying"}
           onClick={() => state.modeSignal.set("passphrase")}
           class="extension-generator-mode-control min-h-9 min-w-0 rounded-lg border px-2 text-xs"
@@ -43,7 +44,7 @@ export function ExtensionPopupGeneratorPane(p: {
           variant="ghost"
           icon={mdiFormTextboxPassword}
           role="radio"
-          aria-checked={!state.passphraseMode()}
+          aria-checked={!state.passphraseMode() ? "true" : "false"}
           disabled={state.copyStatus() === "copying"}
           onClick={() => state.modeSignal.set("password")}
           class="extension-generator-mode-control min-h-9 min-w-0 rounded-lg border px-2 text-xs"
@@ -61,7 +62,7 @@ export function ExtensionPopupGeneratorPane(p: {
             id={`${p.idPrefix ?? ""}popup-generated-secret`}
             type={state.passwordVisible() ? "text" : "password"}
             value={state.password()}
-            readOnly
+            readonly
             autocomplete="off"
             spellcheck={false}
             class="h-10 w-full min-w-0 px-2 font-mono text-sm"
@@ -91,7 +92,7 @@ export function ExtensionPopupGeneratorPane(p: {
               icon={state.passwordVisible() ? mdiEyeOff : mdiEye}
               aria-label={state.passwordVisible() ? "Hide generated secret" : "Show generated secret"}
               title={state.passwordVisible() ? "Hide generated secret" : "Show generated secret"}
-              aria-pressed={state.passwordVisible()}
+              aria-pressed={state.passwordVisible() ? "true" : "false"}
               disabled={state.copyStatus() === "copying"}
               onClick={state.passwordVisibilityToggle}
               class="min-h-9 w-full px-1"
@@ -193,7 +194,7 @@ export function ExtensionPopupGeneratorPane(p: {
                 id={`${p.idPrefix ?? ""}popup-word-separator`}
                 aria-label="Word separator"
                 type="text"
-                maxLength={1}
+                maxlength={1}
                 value={state.wordSeparator()}
                 disabled={state.copyStatus() === "copying"}
                 onInput={state.wordSeparatorInput}

@@ -1,4 +1,4 @@
-import { createEffect, createMemo } from "solid-js"
+import { createEffect, createMemo, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { cipherFormValidate } from "../model/cipherFormValidate.js"
 import type { CipherCustomField } from "../schemas/cipherCustomFieldSchema.js"
@@ -17,9 +17,9 @@ export interface CipherEditFormStateProps {
 }
 
 export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
-  const initial = props.initialItem?.()
+  const initial = untrack(() => props.initialItem?.())
 
-  const type = createSignalObject<string>(String(initial?.type ?? props.defaultType?.() ?? 1))
+  const type = createSignalObject<string>(String(initial?.type ?? untrack(() => props.defaultType?.()) ?? 1))
   const name = createSignalObject(initial?.name ?? "")
   const notes = createSignalObject(initial?.notes ?? "")
   const favorite = createSignalObject(initial?.favorite ?? false)
@@ -77,50 +77,52 @@ export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
   const localError = createSignalObject<string | null>(null)
 
   // Re-populate if initial item changes
-  createEffect(() => {
-    const item = props.initialItem?.()
-    if (item) {
-      type.set(String(item.type))
-      name.set(item.name)
-      notes.set(item.notes ?? "")
-      favorite.set(item.favorite)
-      folderId.set(item.folderId ?? "")
-      username.set(item.login?.username ?? "")
-      password.set(item.login?.password ?? "")
-      totp.set(item.login?.totp ?? "")
-      uri.set(item.login?.uris?.[0]?.uri ?? "")
-      loginUris.set(item.login?.uris?.map((entry) => ({ uri: entry.uri, match: entry.match })) ?? [])
-      fido2Credentials.set(item.login?.fido2Credentials)
-      cardholderName.set(item.card?.cardholderName ?? "")
-      brand.set(item.card?.brand ?? "Visa")
-      number.set(item.card?.number ?? "")
-      expMonth.set(item.card?.expMonth ?? "")
-      expYear.set(item.card?.expYear ?? "")
-      code.set(item.card?.code ?? "")
-      title.set(item.identity?.title ?? "")
-      firstName.set(item.identity?.firstName ?? "")
-      middleName.set(item.identity?.middleName ?? "")
-      lastName.set(item.identity?.lastName ?? "")
-      company.set(item.identity?.company ?? "")
-      email.set(item.identity?.email ?? "")
-      phone.set(item.identity?.phone ?? "")
-      address1.set(item.identity?.address1 ?? "")
-      address2.set(item.identity?.address2 ?? "")
-      address3.set(item.identity?.address3 ?? "")
-      city.set(item.identity?.city ?? "")
-      state.set(item.identity?.state ?? "")
-      postalCode.set(item.identity?.postalCode ?? "")
-      country.set(item.identity?.country ?? "")
-      ssn.set(item.identity?.ssn ?? "")
-      passportNumber.set(item.identity?.passportNumber ?? "")
-      licenseNumber.set(item.identity?.licenseNumber ?? "")
-      identityUsername.set(item.identity?.username ?? "")
-      privateKey.set(item.sshKey?.privateKey ?? "")
-      publicKey.set(item.sshKey?.publicKey ?? "")
-      keyFingerprint.set(item.sshKey?.keyFingerprint ?? "")
-      fields.set([...item.fields])
-    }
-  })
+  createEffect(
+    () => props.initialItem?.(),
+    (item) => {
+      if (item) {
+        type.set(String(item.type))
+        name.set(item.name)
+        notes.set(item.notes ?? "")
+        favorite.set(item.favorite)
+        folderId.set(item.folderId ?? "")
+        username.set(item.login?.username ?? "")
+        password.set(item.login?.password ?? "")
+        totp.set(item.login?.totp ?? "")
+        uri.set(item.login?.uris?.[0]?.uri ?? "")
+        loginUris.set(item.login?.uris?.map((entry) => ({ uri: entry.uri, match: entry.match })) ?? [])
+        fido2Credentials.set(item.login?.fido2Credentials)
+        cardholderName.set(item.card?.cardholderName ?? "")
+        brand.set(item.card?.brand ?? "Visa")
+        number.set(item.card?.number ?? "")
+        expMonth.set(item.card?.expMonth ?? "")
+        expYear.set(item.card?.expYear ?? "")
+        code.set(item.card?.code ?? "")
+        title.set(item.identity?.title ?? "")
+        firstName.set(item.identity?.firstName ?? "")
+        middleName.set(item.identity?.middleName ?? "")
+        lastName.set(item.identity?.lastName ?? "")
+        company.set(item.identity?.company ?? "")
+        email.set(item.identity?.email ?? "")
+        phone.set(item.identity?.phone ?? "")
+        address1.set(item.identity?.address1 ?? "")
+        address2.set(item.identity?.address2 ?? "")
+        address3.set(item.identity?.address3 ?? "")
+        city.set(item.identity?.city ?? "")
+        state.set(item.identity?.state ?? "")
+        postalCode.set(item.identity?.postalCode ?? "")
+        country.set(item.identity?.country ?? "")
+        ssn.set(item.identity?.ssn ?? "")
+        passportNumber.set(item.identity?.passportNumber ?? "")
+        licenseNumber.set(item.identity?.licenseNumber ?? "")
+        identityUsername.set(item.identity?.username ?? "")
+        privateKey.set(item.sshKey?.privateKey ?? "")
+        publicKey.set(item.sshKey?.publicKey ?? "")
+        keyFingerprint.set(item.sshKey?.keyFingerprint ?? "")
+        fields.set([...item.fields])
+      }
+    },
+  )
 
   const numericType = createMemo(() => Number.parseInt(type.get(), 10) as CipherType)
 

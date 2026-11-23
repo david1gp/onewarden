@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { base64UrlDecode } from "../../../shared/crypto/base64UrlDecode.js"
 import { bitwardenCipherStringDecrypt } from "../../../shared/crypto/bitwardenCipherStringDecrypt.js"
@@ -130,7 +130,7 @@ export function sendAccessViewStateCreate(props: SendAccessViewProps) {
     await sendDataSet(result)
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadSend()
   })
 

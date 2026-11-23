@@ -6,7 +6,7 @@ import { mdiSquareEditOutline } from "@adaptive-ds/mdi/mdiSquareEditOutline.js"
 import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
 import { mdiStarOutline } from "@adaptive-ds/mdi/mdiStarOutline.js"
 import { mdiTrashCan } from "@adaptive-ds/mdi/mdiTrashCan.js"
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { LinkTextExternal } from "#ui/interactive/link/LinkText.jsx"
@@ -25,6 +25,7 @@ import { CipherPasswordHistoryList } from "./CipherPasswordHistoryList.jsx"
 import { CipherShareDialog } from "./CipherShareDialog.jsx"
 import type { CipherDetailViewProps } from "./cipherDetailViewProps.js"
 import { type CipherDetailViewStateProps, cipherDetailViewStateCreate } from "./cipherDetailViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 type LegacyCipherDetailViewProps = Omit<CipherDetailViewStateProps, "actions"> & {
   onToggleFavorite?: (id: string) => Promise<void> | void
@@ -201,7 +202,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     variant="ghost"
                     size="sm"
                     class="h-8 w-full text-sm"
-                    onClick={() => state.openShareDialog()}
+                    onClick={state.openShareDialog}
                     title={item().organizationId ? "Manage Collections" : "Share to Organization"}
                   >
                     <Icon path={mdiShareVariant} class="size-3.5 mr-1" />
@@ -1008,6 +1009,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
             {/* Sibling Dialogs */}
             <CipherShareDialog
               openSignal={state.isShareDialogOpen}
+              finalFocusEl={state.shareOpener()}
               item={state.item}
               collections={state.collections}
               onShare={state.handleShareSubmit}

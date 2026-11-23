@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { AccountDevice } from "../model/accountDeviceSchema.js"
@@ -36,7 +36,7 @@ export function accountDevicesCardStateCreate(props: AccountDevicesCardProps) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadDevices()
   })
 

@@ -22,15 +22,18 @@ export function organizationMemberInviteDialogStateCreate(props: OrganizationMem
   const isSubmitting = createSignalObject(false)
   const errorSignal = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    if (props.isOpen()) {
-      emailsInputSignal.set("")
-      roleSignal.set(organizationMemberRole.user)
-      accessAllSignal.set(true)
-      collectionAccessSignal.set({})
-      errorSignal.set(null)
-    }
-  })
+  createEffect(
+    () => props.isOpen(),
+    (isOpen) => {
+      if (isOpen) {
+        emailsInputSignal.set("")
+        roleSignal.set(organizationMemberRole.user)
+        accessAllSignal.set(true)
+        collectionAccessSignal.set({})
+        errorSignal.set(null)
+      }
+    },
+  )
 
   const handleEmailsInput = (event: Event) => {
     const target = event.target as HTMLTextAreaElement

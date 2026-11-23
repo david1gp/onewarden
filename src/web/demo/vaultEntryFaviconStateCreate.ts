@@ -27,21 +27,22 @@ export function vaultEntryFaviconStateCreate(props: VaultEntryFaviconStateProps)
     return { path, generation: nextGeneration }
   })
 
-  const faviconPath = createMemo(() => {
+  const currentImage = createMemo(() => {
     const image = faviconImage()
     if (!image) return null
     if (failedImage.get() === image) return null
-    return image.path
+    return image
   })
 
   const isLoaded = createMemo(() => {
     const image = faviconImage()
-    return image !== null && faviconPath() !== null && loadedImage.get() === image
+    return image !== null && currentImage() !== null && loadedImage.get() === image
   })
 
   return {
     faviconImage,
-    faviconPath,
+    currentImage,
+    faviconPath: () => currentImage()?.path ?? null,
     isLoaded,
     categoryIcon: props.categoryIcon,
     markLoaded: (image: VaultEntryFaviconImage) => {

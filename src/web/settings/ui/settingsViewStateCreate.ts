@@ -1,4 +1,4 @@
-import { createEffect } from "solid-js"
+import { createEffect, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { SettingsTabName } from "./settingsNavStateCreate.js"
@@ -43,11 +43,16 @@ export function settingsViewStateCreate(props: SettingsViewProps) {
   const pathname = props.pathname ?? (() => (typeof window === "undefined" ? "/settings" : window.location.pathname))
   const search = props.search ?? (() => (typeof window === "undefined" ? "" : window.location.search))
   const hash = props.hash ?? (() => (typeof window === "undefined" ? "" : window.location.hash))
-  const currentTab = createSignalObject<SettingsTabName>(resolveInitialTab(pathname(), search()))
+  const currentTab = createSignalObject<SettingsTabName>(untrack(() => resolveInitialTab(pathname(), search())))
   const successMessage = createSignalObject<string | null>(null)
   const errorMessage = createSignalObject<string | null>(null)
 
-  createEffect(() => currentTab.set(resolveInitialTab(pathname(), search())))
+  createEffect(
+    () => resolveInitialTab(pathname(), search()),
+    (value) => {
+      currentTab.set(value)
+    },
+  )
 
   const setTab = (tab: SettingsTabName) => {
     currentTab.set(tab)

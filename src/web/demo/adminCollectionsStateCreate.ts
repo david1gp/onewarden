@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, untrack } from "solid-js"
 import * as v from "valibot"
 import { createResult, createResultError, type Result } from "#result"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
@@ -66,13 +66,18 @@ function adminCollectionUsersMerge(
 }
 
 export function adminCollectionsStateCreate(props: AdminCollectionsStateCreateProps = {}) {
+  const initialMap = adminCollectionMapCreate(props.collections ?? adminCollectionsDemoData)
   const organizations =
-    props.organizations ?? createSignalObject<readonly AdminOrganization[]>([...adminOrganizationsDemoData])
-  const collectionsByOrganizationSignal = createSignalObject<AdminCollectionMap>(
-    adminCollectionMapCreate(props.collections ?? adminCollectionsDemoData),
+    props.organizations ??
+    createSignalObject<readonly AdminOrganization[]>(
+      adminOrganizationsDemoData.map((org) => ({ ...org, collectionCount: initialMap[org.id]?.length ?? 0 })),
+    )
+  const collectionsByOrganizationSignal = createSignalObject(initialMap)
+  const initialOrganizationId = untrack(organizations.get)[0]?.id ?? null
+  const selectedOrganizationIdSignal = createSignalObject(initialOrganizationId)
+  const selectedCollectionIdSignal = createSignalObject<string | null>(
+    initialMap[initialOrganizationId ?? ""]?.[0]?.id ?? null,
   )
-  const selectedOrganizationIdSignal = createSignalObject<string | null>(organizations.get()[0]?.id ?? null)
-  const selectedCollectionIdSignal = createSignalObject<string | null>(null)
   const searchQuerySignal = createSignalObject("")
 
   const selectedOrganization = createMemo(() => {
@@ -109,19 +114,20 @@ export function adminCollectionsStateCreate(props: AdminCollectionsStateCreatePr
   const collectionCount = (organizationId = selectedOrganization()?.id) =>
     organizationId ? (collectionsByOrganizationSignal.get()[organizationId]?.length ?? 0) : 0
 
-  const organizationCollectionCountsSync = () => {
-    const nextOrganizations = organizations.get().map((organization) => {
-      const nextCount = collectionCount(organization.id)
+  const organizationCollectionCountsSync = (nextMap: AdminCollectionMap) => {
+    const previous = organizations.get()
+    const nextOrganizations = previous.map((organization) => {
+      const nextCount = nextMap[organization.id]?.length ?? 0
       return organization.collectionCount === nextCount ? organization : { ...organization, collectionCount: nextCount }
     })
-    if (nextOrganizations.some((organization, index) => organization !== organizations.get()[index])) {
+    if (nextOrganizations.some((organization, index) => organization !== previous[index])) {
       organizations.set(nextOrganizations)
     }
   }
 
   const collectionMapSet = (nextMap: AdminCollectionMap) => {
     collectionsByOrganizationSignal.set(nextMap)
-    organizationCollectionCountsSync()
+    organizationCollectionCountsSync(nextMap)
   }
 
   const selectOrganization = (organizationId: string | null): Result<void> => {
@@ -222,9 +228,6 @@ export function adminCollectionsStateCreate(props: AdminCollectionsStateCreatePr
       selectedCollectionIdSignal.set(nextCollections[0]?.id ?? null)
     return createResult(undefined)
   }
-
-  organizationCollectionCountsSync()
-  selectedCollectionIdSignal.set(collections()[0]?.id ?? null)
 
   return {
     collections,

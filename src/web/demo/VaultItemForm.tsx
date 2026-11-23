@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { classesInput } from "#ui/input/input/classesInput.js"
 import { Input } from "#ui/input/input/Input.jsx"
@@ -12,6 +12,7 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classesScrollbar } from "#ui/static/scrollbar/classesScrollbar.js"
 import { type VaultItemFormProps, vaultItemFormStateCreate } from "./vaultItemFormStateCreate.js"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
+import { type JSX } from "@solidjs/web"
 
 const mdiDelete = "M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4zM6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"
 

@@ -22,23 +22,25 @@ export function organizationMemberEditDialogStateCreate(props: OrganizationMembe
   const isSubmitting = createSignalObject(false)
   const errorSignal = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    const mem = props.member()
-    if (props.isOpen() && mem) {
-      roleSignal.set(mem.type)
-      accessAllSignal.set(mem.accessAll)
-      const initialMap: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
-      for (const col of mem.collections ?? []) {
-        initialMap[col.id] = {
-          hidePasswords: col.hidePasswords,
-          manage: col.manage,
-          readOnly: col.readOnly,
+  createEffect(
+    () => (props.isOpen() ? props.member() : null),
+    (mem) => {
+      if (mem) {
+        roleSignal.set(mem.type)
+        accessAllSignal.set(mem.accessAll)
+        const initialMap: Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }> = {}
+        for (const col of mem.collections ?? []) {
+          initialMap[col.id] = {
+            hidePasswords: col.hidePasswords,
+            manage: col.manage,
+            readOnly: col.readOnly,
+          }
         }
+        collectionAccessSignal.set(initialMap)
+        errorSignal.set(null)
       }
-      collectionAccessSignal.set(initialMap)
-      errorSignal.set(null)
-    }
-  })
+    },
+  )
 
   const handleRoleChange = (event: Event) => {
     const target = event.target as HTMLSelectElement

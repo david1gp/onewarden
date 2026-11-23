@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -6,6 +6,7 @@ import { Input } from "#ui/input/input/Input.jsx"
 import { Textarea } from "#ui/input/textarea/Textarea.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type SendAccessViewProps, sendAccessViewStateCreate } from "./sendAccessViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function SendAccessView(props: SendAccessViewProps): JSX.Element {
   const state = sendAccessViewStateCreate(props)

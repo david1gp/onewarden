@@ -1,7 +1,8 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
 import { type VaultEntryFaviconStateProps, vaultEntryFaviconStateCreate } from "./vaultEntryFaviconStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 /** Fixed-size vault list favicon that keeps the category icon as loading and error fallback. */
 export function VaultEntryFavicon(props: VaultEntryFaviconStateProps): JSX.Element {
@@ -18,27 +19,22 @@ export function VaultEntryFavicon(props: VaultEntryFaviconStateProps): JSX.Eleme
         path={state.categoryIcon()}
         class={classMerge("size-full p-1.5 fill-current dark:fill-current", state.isLoaded() && "invisible")}
       />
-      <Show when={state.faviconPath()} keyed>
-        {(path) => {
-          const image = state.faviconImage()
-          if (image === null) return null
-
-          return (
-            <img
-              src={path}
-              alt=""
-              aria-hidden="true"
-              width={16}
-              height={16}
-              class="absolute size-4 object-contain"
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              onLoad={() => state.markLoaded(image)}
-              onError={() => state.markFailed(image)}
-            />
-          )
-        }}
+      <Show when={state.currentImage()} keyed>
+        {(image) => (
+          <img
+            src={image.path}
+            alt=""
+            aria-hidden="true"
+            width={16}
+            height={16}
+            class="absolute size-4 object-contain"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            onLoad={() => state.markLoaded(image)}
+            onError={() => state.markFailed(image)}
+          />
+        )}
       </Show>
     </span>
   )

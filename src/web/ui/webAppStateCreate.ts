@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@solidjs/router"
-import { createEffect, onMount } from "solid-js"
+import { createEffect, onSettled, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { sessionHandoffFragmentParse } from "../../shared/sessionHandoff/sessionHandoffFragmentParse.js"
 import { webAdminApiClientCreate } from "../admin/model/webAdminApiClientCreate.js"
@@ -15,9 +15,11 @@ export function webAppStateCreate() {
   const routerNavigate = useNavigate()
   const routeRevision = createSignalObject(0)
   const session = webAuthSessionDefault()
-  const isAuthReady = createSignalObject(typeof window === "undefined" || session.session() === null)
+  const isAuthReady = createSignalObject(typeof window === "undefined" || untrack(() => session.session()) === null)
   const isAdminLoggedIn = createSignalObject(false)
-  const isAdminSessionChecking = createSignalObject(routerLocation.pathname.toLowerCase().startsWith("/admin-ui"))
+  const isAdminSessionChecking = createSignalObject(
+    untrack(() => routerLocation.pathname.toLowerCase().startsWith("/admin-ui")),
+  )
 
   const navigationPathResolve = (path: string): string => {
     const url = new URL(path, typeof window !== "undefined" ? window.location.origin : "http://localhost")
@@ -32,7 +34,7 @@ export function webAppStateCreate() {
     routerNavigate(navigationPathResolve(path), { resolve: false, replace: true })
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (typeof window !== "undefined") {
       const fragmentResult = sessionHandoffFragmentParse(routerLocation.hash)
       const restorePromise = session.restore()
@@ -111,24 +113,26 @@ export function webAppStateCreate() {
     }
   }
 
-  createEffect(() => {
+  createEffect(currentRoute, (route) => {
     if (typeof document === "undefined") return
     document.documentElement.lang = "en"
-    document.title = currentRoute() === "admin" || currentRoute() === "admin-login" ? "OneWarden Admin" : "OneWarden"
+    document.title = route === "admin" || route === "admin-login" ? "OneWarden Admin" : "OneWarden"
   })
 
-  createEffect(() => {
-    const isAdminRoute = routerLocation.pathname.toLowerCase().startsWith("/admin-ui")
-    if (!isAdminRoute || typeof window === "undefined") {
-      isAdminSessionChecking.set(false)
-      return
-    }
-    isAdminSessionChecking.set(true)
-    webAdminApiClientCreate()
-      .usersList()
-      .then((result) => isAdminLoggedIn.set(result.success))
-      .finally(() => isAdminSessionChecking.set(false))
-  })
+  createEffect(
+    () => routerLocation.pathname.toLowerCase().startsWith("/admin-ui"),
+    (isAdminRoute) => {
+      if (!isAdminRoute || typeof window === "undefined") {
+        isAdminSessionChecking.set(false)
+        return
+      }
+      isAdminSessionChecking.set(true)
+      webAdminApiClientCreate()
+        .usersList()
+        .then((result) => isAdminLoggedIn.set(result.success))
+        .finally(() => isAdminSessionChecking.set(false))
+    },
+  )
 
   const handleAuthSuccess = () => {
     navigate("/")

@@ -1,10 +1,11 @@
-import { For, type JSX } from "solid-js"
+import { For } from "solid-js"
 import { LinkButtonExternal } from "#ui/interactive/link/LinkButton.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { demoDirectoryStateCreate } from "./demoDirectoryStateCreate.js"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
+import { type JSX } from "@solidjs/web"
 
 export function DemoDirectory(props: { readonly navigate?: (path: string) => void } = {}): JSX.Element {
   const state = demoDirectoryStateCreate(props)

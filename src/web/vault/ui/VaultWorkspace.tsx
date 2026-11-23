@@ -1,4 +1,4 @@
-import { type JSX, Show } from "solid-js"
+import { Show, untrack } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { VaultEntryDetail } from "../../demo/VaultEntryDetail.jsx"
@@ -8,9 +8,13 @@ import { VaultNav } from "../../demo/VaultNav.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import type { VaultWorkspaceViewProps } from "./vaultWorkspaceViewProps.js"
 import { CipherDialogView } from "../../ciphers/ui/CipherDialogView.jsx"
+import { type JSX } from "@solidjs/web"
 
 export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
-  const { actions, state } = props
+  // The workspace controller has the lifetime of this mounted vault surface.
+  const { actions, state } = untrack(() => ({ actions: props.actions, state: props.state }))
+  const copyToClipboard = (value: string) => props.copyToClipboard(value)
+  const fillAvailable = () => props.fillAvailable?.() ?? false
 
   return (
     <div class="flex h-full w-full flex-col overflow-hidden bg-slate-100 font-sans antialiased text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -136,13 +140,13 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
                     item={state.selectedItem}
                     cipherItem={state.selectedCipherItem}
                     collections={state.collections}
-                    copyToClipboard={props.copyToClipboard}
+                    copyToClipboard={copyToClipboard}
                     onToggleFavorite={actions.toggleFavorite}
                     onEdit={actions.startEdit}
                     onClone={actions.cloneItem}
                     onDelete={(id, hard) => (hard ? actions.permanentlyDeleteItem(id) : actions.moveToTrash(id))}
                     onRestore={actions.restoreItem}
-                    fillAvailable={props.fillAvailable}
+                    fillAvailable={fillAvailable}
                     onFill={props.onFill}
                   />
                 }
@@ -161,7 +165,7 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
               item={state.selectedItem}
               cipherItem={state.selectedCipherItem}
               collections={state.collections}
-              copyToClipboard={props.copyToClipboard}
+              copyToClipboard={copyToClipboard}
               enableFavoriteAction
               onToggleFavorite={actions.toggleFavorite}
               onEdit={actions.openEditDialog}
@@ -172,7 +176,7 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
               onShare={actions.handleCipherShare}
               onUploadAttachment={actions.handleCipherUploadAttachment}
               onDeleteAttachment={actions.handleCipherDeleteAttachment}
-              fillAvailable={props.fillAvailable}
+              fillAvailable={fillAvailable}
               onFill={props.onFill}
             />
           </Show>

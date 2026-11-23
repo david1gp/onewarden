@@ -15,14 +15,17 @@ export function organizationCreateDialogStateCreate(props: OrganizationCreateDia
   const isSubmitting = createSignalObject(false)
   const errorSignal = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    if (props.isOpen()) {
-      nameSignal.set("")
-      billingEmailSignal.set("")
-      collectionNameSignal.set("Default Collection")
-      errorSignal.set(null)
-    }
-  })
+  createEffect(
+    () => props.isOpen(),
+    (isOpen) => {
+      if (isOpen) {
+        nameSignal.set("")
+        billingEmailSignal.set("")
+        collectionNameSignal.set("Default Collection")
+        errorSignal.set(null)
+      }
+    },
+  )
 
   const handleNameInput = (event: Event) => {
     const target = event.target as HTMLInputElement

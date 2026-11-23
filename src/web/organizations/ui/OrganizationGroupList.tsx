@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
@@ -8,6 +8,7 @@ import {
   type OrganizationGroupListProps,
   organizationGroupListStateCreate,
 } from "./organizationGroupListStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationGroupList(props: OrganizationGroupListProps): JSX.Element {
   const state = organizationGroupListStateCreate(props)

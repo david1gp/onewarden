@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -11,6 +11,7 @@ import {
   type CipherCustomFieldsViewStateProps,
   cipherCustomFieldsViewStateCreate,
 } from "./cipherCustomFieldsViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function CipherCustomFieldsView(props: CipherCustomFieldsViewStateProps): JSX.Element {
   const state = cipherCustomFieldsViewStateCreate(props)

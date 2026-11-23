@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { OrganizationCollectionCreateDialog } from "../organizations/ui/OrganizationCollectionCreateDialog.jsx"
 import { OrganizationCollectionDetail } from "../organizations/ui/OrganizationCollectionDetail.jsx"
@@ -6,6 +6,7 @@ import { OrganizationCollectionEditDialog } from "../organizations/ui/Organizati
 import { OrganizationCollectionList } from "../organizations/ui/OrganizationCollectionList.jsx"
 import type { AdminShellState } from "./AdminShellState.js"
 import { adminCollectionsPanelStateCreate } from "./adminCollectionsPanelStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function AdminCollectionsPanel(p: { state: AdminShellState }): JSX.Element {
   const state = adminCollectionsPanelStateCreate(p.state)
@@ -27,7 +28,7 @@ export function AdminCollectionsPanel(p: { state: AdminShellState }): JSX.Elemen
               variant={state.isSelectedOrganization(organization.id) ? "filledBlue" : "outline"}
               size="sm"
               class="h-8 text-sm"
-              aria-pressed={state.isSelectedOrganization(organization.id)}
+              aria-pressed={state.isSelectedOrganization(organization.id) ? "true" : "false"}
               onClick={state.selectOrganization(organization.id)}
             >
               {organization.name}

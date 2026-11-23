@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js"
+import { onCleanup, onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { bitwardenCipherStringEncrypt } from "../../../shared/crypto/bitwardenCipherStringEncrypt.js"
 import { secureRandomBytes } from "../../../shared/crypto/secureRandomBytes.js"
@@ -33,7 +33,7 @@ export function sendCreateDialogStateCreate(props: SendCreateDialogProps) {
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape" && props.isOpen()) props.onClose()
   }
-  onMount(() => document.addEventListener("keydown", handleKeyDown))
+  onSettled(() => document.addEventListener("keydown", handleKeyDown))
   onCleanup(() => document.removeEventListener("keydown", handleKeyDown))
 
   const resetForm = () => {

@@ -1,6 +1,6 @@
-import type { ComponentProps } from "solid-js"
 import { SwitchSingle } from "#ui/input/switch/SwitchSingle.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
+import { type ComponentProps } from "@solidjs/web"
 
 /** Extension-themed segmented single-value switch. */
 export function ExtensionSwitchSingle(p: ComponentProps<typeof SwitchSingle>) {

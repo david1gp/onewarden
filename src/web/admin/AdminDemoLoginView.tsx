@@ -68,7 +68,7 @@ export function AdminDemoLoginView(p: { onLogin: (token: string) => void }) {
                 size="sm"
                 class="h-8 flex-1 text-sm"
                 onClick={state.tokenVisibilityToggle}
-                aria-pressed={state.tokenVisible()}
+                aria-pressed={state.tokenVisible() ? "true" : "false"}
               >
                 <Icon path={state.tokenVisible() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
                 {state.tokenVisible() ? "Hide token" : "Show token"}

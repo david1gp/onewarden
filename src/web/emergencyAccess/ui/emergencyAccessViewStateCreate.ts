@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { EmergencyAccessContact } from "../model/emergencyAccessSchema.js"
@@ -68,7 +68,7 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadData()
   })
 

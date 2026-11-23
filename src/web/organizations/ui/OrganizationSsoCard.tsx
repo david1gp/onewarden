@@ -1,10 +1,11 @@
-import { type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type OrganizationSsoCardProps, organizationSsoCardStateCreate } from "./organizationSsoCardStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Element {
   const state = organizationSsoCardStateCreate(props)

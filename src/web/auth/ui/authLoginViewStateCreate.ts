@@ -1,3 +1,4 @@
+import { untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { webSsoAuthorizationCreate } from "../../sso/model/webSsoAuthorizationCreate.js"
 import { webSsoDomainHintResolve } from "../../sso/model/webSsoDomainHintResolve.js"
@@ -15,8 +16,8 @@ export interface AuthLoginViewProps {
 
 export function authLoginViewStateCreate(props: AuthLoginViewProps = {}) {
   const session = props.session ?? webAuthSessionDefault()
-  const remembered = session.rememberedEmail()
-  const defaultEmail = props.initialEmail ?? remembered ?? ""
+  const remembered = untrack(session.rememberedEmail)
+  const defaultEmail = untrack(() => props.initialEmail) ?? remembered ?? ""
 
   const email = createSignalObject(defaultEmail)
   const masterPassword = createSignalObject("")

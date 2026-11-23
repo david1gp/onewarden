@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
@@ -9,6 +9,7 @@ import {
   type OrganizationGroupCreateDialogProps,
   organizationGroupCreateDialogStateCreate,
 } from "./organizationGroupCreateDialogStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function OrganizationGroupCreateDialog(props: OrganizationGroupCreateDialogProps): JSX.Element {
   const state = organizationGroupCreateDialogStateCreate(props)

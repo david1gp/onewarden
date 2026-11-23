@@ -1,8 +1,8 @@
-import type { JSX } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
 import { extensionDemoFrameStateCreate } from "./extensionDemoFrameStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function ExtensionDemoFrame(p: {
   label: string
@@ -32,7 +32,7 @@ export function ExtensionDemoFrame(p: {
             size="sm"
             variant="outline"
             class="extension-selected-control"
-            aria-pressed={state.theme() === "light"}
+            aria-pressed={state.theme() === "light" ? "true" : "false"}
             onClick={() => state.themeSet("light")}
           >
             Light
@@ -41,7 +41,7 @@ export function ExtensionDemoFrame(p: {
             size="sm"
             variant="outline"
             class="extension-selected-control"
-            aria-pressed={state.theme() === "dark"}
+            aria-pressed={state.theme() === "dark" ? "true" : "false"}
             onClick={() => state.themeSet("dark")}
           >
             Dark

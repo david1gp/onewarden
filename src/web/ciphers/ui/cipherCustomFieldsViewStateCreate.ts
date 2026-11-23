@@ -1,4 +1,4 @@
-import { createEffect, onCleanup } from "solid-js"
+import { createEffect, onCleanup, untrack } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherCustomField } from "../schemas/cipherCustomFieldSchema.js"
 
@@ -23,13 +23,15 @@ export function cipherCustomFieldsViewStateCreate(props: CipherCustomFieldsViewS
     }
   }
 
-  let previousItemId = props.itemId?.() ?? null
-  createEffect(() => {
-    const itemId = props.itemId?.() ?? null
-    if (itemId === previousItemId) return
-    previousItemId = itemId
-    resetTransientState()
-  })
+  let previousItemId = untrack(() => props.itemId?.() ?? null)
+  createEffect(
+    () => props.itemId?.() ?? null,
+    (itemId) => {
+      if (itemId === previousItemId) return
+      previousItemId = itemId
+      resetTransientState()
+    },
+  )
 
   onCleanup(() => {
     if (copyTimer) clearTimeout(copyTimer)

@@ -1,4 +1,4 @@
-import { createEffect, createMemo } from "solid-js"
+import { createEffect, createMemo, untrack } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import type { CipherDialogMode } from "../schemas/cipherDialogModeSchema.js"
 import type { CipherFormData } from "../schemas/cipherFormDataSchema.js"
@@ -30,8 +30,8 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
   const internalOpen = createSignalObject(false)
   const openSignal = props.openSignal ?? internalOpen
 
-  const mode = createSignalObject<CipherDialogMode>(props.mode ? props.mode() : "view")
-  const currentItem = createSignalObject<CipherItem | null>(props.initialItem ? props.initialItem() : null)
+  const mode = createSignalObject<CipherDialogMode>(untrack(() => props.mode?.() ?? "view"))
+  const currentItem = createSignalObject<CipherItem | null>(untrack(() => props.initialItem?.() ?? null))
   const isLoading = createSignalObject(false)
   const isSaving = createSignalObject(false)
   const errorMessage = createSignalObject<string | null>(null)
@@ -56,26 +56,29 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
   }
 
   // Sync with prop changes
-  createEffect(() => {
-    if (props.mode) {
-      mode.set(props.mode())
-    }
-  })
+  createEffect(
+    () => props.mode?.(),
+    (initialMode) => {
+      if (initialMode !== undefined) mode.set(initialMode)
+    },
+  )
 
-  createEffect(() => {
-    if (props.initialItem) {
-      currentItem.set(props.initialItem())
+  createEffect(
+    () => props.initialItem?.(),
+    (item) => {
+      if (item === undefined) return
+      currentItem.set(item)
       mutationRequestBegin()
-    }
-  })
+    },
+  )
 
   // Load cipher item if cipherId changes and mode is view or edit
-  createEffect(() => {
-    const id = props.cipherId?.()
-    if (id && openSignal.get() && (!currentItem.get() || currentItem.get()?.id !== id)) {
-      loadCipher(id)
-    }
-  })
+  createEffect(
+    () => (openSignal.get() ? props.cipherId?.() : null),
+    (id) => {
+      if (id && untrack(currentItem.get)?.id !== id) void loadCipher(id)
+    },
+  )
 
   // URL sync handling
   const syncUrlState = (isOpen: boolean, currentMode: CipherDialogMode, id: string | null) => {
@@ -99,9 +102,10 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
     props.navigateReplace?.(newUrl)
   }
 
-  createEffect(() => {
-    syncUrlState(openSignal.get(), mode.get(), currentItem.get()?.id ?? props.cipherId?.() ?? null)
-  })
+  createEffect(
+    () => [openSignal.get(), mode.get(), currentItem.get()?.id ?? props.cipherId?.() ?? null] as const,
+    ([open, currentMode, id]) => syncUrlState(open, currentMode, id),
+  )
 
   const loadCipher = async (id: string) => {
     const requestId = ++loadRequestId

@@ -1,10 +1,11 @@
-import { createEffect } from "solid-js"
+import { createEffect, untrack } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import type { VaultCollection } from "../../vault/model/vaultCollectionSchema.js"
 import type { CipherItem } from "../schemas/cipherItemSchema.js"
 
 export interface CipherShareDialogStateProps {
   openSignal?: SignalObject<boolean>
+  finalFocusEl?: HTMLElement
   item: () => CipherItem | null
   collections?: () => readonly VaultCollection[]
   onShare?: (organizationId: string, collectionIds: string[]) => Promise<void> | void
@@ -15,18 +16,22 @@ export function cipherShareDialogStateCreate(props: CipherShareDialogStateProps)
   const internalOpen = createSignalObject(false)
   const openSignal = props.openSignal ?? internalOpen
 
-  const organizationId = createSignalObject(props.item()?.organizationId ?? "")
-  const collectionIds = createSignalObject<string[]>([...(props.item()?.collectionIds ?? [])])
+  const initialItem = untrack(() => props.item())
+  const organizationId = createSignalObject(initialItem?.organizationId ?? "")
+  const collectionIds = createSignalObject<string[]>([...(initialItem?.collectionIds ?? [])])
   const isSharing = createSignalObject(false)
   const errorMessage = createSignalObject<string | null>(null)
 
-  createEffect(() => {
-    const it = props.item()
-    if (it) {
-      organizationId.set(it.organizationId ?? "")
-      collectionIds.set([...(it.collectionIds ?? [])])
-    }
-  })
+  createEffect(
+    () => props.item(),
+    (it) => {
+      if (it) {
+        organizationId.set(it.organizationId ?? "")
+        collectionIds.set([...(it.collectionIds ?? [])])
+      }
+    },
+    { defer: true },
+  )
 
   const handleOpenChange = (open: boolean) => {
     openSignal.set(open)

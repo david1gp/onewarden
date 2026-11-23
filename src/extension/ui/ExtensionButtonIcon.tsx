@@ -1,6 +1,6 @@
-import type { ComponentProps } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
+import { type ComponentProps } from "@solidjs/web"
 
 /** Extension-themed icon button with explicit focus and unavailable states. */
 export function ExtensionButtonIcon(p: ComponentProps<typeof ButtonIcon>) {

@@ -1,3 +1,4 @@
+import { createEffect } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import type { EmergencyAccessContact } from "../model/emergencyAccessSchema.js"
@@ -48,6 +49,13 @@ export function emergencyAccessEditDialogStateCreate(props: EmergencyAccessEditD
       props.onNotifyError?.(result.errorMessage)
     }
   }
+
+  createEffect(
+    () => (props.isOpen() ? props.contact() : null),
+    (contact) => {
+      if (contact) syncFromContact(contact)
+    },
+  )
 
   return {
     syncFromContact,

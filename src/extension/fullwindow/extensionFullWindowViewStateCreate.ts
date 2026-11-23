@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, onSettled, untrack } from "solid-js"
 import * as v from "valibot"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultSortApply } from "../../shared/vault/vaultSortApply.js"
@@ -317,7 +317,10 @@ export function extensionFullWindowViewStateCreate(
     masterPasswordSignal.set("")
     commands().vaultUnlock(masterPassword)
   }
-  if (selectedLoginIdSignal.get() !== "") commands().loginRead(selectedLoginIdSignal.get())
+  onSettled(() => {
+    const initialId = untrack(selectedLoginIdSignal.get)
+    if (initialId !== "") untrack(commands).loginRead(initialId)
+  })
 
   return {
     searchQuerySignal,

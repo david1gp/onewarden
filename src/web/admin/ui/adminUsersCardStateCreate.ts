@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { AdminUser } from "../model/adminUserSchema.js"
 import { webAdminApiClientCreate } from "../model/webAdminApiClientCreate.js"
@@ -34,7 +34,7 @@ export function adminUsersCardStateCreate(props: AdminUsersCardProps) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     loadUsers()
   })
 

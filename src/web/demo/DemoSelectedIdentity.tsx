@@ -1,8 +1,8 @@
-import type { JSX } from "solid-js"
 import { DemoSelectedVaultItem } from "./DemoSelectedVaultItem.jsx"
 import { demoSelectedIdentityStateCreate } from "./demoSelectedIdentityStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function DemoSelectedIdentity(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoSelectedIdentityStateCreate()

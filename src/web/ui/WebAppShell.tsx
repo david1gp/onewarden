@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js"
+import { type JSX } from "@solidjs/web"
 
 export function WebAppShell(props: { children: JSX.Element; headerAction?: JSX.Element }): JSX.Element {
   return (

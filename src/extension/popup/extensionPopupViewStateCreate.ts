@@ -32,11 +32,17 @@ export function extensionPopupViewStateCreate(
   const activePaneSignal = createSignalObject<ExtensionPopupPaneStorage["pane"]>(extensionFullWindowPane.vault)
   let initialPaneHydrated = false
 
-  createEffect(() => {
-    if (initialPaneHydrated || !(themeOptions.initialPaneLoaded?.() ?? true)) return
-    initialPaneHydrated = true
-    activePaneSignal.set(themeOptions.initialPane?.() ?? extensionFullWindowPane.vault)
-  })
+  createEffect(
+    () =>
+      (themeOptions.initialPaneLoaded?.() ?? true)
+        ? (themeOptions.initialPane?.() ?? extensionFullWindowPane.vault)
+        : undefined,
+    (pane) => {
+      if (initialPaneHydrated || pane === undefined) return
+      initialPaneHydrated = true
+      activePaneSignal.set(pane)
+    },
+  )
 
   const status = createMemo(() => model().status)
   const errorMessage = createMemo(() => model().errorMessage)

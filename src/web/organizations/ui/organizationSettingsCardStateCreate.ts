@@ -14,14 +14,16 @@ export function organizationSettingsCardStateCreate(props: OrganizationSettingsC
   const isSaving = createSignalObject(false)
   const feedbackMessage = createSignalObject<{ error: boolean; text: string } | null>(null)
 
-  createEffect(() => {
-    const org = props.organization()
-    if (org) {
-      nameSignal.set(org.name)
-      billingEmailSignal.set(org.billingEmail ?? "")
-      feedbackMessage.set(null)
-    }
-  })
+  createEffect(
+    () => props.organization(),
+    (org) => {
+      if (org) {
+        nameSignal.set(org.name)
+        billingEmailSignal.set(org.billingEmail ?? "")
+        feedbackMessage.set(null)
+      }
+    },
+  )
 
   const handleNameInput = (event: Event) => {
     const target = event.target as HTMLInputElement

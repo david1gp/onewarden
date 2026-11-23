@@ -20,7 +20,7 @@ export function AdminThemeSelector() {
             size="sm"
             class="h-8 px-2 text-sm"
             onClick={state.optionSelect(option.id)}
-            aria-pressed={state.currentTheme() === option.id}
+            aria-pressed={state.currentTheme() === option.id ? "true" : "false"}
           >
             <Icon path={option.icon} class="mr-1.5 size-3.5" />
             {option.label}

@@ -1,4 +1,4 @@
-import { createEffect, type JSX, Show } from "solid-js"
+import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -7,15 +7,10 @@ import {
   type EmergencyAccessEditDialogProps,
   emergencyAccessEditDialogStateCreate,
 } from "./emergencyAccessEditDialogStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function EmergencyAccessEditDialog(props: EmergencyAccessEditDialogProps): JSX.Element {
   const state = emergencyAccessEditDialogStateCreate(props)
-
-  createEffect(() => {
-    if (props.isOpen()) {
-      state.syncFromContact(props.contact())
-    }
-  })
 
   return (
     <Show when={props.isOpen() && props.contact()}>

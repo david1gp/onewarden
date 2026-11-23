@@ -1,9 +1,9 @@
-import type { JSX } from "solid-js"
 import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import { demoEmptyStateCreate } from "./demoEmptyStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function DemoEmptyState(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoEmptyStateCreate()

@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { webAuthSessionCreate } from "../../auth/model/webAuthSessionCreate.js"
 import { accountKdfChangeExecute } from "../model/accountKdfChangeExecute.js"
@@ -41,7 +41,7 @@ export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) 
   const deauthorizePassword = createSignalObject("")
   const isDeauthorizing = createSignalObject(false)
 
-  onMount(() => {
+  onSettled(() => {
     const sessionData = props.session.session()
     if (sessionData) {
       kdfType.set(sessionData.kdf)

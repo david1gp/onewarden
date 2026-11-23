@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js"
+import { onCleanup, onSettled } from "solid-js"
 import type { ResultErr } from "#result"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { base64Decode } from "../../../shared/crypto/base64Decode.js"
@@ -418,7 +418,7 @@ export function authSsoConnectorViewStateCreate(props: AuthSsoConnectorViewProps
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     void processConnector()
   })
 

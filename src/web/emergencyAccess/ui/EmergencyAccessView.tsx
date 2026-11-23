@@ -1,4 +1,4 @@
-import { For, type JSX, Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -13,6 +13,7 @@ import {
   type EmergencyTab,
   emergencyAccessViewStateCreate,
 } from "./emergencyAccessViewStateCreate.js"
+import { type JSX } from "@solidjs/web"
 
 export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Element {
   const state = emergencyAccessViewStateCreate(props)

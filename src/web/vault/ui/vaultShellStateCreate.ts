@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultSyncApiFetch } from "../api/vaultSyncApiFetch.js"
 import type { VaultCollection } from "../model/vaultCollectionSchema.js"
@@ -67,7 +67,7 @@ export function vaultShellStateCreate(props: WebVaultShellProps = {}) {
     applySyncResponse(result.data)
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (props.autoSync && !props.initialSyncData && !props.initialItems) {
       void syncVault()
     }

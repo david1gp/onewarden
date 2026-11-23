@@ -1,4 +1,4 @@
-import { type JSX, lazy } from "solid-js"
+import { lazy } from "solid-js"
 import { getRoutesDemo } from "../demo/demo_url/getRoutesDemo.jsx"
 import type { PageNameDemo } from "../demo/demo_url/pageNameDemo.js"
 import { vaultDemoData } from "../demo/vaultDemoData.js"
@@ -9,6 +9,7 @@ import { pageNameWebApp } from "./pageNameWebApp.js"
 import type { PageRouteWebApp } from "./pageRouteWebApp.js"
 import { pageRouteWebApp } from "./pageRouteWebApp.js"
 import { urlWebApp } from "./urlWebApp.js"
+import { type JSX } from "@solidjs/web"
 
 const AdminDashboardView = lazy(() =>
   import("../admin/ui/AdminDashboardView.jsx").then((module) => ({ default: module.AdminDashboardView })),

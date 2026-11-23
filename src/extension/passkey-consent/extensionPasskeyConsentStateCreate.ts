@@ -1,4 +1,4 @@
-import { onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import * as v from "valibot"
 import type { Result } from "#result"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
@@ -100,7 +100,7 @@ export function extensionPasskeyConsentStateCreate(
     close()
   }
 
-  onMount(() => void load())
+  onSettled(() => void load())
 
   return {
     model: modelSignal.get,
