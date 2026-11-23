@@ -218,6 +218,7 @@ function webPathIsSpaRoute(path: string): boolean {
     "/two-factor-challenge",
     "/2fa-challenge",
     "/demo",
+    "/demo/buttons",
     "/demo/extension",
     "/demo/settings",
     "/demo/settings/account",

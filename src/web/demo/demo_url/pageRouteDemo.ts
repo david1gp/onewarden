@@ -2,6 +2,7 @@ import type { pageNameDemo } from "./pageNameDemo.js"
 
 export const pageRouteDemo = {
   directory: "/demo",
+  buttons: "/demo/buttons",
   extensionDemo: "/demo/extension",
   demoSettings: "/demo/settings",
   admin: "/demo/admin",

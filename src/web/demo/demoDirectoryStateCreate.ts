@@ -121,6 +121,15 @@ export function demoDirectoryStateCreate(props: Readonly<{ readonly navigate?: (
       badgeVariant: "filledRed",
     },
     {
+      id: "buttons",
+      path: urlDemo(pageNameDemo.buttons),
+      title: "Buttons",
+      category: "UI Components",
+      description: "Shared button variants, icon and copy actions, link buttons, and dialog and popover triggers.",
+      badgeText: "Component Demo",
+      badgeVariant: "subtle",
+    },
+    {
       id: "locked",
       path: urlDemo(pageNameDemo.locked),
       title: "Locked Vault State",

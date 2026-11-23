@@ -1,5 +1,6 @@
 export const pageNameDemo = {
   directory: "directory",
+  buttons: "buttons",
   extensionDemo: "extension-demo",
   demoSettings: "demo-settings",
   admin: "admin",

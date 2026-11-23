@@ -10,6 +10,7 @@ type PageNameDemoAlias = PageNameDemo | "organizations"
 
 export const demoRouteAliases: readonly DemoRouteAlias[] = [
   { pageName: pageNameDemo.directory, paths: [pageRouteDemo.directory] },
+  { pageName: pageNameDemo.buttons, paths: [pageRouteDemo.buttons] },
   { pageName: pageNameDemo.extensionDemo, paths: [pageRouteDemo.extensionDemo] },
   {
     pageName: pageNameDemo.demoSettings,

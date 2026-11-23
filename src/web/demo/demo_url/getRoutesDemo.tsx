@@ -8,6 +8,7 @@ import { type JSX } from "@solidjs/web"
 
 const DemoAdmin = lazy(() => import("../DemoAdmin.jsx").then((module) => ({ default: module.DemoAdmin })))
 const DemoAllItems = lazy(() => import("../DemoAllItems.jsx").then((module) => ({ default: module.DemoAllItems })))
+const DemoButtons = lazy(() => import("../DemoButtons.jsx").then((module) => ({ default: module.DemoButtons })))
 const DemoDirectory = lazy(() => import("../DemoDirectory.jsx").then((module) => ({ default: module.DemoDirectory })))
 const DemoEmptyState = lazy(() =>
   import("../DemoEmptyState.jsx").then((module) => ({ default: module.DemoEmptyState })),
@@ -52,6 +53,13 @@ export function getRoutesDemo(input: Readonly<{ readonly state: WebAppState }>):
       pageName: pageNameDemo.directory,
       path: pageRouteDemo.directory,
       component: () => <DemoDirectory navigate={input.state.navigate} />,
+      gate: "none",
+      shell: "none",
+    },
+    buttons: {
+      pageName: pageNameDemo.buttons,
+      path: pageRouteDemo.buttons,
+      component: () => <DemoButtons />,
       gate: "none",
       shell: "none",
     },
