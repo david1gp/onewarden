@@ -33,7 +33,6 @@ export function EmergencyAccessTakeoverDialog(props: EmergencyAccessTakeoverDial
               <ButtonIconOnly
                 type="button"
                 variant="ghost"
-                size="none"
                 title="Close Account Takeover dialog"
                 aria-label="Close Account Takeover dialog"
                 icon={vaultSvgIcons.close}
@@ -88,15 +87,14 @@ export function EmergencyAccessTakeoverDialog(props: EmergencyAccessTakeoverDial
               </div>
 
               <div class="flex items-center justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
-                <Button type="button" variant="ghost" size="sm" class="h-8" onClick={state.handleClose}>
+                <Button type="button" variant="ghost" onClick={state.handleClose}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   variant="filled"
-                  size="sm"
-                  class="h-8 bg-red-600 hover:bg-red-700 text-white"
+                  class="bg-red-600 hover:bg-red-700 text-white"
                   disabled={state.isSubmitting()}
                 >
                   <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />

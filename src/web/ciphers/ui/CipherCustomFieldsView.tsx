@@ -59,10 +59,8 @@ export function CipherCustomFieldsView(props: CipherCustomFieldsViewStateProps):
                       <Show when={field.type === 1}>
                         <ButtonIcon
                           variant="ghost"
-                          size="sm"
-                          class="h-8 text-sm"
                           icon={isRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                          iconClass="size-3.5 fill-current dark:fill-current text-slate-600 dark:text-slate-400"
+                          iconClass="fill-current dark:fill-current text-slate-600 dark:text-slate-400"
                           onClick={() => state.toggleConcealedField(idx())}
                           aria-label={isRevealed() ? "Hide field value" : "Show field value"}
                         >
@@ -77,9 +75,7 @@ export function CipherCustomFieldsView(props: CipherCustomFieldsViewStateProps):
                           ariaLabel="Copy field value"
                           copiedAriaLabel="Copied"
                           variant="subtle"
-                          size="sm"
-                          class="h-8 text-sm"
-                          iconClass={`size-3.5 fill-current dark:fill-current ${
+                          iconClass={`fill-current dark:fill-current ${
                             isCopied() ? "text-emerald-700 dark:text-emerald-300" : "text-slate-600 dark:text-slate-400"
                           }`}
                           onCopy={() => state.copyField(idx(), field.value)}

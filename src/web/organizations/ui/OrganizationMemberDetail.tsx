@@ -16,7 +16,7 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
     <div class="flex h-full flex-col overflow-y-auto bg-white p-6 dark:bg-slate-900">
       <Show when={state.hasBack()}>
         <div class="mb-4 md:hidden">
-          <Button variant="outline" size="sm" class="h-8" onClick={state.handleBackClick}>
+          <Button variant="outline" onClick={state.handleBackClick}>
             <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
             Back to members
           </Button>
@@ -128,32 +128,31 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
 
             {/* Actions Bar */}
             <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
-              <Button variant="filled" size="sm" class="h-8" onClick={state.handleEditClick}>
+              <Button variant="filled" onClick={state.handleEditClick}>
                 <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />
                 Edit Role & Permissions
               </Button>
               <Show when={state.isInvited()}>
-                <Button variant="outline" size="sm" class="h-8" onClick={state.handleReinviteClick}>
+                <Button variant="outline" onClick={state.handleReinviteClick}>
                   <Icon path={vaultSvgIcons.userPlus} class="mr-1.5 size-3.5" />
                   Resend Invite
                 </Button>
               </Show>
               <Show when={!state.isRevoked() && !state.isInvited()}>
-                <Button variant="outline" size="sm" class="h-8" onClick={state.handleRevokeClick}>
+                <Button variant="outline" onClick={state.handleRevokeClick}>
                   <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
                   Revoke Access
                 </Button>
               </Show>
               <Show when={state.isRevoked()}>
-                <Button variant="outline" size="sm" class="h-8" onClick={state.handleRestoreClick}>
+                <Button variant="outline" onClick={state.handleRestoreClick}>
                   <Icon path={vaultSvgIcons.restore} class="mr-1.5 size-3.5" />
                   Restore Access
                 </Button>
               </Show>
               <Button
                 variant="outline"
-                size="sm"
-                class="h-8 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                 onClick={state.handleRemoveClick}
               >
                 <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />

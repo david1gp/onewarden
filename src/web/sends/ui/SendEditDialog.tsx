@@ -31,7 +31,6 @@ export function SendEditDialog(props: SendEditDialogProps): JSX.Element {
               <ButtonIconOnly
                 type="button"
                 variant="ghost"
-                size="none"
                 title="Close Edit Send dialog"
                 aria-label="Close Edit Send dialog"
                 icon={vaultSvgIcons.close}
@@ -110,10 +109,9 @@ export function SendEditDialog(props: SendEditDialogProps): JSX.Element {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="sm"
                       onClick={state.handleRemovePassword}
                       disabled={state.isRemovingPassword()}
-                      class="mt-1 h-8 text-sm text-red-600 hover:underline dark:text-red-400"
+                      class="mt-1 text-red-600 hover:underline dark:text-red-400"
                     >
                       <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
                       {state.isRemovingPassword() ? "Removing..." : "Remove current password"}
@@ -160,11 +158,11 @@ export function SendEditDialog(props: SendEditDialogProps): JSX.Element {
               </div>
 
               <div class="flex items-center justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
-                <Button type="button" variant="ghost" size="sm" class="h-8" onClick={state.handleClose}>
+                <Button type="button" variant="ghost" onClick={state.handleClose}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>
-                <Button type="submit" variant="filled" size="sm" class="h-8" disabled={state.isSubmitting()}>
+                <Button type="submit" variant="filled" disabled={state.isSubmitting()}>
                   <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
                   {state.isSubmitting() ? "Saving..." : "Save Changes"}
                 </Button>

@@ -41,11 +41,10 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
         <ButtonIcon
           variant="outline"
-          size="sm"
           icon={vaultSvgIcons.plus}
           onClick={state.handleNewOrgClick}
-          class="h-8 gap-1 px-2.5 text-sm"
-          iconClass="size-3.5 mr-1"
+          class="gap-1"
+          iconClass="mr-1"
         >
           <span>New Org</span>
         </ButtonIcon>
@@ -56,7 +55,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
         <div class="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-0.5 text-sm dark:bg-slate-800">
           <Button
             variant={state.isTabActive("members") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("members")}
             class={`h-8 gap-1.5 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("members")
@@ -72,7 +70,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("collections") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("collections")}
             class={`h-8 gap-1.5 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("collections")
@@ -88,7 +85,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("groups") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("groups")}
             class={`h-8 gap-1.5 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("groups")
@@ -104,7 +100,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("policies") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("policies")}
             class={`h-8 gap-1.5 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("policies")
@@ -120,7 +115,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("events") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("events")}
             class={`h-8 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("events")
@@ -133,7 +127,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("domains") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("domains")}
             class={`h-8 gap-1.5 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("domains")
@@ -149,7 +142,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("sso") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("sso")}
             class={`h-8 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("sso")
@@ -162,7 +154,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
 
           <Button
             variant={state.isTabActive("settings") ? "filled" : "ghost"}
-            size="sm"
             onClick={() => state.handleSelectTab("settings")}
             class={`h-8 px-3 py-1 text-sm transition-colors ${
               state.isTabActive("settings")

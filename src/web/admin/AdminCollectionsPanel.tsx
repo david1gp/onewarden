@@ -26,8 +26,6 @@ export function AdminCollectionsPanel(p: { state: AdminShellState }): JSX.Elemen
           {(organization) => (
             <Button
               variant={state.isSelectedOrganization(organization.id) ? "filledBlue" : "outline"}
-              size="sm"
-              class="h-8 text-sm"
               aria-pressed={state.isSelectedOrganization(organization.id) ? "true" : "false"}
               onClick={state.selectOrganization(organization.id)}
             >

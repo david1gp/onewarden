@@ -16,7 +16,7 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
     <div class="flex h-full flex-col overflow-y-auto bg-white p-6 dark:bg-slate-900">
       <Show when={state.hasBack()}>
         <div class="mb-4 md:hidden">
-          <Button variant="outline" size="sm" class="h-8" onClick={state.handleBackClick}>
+          <Button variant="outline" onClick={state.handleBackClick}>
             <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
             Back to groups
           </Button>
@@ -162,14 +162,13 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
 
             {/* Actions */}
             <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
-              <Button variant="filled" size="sm" class="h-8" onClick={state.handleEditClick}>
+              <Button variant="filled" onClick={state.handleEditClick}>
                 <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />
                 Edit Group
               </Button>
               <Button
                 variant="outline"
-                size="sm"
-                class="h-8 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                 onClick={state.handleDeleteClick}
               >
                 <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />

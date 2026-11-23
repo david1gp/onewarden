@@ -32,7 +32,6 @@ export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
             <ButtonIconOnly
               type="button"
               variant="ghost"
-              size="none"
               title="Close Create Send dialog"
               aria-label="Close Create Send dialog"
               icon={vaultSvgIcons.close}
@@ -48,7 +47,6 @@ export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={() => state.setSendType(0)}
                 class={`flex-1 rounded-md py-1.5 font-medium transition-colors ${
                   state.sendType() === 0
@@ -61,7 +59,6 @@ export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={() => state.setSendType(1)}
                 class={`flex-1 rounded-md py-1.5 font-medium transition-colors ${
                   state.sendType() === 1
@@ -222,11 +219,11 @@ export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
             </Checkbox>
 
             <div class="flex items-center justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
-              <Button type="button" variant="ghost" size="sm" class="h-8" onClick={state.handleClose}>
+              <Button type="button" variant="ghost" onClick={state.handleClose}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Cancel
               </Button>
-              <Button type="submit" variant="filled" size="sm" class="h-8" disabled={state.isSubmitting()}>
+              <Button type="submit" variant="filled" disabled={state.isSubmitting()}>
                 <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
                 {state.isSubmitting() ? "Creating..." : "Create Send"}
               </Button>

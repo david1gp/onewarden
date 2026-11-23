@@ -23,15 +23,15 @@ export function AdminUsersView(p: { state: AdminShellState }) {
           </p>
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
-          <Button variant="outline" size="sm" onClick={state.reloadUsers}>
+          <Button variant="outline" onClick={state.reloadUsers}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
             Reload users
           </Button>
-          <Button variant="outline" size="sm" onClick={state.forceClientResync}>
+          <Button variant="outline" onClick={state.forceClientResync}>
             <Icon path={vaultSvgIcons.server} class="mr-1.5 size-3.5" />
             Force client resync
           </Button>
-          <Button variant="filledBlue" size="sm" class="h-8" onClick={state.invite}>
+          <Button variant="filledBlue" onClick={state.invite}>
             <Icon path={vaultSvgIcons.userPlus} class="mr-1.5 size-3.5" />
             Invite user
           </Button>
@@ -76,7 +76,7 @@ export function AdminUsersView(p: { state: AdminShellState }) {
                   </div>
                   <p class="truncate text-sm text-slate-600 dark:text-slate-400">{user.email}</p>
                 </div>
-                <Button variant="outline" size="sm" class="h-8" onClick={state.open(user.id)}>
+                <Button variant="outline" onClick={state.open(user.id)}>
                   <Icon path={vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
                   View details
                 </Button>
@@ -112,8 +112,7 @@ export function AdminUsersView(p: { state: AdminShellState }) {
                         {(organization) => (
                           <Button
                             variant="outline"
-                            size="sm"
-                            class="h-auto min-h-8 max-w-full justify-start px-2 py-1 text-left"
+                            class="max-w-full justify-start text-left"
                             onClick={state.editOrganizationRole(user.id, organization.id)}
                             title={`Edit ${organization.name} role`}
                           >

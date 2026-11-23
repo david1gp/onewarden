@@ -26,7 +26,7 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
             </div>
           </div>
           <Show when={props.onNavigateHome}>
-            <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={state.handleNavigateHome}>
+            <Button type="button" variant="outline" onClick={state.handleNavigateHome}>
               <Icon path={vaultSvgIcons.personalVault} class="mr-1.5 size-3.5" />
               Vault
             </Button>
@@ -77,13 +77,7 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                 />
               </div>
 
-              <Button
-                type="submit"
-                variant="filled"
-                size="sm"
-                class="h-8 w-full text-sm"
-                disabled={state.isUnlocking()}
-              >
+              <Button type="submit" variant="filled" class="w-full" disabled={state.isUnlocking()}>
                 <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
                 {state.isUnlocking() ? "Unlocking..." : "Unlock Send"}
               </Button>
@@ -137,7 +131,7 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                 </div>
               </Show>
 
-              <Button type="submit" variant="filled" size="sm" class="h-8 w-full" disabled={state.isUnlocking()}>
+              <Button type="submit" variant="filled" class="w-full" disabled={state.isUnlocking()}>
                 <Icon path={vaultSvgIcons.email} class="mr-1.5 size-3.5" />
                 {state.isUnlocking()
                   ? "Verifying..."
@@ -173,13 +167,7 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                     <label for="send-access-content" class="font-medium text-sm text-slate-700 dark:text-slate-300">
                       Content
                     </label>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      class="h-8 text-sm"
-                      onClick={state.handleCopyText}
-                    >
+                    <Button type="button" variant="outline" onClick={state.handleCopyText}>
                       <Icon path={state.isCopied() ? vaultSvgIcons.check : vaultSvgIcons.copy} class="mr-1 size-3" />
                       {state.isCopied() ? "Copied!" : "Copy Text"}
                     </Button>
@@ -215,8 +203,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                     <Button
                       type="button"
                       variant="filled"
-                      size="sm"
-                      class="h-8 text-sm"
                       onClick={state.handleDownloadFile}
                       disabled={state.isDownloading()}
                     >

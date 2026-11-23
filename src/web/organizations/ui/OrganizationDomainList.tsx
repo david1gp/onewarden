@@ -25,11 +25,10 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
         </div>
         <ButtonIcon
           variant="filled"
-          size="sm"
           icon={vaultSvgIcons.plus}
           onClick={state.onCreateClick}
-          class="gap-1 px-3 text-sm"
-          iconClass="size-3.5 mr-1"
+          class="gap-1"
+          iconClass="mr-1"
         >
           <span>Claim Domain</span>
         </ButtonIcon>
@@ -49,7 +48,7 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
               <p class="font-semibold text-slate-800 text-sm dark:text-slate-200">No domains claimed yet</p>
               <p class="mt-1 text-slate-500">Claim your organization's email domain to automate onboarding and SSO.</p>
               <div class="mt-4">
-                <Button variant="filled" size="sm" class="h-8" onClick={state.onCreateClick}>
+                <Button variant="filled" onClick={state.onCreateClick}>
                   <Icon path={vaultSvgIcons.plus} class="mr-1.5 size-3.5" />
                   Claim First Domain
                 </Button>
@@ -100,22 +99,15 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
 
                   <div class="flex items-center gap-2">
                     <Show when={!isVerified()}>
-                      <Button
-                        variant="filled"
-                        size="sm"
-                        onClick={() => state.handleVerify(domain)}
-                        disabled={isVerifying()}
-                        class="h-8 text-sm"
-                      >
+                      <Button variant="filled" onClick={() => state.handleVerify(domain)} disabled={isVerifying()}>
                         <Icon path={vaultSvgIcons.shieldCheck} class="mr-1.5 size-3.5" />
                         {isVerifying() ? "Verifying DNS..." : "Verify DNS"}
                       </Button>
                     </Show>
                     <Button
                       variant="outline"
-                      size="sm"
                       onClick={() => state.handleDelete(domain)}
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                     >
                       <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
                       Remove
@@ -130,12 +122,7 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
                       <span class="font-semibold text-slate-700 dark:text-slate-300">DNS TXT Record:</span>
                       <p class="mt-0.5 font-mono text-sm text-slate-600 break-all dark:text-slate-400">{domain.txt}</p>
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => state.handleCopyTxt(domain)}
-                      class="h-8 shrink-0 text-sm"
-                    >
+                    <Button variant="outline" onClick={() => state.handleCopyTxt(domain)} class="shrink-0">
                       <Icon path={isCopied() ? vaultSvgIcons.check : vaultSvgIcons.copy} class="mr-1.5 size-3.5" />
                       {isCopied() ? "Copied!" : "Copy Record"}
                     </Button>

@@ -37,8 +37,7 @@ export function AccountDangerZoneCard(props: AccountDangerZoneCardProps): JSX.El
             <Button
               type="button"
               variant="outline"
-              size="sm"
-              class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+              class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
               onClick={state.openDeleteDialog}
             >
               <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
@@ -47,8 +46,7 @@ export function AccountDangerZoneCard(props: AccountDangerZoneCardProps): JSX.El
             <Button
               type="button"
               variant="ghost"
-              size="sm"
-              class="h-8 text-sm text-slate-600 dark:text-slate-400"
+              class="text-slate-600 dark:text-slate-400"
               onClick={() => state.setIsRecoveryMode(!state.isRecoveryMode())}
             >
               <Icon path={vaultSvgIcons.email} class="mr-1.5 size-3.5" />
@@ -117,15 +115,14 @@ export function AccountDangerZoneCard(props: AccountDangerZoneCardProps): JSX.El
                 <Button
                   type="button"
                   variant="filled"
-                  size="sm"
-                  class="h-9 bg-red-600 hover:bg-red-700 text-white text-sm"
+                  class="bg-red-600 hover:bg-red-700 text-white"
                   onClick={state.handleDeleteAccount}
                   disabled={state.isDeleting()}
                 >
                   <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
                   {state.isDeleting() ? "Deleting..." : "Permanently Delete Account"}
                 </Button>
-                <Button type="button" variant="ghost" size="sm" class="h-9 text-sm" onClick={state.closeDeleteDialog}>
+                <Button type="button" variant="ghost" onClick={state.closeDeleteDialog}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>
@@ -159,7 +156,7 @@ export function AccountDangerZoneCard(props: AccountDangerZoneCardProps): JSX.El
               </div>
             </div>
             <div class="pt-1">
-              <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isSendingRecovery()}>
+              <Button type="submit" variant="filled" disabled={state.isSendingRecovery()}>
                 <Icon path={vaultSvgIcons.email} class="mr-1.5 size-3.5" />
                 {state.isSendingRecovery() ? "Sending..." : "Send Deletion Link"}
               </Button>

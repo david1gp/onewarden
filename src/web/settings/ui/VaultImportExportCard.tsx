@@ -61,7 +61,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             aria-pressed={state.subTab() === "import" ? "true" : "false"}
             class={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
               state.subTab() === "import"
@@ -75,7 +74,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             aria-pressed={state.subTab() === "export" ? "true" : "false"}
             class={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
               state.subTab() === "export"
@@ -101,7 +99,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
             <div class="mt-1 flex gap-4">
               <Button
                 type="button"
-                size="sm"
                 variant={state.importScope() === "personal" ? "filled" : "outline"}
                 onClick={() => state.setImportScope("personal")}
                 aria-pressed={state.importScope() === "personal" ? "true" : "false"}
@@ -110,7 +107,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
               </Button>
               <Button
                 type="button"
-                size="sm"
                 variant={state.importScope() === "organization" ? "filled" : "outline"}
                 onClick={() => state.setImportScope("organization")}
                 aria-pressed={state.importScope() === "organization" ? "true" : "false"}
@@ -167,7 +163,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
             <div class="mt-1 flex gap-4">
               <Button
                 type="button"
-                size="sm"
                 variant={state.importFormat() === "json" ? "filled" : "outline"}
                 onClick={() => state.setImportFormat("json")}
                 aria-pressed={state.importFormat() === "json" ? "true" : "false"}
@@ -176,7 +171,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
               </Button>
               <Button
                 type="button"
-                size="sm"
                 variant={state.importFormat() === "csv" ? "filled" : "outline"}
                 onClick={() => state.setImportFormat("csv")}
                 aria-pressed={state.importFormat() === "csv" ? "true" : "false"}
@@ -322,8 +316,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
             <Button
               type="submit"
               variant="filled"
-              size="sm"
-              class="h-9 text-sm"
               disabled={!state.canSubmitImport()}
               aria-busy={state.isImporting() ? "true" : "false"}
             >
@@ -341,7 +333,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
             <div class="mt-1 flex gap-4">
               <Button
                 type="button"
-                size="sm"
                 variant={state.exportScope() === "personal" ? "filled" : "outline"}
                 onClick={() => state.setExportScope("personal")}
                 aria-pressed={state.exportScope() === "personal" ? "true" : "false"}
@@ -350,7 +341,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
               </Button>
               <Button
                 type="button"
-                size="sm"
                 variant={state.exportScope() === "organization" ? "filled" : "outline"}
                 onClick={() => state.setExportScope("organization")}
                 aria-pressed={state.exportScope() === "organization" ? "true" : "false"}
@@ -409,7 +399,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
                 {(format) => (
                   <Button
                     type="button"
-                    size="sm"
                     variant={state.exportFormat() === format ? "filled" : "outline"}
                     onClick={() => state.setExportFormat(format)}
                     aria-pressed={state.exportFormat() === format ? "true" : "false"}
@@ -564,8 +553,6 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
             <Button
               type="submit"
               variant="filled"
-              size="sm"
-              class="h-9 text-sm"
               disabled={!state.canSubmitExport()}
               aria-busy={state.isExporting() ? "true" : "false"}
             >
@@ -573,14 +560,7 @@ export function VaultImportExportCard(props: VaultImportExportCardProps): JSX.El
               {state.isExporting() ? "Exporting..." : "Export Vault"}
             </Button>
             <Show when={state.canCopyExport()}>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="h-9 text-sm"
-                disabled={state.isExporting()}
-                onClick={state.handleCopyExport}
-              >
+              <Button type="button" variant="outline" disabled={state.isExporting()} onClick={state.handleCopyExport}>
                 <Icon path={vaultSvgIcons.copy} class="mr-1.5 size-3.5" />
                 Copy to Clipboard
               </Button>

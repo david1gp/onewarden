@@ -35,12 +35,12 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
         </div>
         <div class="flex items-center gap-2">
           <Show when={props.onNavigateToVault}>
-            <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={state.handleBackToVault}>
+            <Button type="button" variant="outline" onClick={state.handleBackToVault}>
               <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
               Back to Vault
             </Button>
           </Show>
-          <Button type="button" variant="filled" size="sm" class="h-8 text-sm" onClick={state.openInvite}>
+          <Button type="button" variant="filled" onClick={state.openInvite}>
             <Icon path={vaultSvgIcons.userPlus} class="mr-1.5 size-3.5" />
             Invite Contact
           </Button>
@@ -79,7 +79,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={() => state.setCurrentTab(tab.id)}
                 class={`flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                   state.currentTab() === tab.id
@@ -144,8 +143,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="outline"
-                            size="sm"
-                            class="h-8 text-sm"
                             onClick={() => state.handleReinviteContact(contact)}
                             disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                           >
@@ -158,8 +155,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm"
                             onClick={() => state.handleConfirmContact(contact)}
                             disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                           >
@@ -172,8 +167,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm bg-emerald-600 hover:bg-emerald-700 text-white"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white"
                             onClick={() => state.handleApproveRecovery(contact)}
                             disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                           >
@@ -183,8 +177,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="outline"
-                            size="sm"
-                            class="h-8 text-sm text-red-600 dark:text-red-400"
+                            class="text-red-600 dark:text-red-400"
                             onClick={() => state.handleRejectRecovery(contact)}
                             disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                           >
@@ -197,8 +190,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="outline"
-                            size="sm"
-                            class="h-8 text-sm text-red-600 dark:text-red-400"
+                            class="text-red-600 dark:text-red-400"
                             onClick={() => state.handleRejectRecovery(contact)}
                             disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                           >
@@ -207,21 +199,14 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           </Button>
                         </Show>
 
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          class="h-8 text-sm"
-                          onClick={() => state.handleOpenEdit(contact)}
-                        >
+                        <Button type="button" variant="outline" onClick={() => state.handleOpenEdit(contact)}>
                           <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />
                           Edit
                         </Button>
                         <Button
                           type="button"
                           variant="outline"
-                          size="sm"
-                          class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                          class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                           onClick={() => state.handleDeleteContact(contact)}
                           disabled={state.isActionRunning() && state.actionTargetId() === contact.id}
                         >
@@ -287,8 +272,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm"
                             onClick={() => state.handleAcceptInvite(vault)}
                             disabled={state.isActionRunning() && state.actionTargetId() === vault.id}
                           >
@@ -301,8 +284,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm bg-amber-600 hover:bg-amber-700 text-white"
+                            class="bg-amber-600 hover:bg-amber-700 text-white"
                             onClick={() => state.handleInitiateAccess(vault)}
                             disabled={state.isActionRunning() && state.actionTargetId() === vault.id}
                           >
@@ -315,8 +297,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm bg-blue-600 hover:bg-blue-700 text-white"
+                            class="bg-blue-600 hover:bg-blue-700 text-white"
                             onClick={() => state.handleOpenVaultView(vault)}
                           >
                             <Icon path={vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
@@ -328,8 +309,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                           <Button
                             type="button"
                             variant="filled"
-                            size="sm"
-                            class="h-8 text-sm bg-red-600 hover:bg-red-700 text-white"
+                            class="bg-red-600 hover:bg-red-700 text-white"
                             onClick={() => state.handleOpenTakeover(vault)}
                           >
                             <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
@@ -340,8 +320,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                         <Button
                           type="button"
                           variant="outline"
-                          size="sm"
-                          class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                          class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                           onClick={() => state.handleDeleteContact(vault)}
                           disabled={state.isActionRunning() && state.actionTargetId() === vault.id}
                         >

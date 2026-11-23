@@ -82,24 +82,11 @@ export function CipherShareDialog(props: CipherShareDialogStateProps): JSX.Eleme
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="h-8 text-sm"
-                onClick={state.handleClose}
-                disabled={state.isSharing()}
-              >
+              <Button type="button" variant="outline" onClick={state.handleClose} disabled={state.isSharing()}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                variant="filledBlue"
-                size="sm"
-                class="h-8 text-sm font-semibold"
-                disabled={state.isSharing()}
-              >
+              <Button type="submit" variant="filledBlue" class="font-semibold" disabled={state.isSharing()}>
                 <Icon path={vaultSvgIcons.share} class="mr-1.5 size-3.5" />
                 {state.isSharing() ? "Saving..." : state.isAlreadyShared() ? "Update Collections" : "Share Item"}
               </Button>

@@ -23,7 +23,7 @@ export function AdminOrganizationsView(p: { state: AdminShellState }) {
             Review organization identity, usage, and billing details.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={state.reloadOrganizations}>
+        <Button variant="outline" onClick={state.reloadOrganizations}>
           <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
           Reload organizations
         </Button>
@@ -63,7 +63,7 @@ export function AdminOrganizationsView(p: { state: AdminShellState }) {
                     <p class="break-all font-mono text-sm text-slate-500 dark:text-slate-400">{organization.uuid}</p>
                   </div>
                 </div>
-                <Button variant="outline" size="sm" onClick={state.open(organization.id)}>
+                <Button variant="outline" onClick={state.open(organization.id)}>
                   <Icon path={vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
                   View details
                 </Button>

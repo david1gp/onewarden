@@ -26,14 +26,7 @@ export function AdminOrganizationsCard(props: AdminOrganizationsCardProps): JSX.
             </p>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          class="text-sm"
-          onClick={state.loadOrganizations}
-          disabled={state.isLoading()}
-        >
+        <Button type="button" variant="outline" onClick={state.loadOrganizations} disabled={state.isLoading()}>
           <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
           Refresh
         </Button>
@@ -70,8 +63,7 @@ export function AdminOrganizationsCard(props: AdminOrganizationsCardProps): JSX.
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
-                    class="self-end text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950 sm:self-center"
+                    class="self-end text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950 sm:self-center"
                     onClick={() => state.handleDeleteOrganization(org)}
                     disabled={state.isDeleting() && state.deleteTargetId() === org.id}
                   >

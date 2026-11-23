@@ -24,7 +24,7 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
           </p>
         </div>
         <Show when={state.onRefresh}>
-          <Button variant="outline" size="sm" class="h-8" onClick={state.onRefresh} disabled={state.isLoading()}>
+          <Button variant="outline" onClick={state.onRefresh} disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
             {state.isLoading() ? "Refreshing..." : "Refresh Events"}
           </Button>
@@ -114,7 +114,7 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
         {/* Pagination / Continuation */}
         <Show when={state.continuationToken() && state.onLoadMore}>
           <div class="border-t border-slate-100 p-3 text-center dark:border-slate-800">
-            <Button variant="ghost" size="sm" class="h-8" onClick={state.onLoadMore} disabled={state.isLoading()}>
+            <Button variant="ghost" onClick={state.onLoadMore} disabled={state.isLoading()}>
               <Icon path={vaultSvgIcons.history} class="mr-1.5 size-3.5" />
               {state.isLoading() ? "Loading more..." : "Load Older Events"}
             </Button>

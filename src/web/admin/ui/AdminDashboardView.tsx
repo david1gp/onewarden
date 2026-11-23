@@ -26,7 +26,7 @@ export function AdminDashboardView(props: AdminDashboardViewProps): JSX.Element 
       headerActions={
         <div class="flex flex-wrap items-center gap-2">
           <Show when={props.onNavigateHome}>
-            <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={state.handleNavigateHome}>
+            <Button type="button" variant="outline" onClick={state.handleNavigateHome}>
               <Icon path={vaultSvgIcons.personalVault} class="mr-1.5 size-3.5" />
               Vault
             </Button>
@@ -34,8 +34,7 @@ export function AdminDashboardView(props: AdminDashboardViewProps): JSX.Element 
           <Button
             type="button"
             variant="outline"
-            size="sm"
-            class="h-8 text-sm text-red-600 dark:text-red-400"
+            class="text-red-600 dark:text-red-400"
             onClick={state.handleLogout}
             disabled={state.isLoggingOut()}
           >

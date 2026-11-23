@@ -50,7 +50,7 @@ export function AdminLoginView(props: AdminLoginViewProps): JSX.Element {
             />
           </div>
 
-          <Button type="submit" variant="filled" size="sm" class="h-8 w-full text-sm" disabled={state.isLoading()}>
+          <Button type="submit" variant="filled" class="w-full" disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
             {state.isLoading() ? "Authenticating..." : "Log In to Admin Panel"}
           </Button>
@@ -60,9 +60,8 @@ export function AdminLoginView(props: AdminLoginViewProps): JSX.Element {
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={state.handleNavigateHome}
-                class="h-8 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                class="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
                 Back to Vault

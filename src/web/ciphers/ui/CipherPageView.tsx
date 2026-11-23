@@ -15,11 +15,10 @@ export function CipherPageView(props: CipherPageViewProps): JSX.Element {
         <Show when={props.onNavigateBack}>
           <ButtonIcon
             variant="ghost"
-            size="sm"
             icon={vaultSvgIcons.arrowLeft}
-            iconClass="size-3.5 mr-1"
+            iconClass="mr-1"
             onClick={props.onNavigateBack}
-            class="h-8 text-sm text-slate-600 dark:text-slate-300"
+            class="text-slate-600 dark:text-slate-300"
           >
             Back to Vault
           </ButtonIcon>

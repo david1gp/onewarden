@@ -26,18 +26,11 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            class="text-sm"
-            onClick={state.loadUsers}
-            disabled={state.isLoading()}
-          >
+          <Button type="button" variant="outline" onClick={state.loadUsers} disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
             Refresh
           </Button>
-          <Button type="button" variant="filled" size="sm" class="h-8 text-sm" onClick={state.openInvite}>
+          <Button type="button" variant="filled" onClick={state.openInvite}>
             <Icon path={vaultSvgIcons.userPlus} class="mr-1 size-3.5" />
             Invite User
           </Button>
@@ -61,11 +54,11 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
               required
               class="h-8 w-full text-sm"
             />
-            <Button type="submit" variant="filled" size="sm" class="h-8 shrink-0 text-sm" disabled={state.isInviting()}>
+            <Button type="submit" variant="filled" class="shrink-0" disabled={state.isInviting()}>
               <Icon path={vaultSvgIcons.send} class="mr-1.5 size-3.5" />
               {state.isInviting() ? "Sending..." : "Send Invite"}
             </Button>
-            <Button type="button" variant="ghost" size="sm" class="h-8 text-sm" onClick={state.closeInvite}>
+            <Button type="button" variant="ghost" onClick={state.closeInvite}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
               Cancel
             </Button>
@@ -142,8 +135,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm"
                       onClick={() => state.handleDeauthUser(user)}
                       disabled={state.isActionRunning() && state.actionTargetId() === user.id}
                       title="Deauthorize all sessions"
@@ -154,8 +145,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm"
                       onClick={() => state.handleToggleUserStatus(user)}
                       disabled={state.isActionRunning() && state.actionTargetId() === user.id}
                     >
@@ -166,8 +155,7 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 text-sm text-amber-600 dark:text-amber-400"
+                        class="text-amber-600 dark:text-amber-400"
                         onClick={() => state.handleRemove2fa(user)}
                         disabled={state.isActionRunning() && state.actionTargetId() === user.id}
                       >
@@ -178,8 +166,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm"
                       onClick={() => state.handleResendInvite(user)}
                       disabled={state.isActionRunning() && state.actionTargetId() === user.id}
                     >
@@ -189,8 +175,7 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                       onClick={() => state.handleDeleteUser(user)}
                       disabled={state.isActionRunning() && state.actionTargetId() === user.id}
                     >

@@ -67,7 +67,7 @@ export function AccountEmailChangeCard(props: AccountEmailChangeCardProps): JSX.
           </div>
 
           <div class="pt-2">
-            <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isRequestingToken()}>
+            <Button type="submit" variant="filled" disabled={state.isRequestingToken()}>
               <Icon path={vaultSvgIcons.email} class="mr-1.5 size-3.5" />
               {state.isRequestingToken() ? "Sending Code..." : "Send Verification Code"}
             </Button>
@@ -115,11 +115,11 @@ export function AccountEmailChangeCard(props: AccountEmailChangeCardProps): JSX.
           </div>
 
           <div class="pt-2 flex items-center gap-3">
-            <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isCompletingChange()}>
+            <Button type="submit" variant="filled" disabled={state.isCompletingChange()}>
               <Icon path={vaultSvgIcons.check} class="mr-1.5 size-3.5" />
               {state.isCompletingChange() ? "Completing..." : "Confirm & Update Email"}
             </Button>
-            <Button type="button" variant="ghost" size="sm" class="h-9 text-sm" onClick={state.handleReset}>
+            <Button type="button" variant="ghost" onClick={state.handleReset}>
               <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
               Back
             </Button>

@@ -23,14 +23,7 @@ export function AdminDiagnosticsCard(props: AdminDiagnosticsCardProps): JSX.Elem
             </p>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          class="text-sm"
-          onClick={state.loadDiagnostics}
-          disabled={state.isLoading()}
-        >
+        <Button type="button" variant="outline" onClick={state.loadDiagnostics} disabled={state.isLoading()}>
           <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
           Refresh
         </Button>

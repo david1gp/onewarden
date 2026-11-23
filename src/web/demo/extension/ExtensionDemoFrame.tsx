@@ -29,7 +29,6 @@ export function ExtensionDemoFrame(p: {
           class="extension-theme-root flex gap-1 border-0 p-0"
         >
           <Button
-            size="sm"
             variant="outline"
             class="extension-selected-control"
             aria-pressed={state.theme() === "light" ? "true" : "false"}
@@ -38,7 +37,6 @@ export function ExtensionDemoFrame(p: {
             Light
           </Button>
           <Button
-            size="sm"
             variant="outline"
             class="extension-selected-control"
             aria-pressed={state.theme() === "dark" ? "true" : "false"}

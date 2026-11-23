@@ -23,11 +23,10 @@ export function OrganizationGroupList(props: OrganizationGroupListProps): JSX.El
           </span>
           <ButtonIcon
             variant="filled"
-            size="sm"
             icon={vaultSvgIcons.plus}
             onClick={state.onCreateClick}
-            class="h-7 gap-1 px-2 text-sm"
-            iconClass="size-3.5 mr-1"
+            class="gap-1"
+            iconClass="mr-1"
           >
             <span>New Group</span>
           </ButtonIcon>

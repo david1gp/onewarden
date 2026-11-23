@@ -33,14 +33,7 @@ export function CipherAttachmentsSection(props: CipherAttachmentsSectionStatePro
               onChange={state.handleFileChange}
               aria-label="Upload attachment file"
             />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              class="h-8 text-sm"
-              onClick={state.triggerFileInput}
-              disabled={state.isUploading()}
-            >
+            <Button type="button" variant="outline" onClick={state.triggerFileInput} disabled={state.isUploading()}>
               <Icon path={vaultSvgIcons.paperclip} class="mr-1.5 size-3.5" />
               {state.isUploading() ? "Uploading..." : "Add Attachment"}
             </Button>
@@ -86,10 +79,8 @@ export function CipherAttachmentsSection(props: CipherAttachmentsSectionStatePro
                   <Show when={state.canDelete()}>
                     <ButtonIcon
                       variant="ghost"
-                      size="sm"
-                      class="h-8 text-sm text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                      class="text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/50"
                       icon={vaultSvgIcons.trash}
-                      iconClass="size-3.5"
                       onClick={() => state.handleDelete(attachment.id)}
                       disabled={state.deletingId() === attachment.id}
                       aria-label={`Delete attachment ${attachment.fileName}`}

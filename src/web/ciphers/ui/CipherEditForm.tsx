@@ -42,24 +42,11 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           </div>
 
           <div class="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              class="h-8 text-sm"
-              onClick={state.handleCancel}
-              disabled={state.isSaving()}
-            >
+            <Button type="button" variant="outline" onClick={state.handleCancel} disabled={state.isSaving()}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="filledBlue"
-              size="sm"
-              class="h-8 text-sm font-semibold"
-              disabled={state.isSaving()}
-            >
+            <Button type="submit" variant="filledBlue" class="font-semibold" disabled={state.isSaving()}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               {state.isSaving() ? "Saving..." : "Save Item"}
             </Button>
@@ -213,24 +200,11 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
 
         {/* Bottom Save / Cancel Bar */}
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 pt-4 pb-8 dark:border-slate-800">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            class="h-8 text-sm"
-            onClick={state.handleCancel}
-            disabled={state.isSaving()}
-          >
+          <Button type="button" variant="outline" onClick={state.handleCancel} disabled={state.isSaving()}>
             <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="filledBlue"
-            size="sm"
-            class="h-8 text-sm font-semibold"
-            disabled={state.isSaving()}
-          >
+          <Button type="submit" variant="filledBlue" class="font-semibold" disabled={state.isSaving()}>
             <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
             {state.isSaving() ? "Saving..." : "Save Item"}
           </Button>

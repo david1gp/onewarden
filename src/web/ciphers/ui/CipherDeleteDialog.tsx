@@ -57,22 +57,14 @@ export function CipherDeleteDialog(props: CipherDeleteDialogStateProps): JSX.Ele
             </p>
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="h-8 text-sm"
-                onClick={state.handleClose}
-                disabled={state.isDeleting()}
-              >
+              <Button type="button" variant="outline" onClick={state.handleClose} disabled={state.isDeleting()}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Cancel
               </Button>
               <Button
                 type="button"
                 variant="filledRed"
-                size="sm"
-                class="h-8 text-sm font-semibold"
+                class="font-semibold"
                 onClick={state.handleConfirm}
                 disabled={state.isDeleting()}
               >

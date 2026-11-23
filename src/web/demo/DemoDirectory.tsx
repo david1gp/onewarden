@@ -59,8 +59,7 @@ export function DemoDirectory(props: { readonly navigate?: (path: string) => voi
                 href={demo.path}
                 onClick={state.navigateTo(demo.path)}
                 variant="none"
-                size="none"
-                class="group block text-left font-normal transition-transform duration-150 hover:-translate-y-0.5 focus:outline-hidden"
+                class="group block p-0 text-left font-normal transition-transform duration-150 hover:-translate-y-0.5 focus:outline-hidden"
               >
                 <CardWrapper class="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow duration-150 group-hover:border-blue-500/50 group-hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:group-hover:border-blue-400/50">
                   <div>

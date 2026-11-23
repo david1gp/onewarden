@@ -14,8 +14,7 @@ export function SettingsNav(props: SettingsNavStateCreateProps): JSX.Element {
         <Button
           type="button"
           variant="outline"
-          size="sm"
-          class="w-full justify-start text-sm font-medium"
+          class="w-full justify-start font-medium"
           onClick={state.handleBackToVault}
           aria-label="Back to Vault"
         >
@@ -30,7 +29,6 @@ export function SettingsNav(props: SettingsNavStateCreateProps): JSX.Element {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => state.handleSelectTab(item.id)}
               class={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                 state.isTabActive(item.id)
@@ -56,8 +54,7 @@ export function SettingsNav(props: SettingsNavStateCreateProps): JSX.Element {
         <Button
           type="button"
           variant="outline"
-          size="sm"
-          class="w-full justify-start text-sm text-blue-600 dark:text-blue-400"
+          class="w-full justify-start text-blue-600 dark:text-blue-400"
           onClick={state.handleNavigateToTwoFactor}
         >
           <Icon path={vaultSvgIcons.twoFactor} class="mr-2 size-3.5 text-blue-600 dark:text-blue-400" />

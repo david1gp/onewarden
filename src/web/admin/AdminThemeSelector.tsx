@@ -17,8 +17,6 @@ export function AdminThemeSelector() {
           <Button
             type="button"
             variant={state.optionVariant(option.id)}
-            size="sm"
-            class="h-8 px-2 text-sm"
             onClick={state.optionSelect(option.id)}
             aria-pressed={state.currentTheme() === option.id ? "true" : "false"}
           >

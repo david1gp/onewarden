@@ -28,22 +28,14 @@ export function AccountDevicesCard(props: AccountDevicesCardProps): JSX.Element 
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            class="h-8 text-sm"
-            onClick={state.loadDevices}
-            disabled={state.isLoading()}
-          >
+          <Button type="button" variant="outline" onClick={state.loadDevices} disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
             Refresh
           </Button>
           <Button
             type="button"
             variant="outline"
-            size="sm"
-            class="h-8 text-sm text-red-600 dark:text-red-400"
+            class="text-red-600 dark:text-red-400"
             onClick={state.openDeauthorizeDialog}
           >
             <Icon path={vaultSvgIcons.server} class="mr-1.5 size-3.5" />
@@ -69,15 +61,14 @@ export function AccountDevicesCard(props: AccountDevicesCardProps): JSX.Element 
             <Button
               type="button"
               variant="filled"
-              size="sm"
-              class="h-8 shrink-0 text-sm bg-red-600 hover:bg-red-700 text-white"
+              class="shrink-0 bg-red-600 hover:bg-red-700 text-white"
               onClick={state.handleDeauthorizeAll}
               disabled={state.isDeauthorizing()}
             >
               <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
               {state.isDeauthorizing() ? "Revoking..." : "Confirm Deauthorize"}
             </Button>
-            <Button type="button" variant="ghost" size="sm" class="h-8 text-sm" onClick={state.closeDeauthorizeDialog}>
+            <Button type="button" variant="ghost" onClick={state.closeDeauthorizeDialog}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
               Cancel
             </Button>

@@ -21,14 +21,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
       <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              class="text-sm"
-              onClick={state.back}
-              aria-label="Back to Vault"
-            >
+            <Button type="button" variant="outline" onClick={state.back} aria-label="Back to Vault">
               <Icon path={vaultSvgIcons.arrowLeft} class="mr-1 size-3.5" />
               Back to Vault
             </Button>
@@ -98,8 +91,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() =>
                   state.activeSection() === "authenticator" ? state.closeSection() : state.openSection("authenticator")
                 }
@@ -129,8 +121,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
                       disabled={state.isActionLoading()}
                       onClick={state.handleDisableAuthenticator}
                     >
@@ -172,8 +163,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                   <Button
                     type="button"
                     variant="filledBlue"
-                    size="sm"
-                    class="h-8 text-sm font-medium"
+                    class="font-medium"
                     disabled={state.isActionLoading()}
                     onClick={state.handleActivateAuthenticator}
                   >
@@ -213,8 +203,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() => (state.activeSection() === "email" ? state.closeSection() : state.openSection("email"))}
               >
                 <Icon
@@ -239,8 +228,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
                       disabled={state.isActionLoading()}
                       onClick={state.handleDisableEmail}
                     >
@@ -269,8 +257,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 shrink-0 text-sm"
+                        class="shrink-0"
                         disabled={state.isActionLoading()}
                         onClick={state.handleSendEmailVerification}
                       >
@@ -297,8 +284,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                   <Button
                     type="button"
                     variant="filledBlue"
-                    size="sm"
-                    class="h-8 text-sm font-medium"
+                    class="font-medium"
                     disabled={state.isActionLoading()}
                     onClick={state.handleActivateEmail}
                   >
@@ -338,8 +324,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() =>
                   state.activeSection() === "webauthn" ? state.closeSection() : state.openSection("webauthn")
                 }
@@ -367,8 +352,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                             <Button
                               type="button"
                               variant="outline"
-                              size="sm"
-                              class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400"
+                              class="text-red-600 hover:bg-red-50 dark:text-red-400"
                               onClick={() => state.handleDeleteWebAuthnKey(key.id)}
                             >
                               <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
@@ -404,8 +388,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm font-medium"
+                      class="font-medium"
                       onClick={state.handleWebAuthnRegisterPrompt}
                     >
                       <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
@@ -414,8 +397,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="filledBlue"
-                      size="sm"
-                      class="h-8 text-sm font-medium"
+                      class="font-medium"
                       disabled={state.isActionLoading()}
                       onClick={state.handleActivateWebAuthn}
                     >
@@ -434,8 +416,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400"
                       disabled={state.isActionLoading()}
                       onClick={state.handleDisableWebAuthnAll}
                     >
@@ -476,8 +457,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() => (state.activeSection() === "duo" ? state.closeSection() : state.openSection("duo"))}
               >
                 <Icon
@@ -501,8 +481,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400"
                       disabled={state.isActionLoading()}
                       onClick={state.handleDisableDuo}
                     >
@@ -560,8 +539,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                   <Button
                     type="button"
                     variant="filledBlue"
-                    size="sm"
-                    class="h-8 text-sm font-medium"
+                    class="font-medium"
                     disabled={state.isActionLoading()}
                     onClick={state.handleActivateDuo}
                   >
@@ -601,8 +579,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() =>
                   state.activeSection() === "yubikey" ? state.closeSection() : state.openSection("yubikey")
                 }
@@ -628,8 +605,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400"
+                      class="text-red-600 hover:bg-red-50 dark:text-red-400"
                       disabled={state.isActionLoading()}
                       onClick={state.handleDisableYubikey}
                     >
@@ -679,8 +655,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                   <Button
                     type="button"
                     variant="filledBlue"
-                    size="sm"
-                    class="h-8 text-sm font-medium"
+                    class="font-medium"
                     disabled={state.isActionLoading()}
                     onClick={state.handleActivateYubikey}
                   >
@@ -711,8 +686,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm font-medium"
+                class="font-medium"
                 onClick={() =>
                   state.activeSection() === "recovery" ? state.closeSection() : state.openSection("recovery")
                 }
@@ -739,8 +713,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                     <Button
                       type="button"
                       variant="filledBlue"
-                      size="sm"
-                      class="h-8 text-sm font-medium"
+                      class="font-medium"
                       disabled={state.isActionLoading()}
                       onClick={state.handleGetRecoveryCode}
                     >
@@ -765,8 +738,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
                         <Button
                           type="button"
                           variant="outline"
-                          size="sm"
-                          class="h-8 text-sm font-medium"
+                          class="font-medium"
                           onClick={state.handleCopyRecoveryCode}
                         >
                           <Icon
@@ -804,8 +776,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400"
+                class="text-red-600 hover:bg-red-50 dark:text-red-400"
                 onClick={state.handleClearRememberedDevices}
               >
                 <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />

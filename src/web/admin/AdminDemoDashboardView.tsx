@@ -36,7 +36,7 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
         headerActions={
           <div class="flex flex-wrap items-center gap-2">
             <AdminThemeSelector />
-            <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={p.onShowLogin}>
+            <Button type="button" variant="outline" onClick={p.onShowLogin}>
               <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
               Preview admin login
             </Button>
@@ -50,7 +50,7 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                 <span>
                   <AdminStatusBadge status={feedback.kind} /> <span class="ml-2">{feedback.message}</span>
                 </span>
-                <Button variant="ghost" size="sm" class="h-8 text-sm" onClick={p.state.clearFeedback}>
+                <Button variant="ghost" onClick={p.state.clearFeedback}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Dismiss
                 </Button>
@@ -86,13 +86,7 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
               <h2 id="admin-dialog-title" class="text-lg font-semibold">
                 {state.dialogTitle()}
               </h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                class="h-8 text-sm"
-                aria-label="Close dialog"
-                onClick={p.state.closeDialog}
-              >
+              <Button variant="ghost" aria-label="Close dialog" onClick={p.state.closeDialog}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Close
               </Button>
@@ -108,11 +102,11 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                     class="w-full"
                   />
                   <div class="flex justify-end gap-2">
-                    <Button variant="outline" size="sm" class="h-8 text-sm" onClick={p.state.closeDialog}>
+                    <Button variant="outline" onClick={p.state.closeDialog}>
                       <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                       Cancel
                     </Button>
-                    <Button type="submit" variant="filledBlue" size="sm" class="h-8 text-sm">
+                    <Button type="submit" variant="filledBlue">
                       <Icon path={vaultSvgIcons.send} class="mr-1.5 size-3.5" />
                       Send invitation
                     </Button>
@@ -174,8 +168,7 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                                 {(organization) => (
                                   <Button
                                     variant="outline"
-                                    size="sm"
-                                    class="h-auto min-h-8 max-w-full justify-start px-2 py-1 text-left text-sm"
+                                    class="max-w-full justify-start text-left"
                                     onClick={() => p.state.openUserOrganizationRole(user.id, organization.id)}
                                     title={`Edit ${organization.name} role`}
                                   >
@@ -191,22 +184,22 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                       </dl>
                       <div class="flex flex-wrap justify-end gap-2">
                         <Show when={user.twoFactorEnabled}>
-                          <Button variant="outline" size="sm" class="h-8 text-sm" onClick={state.remove2fa}>
+                          <Button variant="outline" onClick={state.remove2fa}>
                             <Icon path={vaultSvgIcons.shieldAlert} class="mr-1.5 size-3.5" />
                             Remove all 2FA
                           </Button>
                         </Show>
-                        <Button variant="outline" size="sm" class="h-8 text-sm" onClick={state.deauthorizeSessions}>
+                        <Button variant="outline" onClick={state.deauthorizeSessions}>
                           <Icon path={vaultSvgIcons.server} class="mr-1.5 size-3.5" />
                           Deauthorize sessions
                         </Button>
                         <Show when={user.ssoIdentifier}>
-                          <Button variant="outline" size="sm" class="h-8 text-sm" onClick={state.removeSsoAssociation}>
+                          <Button variant="outline" onClick={state.removeSsoAssociation}>
                             <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
                             Remove SSO association
                           </Button>
                         </Show>
-                        <Button variant="outline" size="sm" class="h-8 text-sm" onClick={state.toggleUserStatus}>
+                        <Button variant="outline" onClick={state.toggleUserStatus}>
                           <Icon
                             path={user.status === "disabled" ? vaultSvgIcons.shieldCheck : vaultSvgIcons.lock}
                             class="mr-1.5 size-3.5"
@@ -214,12 +207,12 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                           {user.status === "disabled" ? "Enable user" : "Disable user"}
                         </Button>
                         <Show when={user.status === "invited"}>
-                          <Button variant="outline" size="sm" class="h-8 text-sm" onClick={state.resendInvitation}>
+                          <Button variant="outline" onClick={state.resendInvitation}>
                             <Icon path={vaultSvgIcons.userPlus} class="mr-1.5 size-3.5" />
                             Resend invitation
                           </Button>
                         </Show>
-                        <Button variant="outlineRed" size="sm" class="h-8 text-sm" onClick={state.deleteUser}>
+                        <Button variant="outlineRed" onClick={state.deleteUser}>
                           <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
                           Delete user
                         </Button>
@@ -254,11 +247,11 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                             />
                           </div>
                           <div class="flex justify-end gap-2">
-                            <Button variant="outline" size="sm" class="h-8 text-sm" onClick={p.state.closeDialog}>
+                            <Button variant="outline" onClick={p.state.closeDialog}>
                               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                               Cancel
                             </Button>
-                            <Button type="submit" variant="filledBlue" size="sm" class="h-8 text-sm">
+                            <Button type="submit" variant="filledBlue">
                               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
                               Change role
                             </Button>
@@ -329,19 +322,14 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                         </div>
                       </dl>
                       <div class="flex justify-end gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          class="h-8 text-sm"
-                          onClick={state.toggleOrganizationStatus}
-                        >
+                        <Button variant="outline" onClick={state.toggleOrganizationStatus}>
                           <Icon
                             path={organization.status === "disabled" ? vaultSvgIcons.shieldCheck : vaultSvgIcons.lock}
                             class="mr-1.5 size-3.5"
                           />
                           {organization.status === "disabled" ? "Enable organization" : "Disable organization"}
                         </Button>
-                        <Button variant="outlineRed" size="sm" class="h-8 text-sm" onClick={state.deleteOrganization}>
+                        <Button variant="outlineRed" onClick={state.deleteOrganization}>
                           <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
                           Delete organization
                         </Button>
@@ -389,11 +377,11 @@ export function AdminDemoDashboardView(p: { state: AdminShellState; onShowLogin:
                 </div>
               </Show>
               <div class="mt-6 flex justify-end gap-2">
-                <Button variant="outline" size="sm" class="h-8 text-sm" onClick={p.state.closeConfirmation}>
+                <Button variant="outline" onClick={p.state.closeConfirmation}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>
-                <Button variant="filledRed" size="sm" class="h-8 text-sm" onClick={state.confirm}>
+                <Button variant="filledRed" onClick={state.confirm}>
                   <Icon
                     path={confirmation.action === "deleteOrganization" ? vaultSvgIcons.trash : vaultSvgIcons.check}
                     class="mr-1.5 size-3.5"

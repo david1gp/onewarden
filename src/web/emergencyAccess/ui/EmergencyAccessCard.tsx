@@ -29,18 +29,11 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            class="text-sm"
-            onClick={state.loadData}
-            disabled={state.isLoading()}
-          >
+          <Button type="button" variant="outline" onClick={state.loadData} disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
             Refresh
           </Button>
-          <Button type="button" variant="filled" size="sm" class="h-8 text-sm" onClick={state.openInvite}>
+          <Button type="button" variant="filled" onClick={state.openInvite}>
             <Icon path={vaultSvgIcons.userPlus} class="mr-1 size-3.5" />
             Invite Contact
           </Button>
@@ -88,32 +81,19 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
 
                     <div class="flex items-center gap-2">
                       <Show when={contact.status === 1}>
-                        <Button
-                          type="button"
-                          variant="filled"
-                          size="sm"
-                          class="h-8 text-sm"
-                          onClick={() => state.handleConfirmContact(contact)}
-                        >
+                        <Button type="button" variant="filled" onClick={() => state.handleConfirmContact(contact)}>
                           <Icon path={vaultSvgIcons.check} class="mr-1.5 size-3.5" />
                           Confirm
                         </Button>
                       </Show>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        class="h-8 text-sm"
-                        onClick={() => state.openEdit(contact)}
-                      >
+                      <Button type="button" variant="outline" onClick={() => state.openEdit(contact)}>
                         <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />
                         Edit
                       </Button>
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 text-sm text-red-600 dark:text-red-400"
+                        class="text-red-600 dark:text-red-400"
                         onClick={() => state.handleDeleteContact(contact)}
                       >
                         <Icon path={vaultSvgIcons.trash} class="mr-1.5 size-3.5" />
@@ -151,13 +131,7 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
                     </div>
                     <div class="flex items-center gap-2">
                       <Show when={vault.status === 0}>
-                        <Button
-                          type="button"
-                          variant="filled"
-                          size="sm"
-                          class="h-8 text-sm"
-                          onClick={() => state.handleAcceptInvite(vault)}
-                        >
+                        <Button type="button" variant="filled" onClick={() => state.handleAcceptInvite(vault)}>
                           <Icon path={vaultSvgIcons.check} class="mr-1.5 size-3.5" />
                           Accept
                         </Button>
@@ -166,8 +140,7 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
                         <Button
                           type="button"
                           variant="filled"
-                          size="sm"
-                          class="h-8 text-sm bg-amber-600 hover:bg-amber-700 text-white"
+                          class="bg-amber-600 hover:bg-amber-700 text-white"
                           onClick={() => state.handleInitiateAccess(vault)}
                         >
                           <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
@@ -178,8 +151,7 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
                         <Button
                           type="button"
                           variant="filled"
-                          size="sm"
-                          class="h-8 text-sm bg-blue-600 hover:bg-blue-700 text-white"
+                          class="bg-blue-600 hover:bg-blue-700 text-white"
                           onClick={() => state.openVaultView(vault)}
                         >
                           <Icon path={vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
@@ -190,8 +162,7 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
                         <Button
                           type="button"
                           variant="filled"
-                          size="sm"
-                          class="h-8 text-sm bg-red-600 hover:bg-red-700 text-white"
+                          class="bg-red-600 hover:bg-red-700 text-white"
                           onClick={() => state.openTakeover(vault)}
                         >
                           <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />

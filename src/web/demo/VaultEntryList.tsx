@@ -54,12 +54,7 @@ export function VaultEntryList(props: VaultEntryListStateProps): JSX.Element {
             <span class="font-semibold text-slate-900 dark:text-slate-100">{state.filterTitle()}</span>
             <span class="text-sm text-slate-600 dark:text-slate-400">({state.items().length})</span>
           </div>
-          <Button
-            variant="filled"
-            size="sm"
-            class="h-8 bg-blue-600 px-2 text-sm text-white hover:bg-blue-700"
-            onClick={state.addNewItem}
-          >
+          <Button variant="filled" class="bg-blue-600 text-white hover:bg-blue-700" onClick={state.addNewItem}>
             <Icon path={vaultSvgIcons.plus} class="mr-1 size-3" />
             New Item
           </Button>
@@ -91,7 +86,7 @@ export function VaultEntryList(props: VaultEntryListStateProps): JSX.Element {
               <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 Try changing your search keywords or filter selection.
               </p>
-              <Button variant="ghost" size="sm" class="mt-3 h-8 text-sm" onClick={() => state.resetFilter()}>
+              <Button variant="ghost" class="mt-3" onClick={() => state.resetFilter()}>
                 <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
                 Clear filters
               </Button>
@@ -108,7 +103,6 @@ export function VaultEntryList(props: VaultEntryListStateProps): JSX.Element {
                   <li>
                     <ButtonIcon
                       variant="none"
-                      size="none"
                       aria-current={isSelected() ? "true" : undefined}
                       onClick={() => state.selectItem(item.id)}
                       class={`flex w-full items-start justify-start gap-2.5 rounded-none px-3 py-2.5 text-left font-normal transition-colors ${

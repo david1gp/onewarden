@@ -33,12 +33,12 @@ export function SendListView(props: SendListViewProps): JSX.Element {
         </div>
         <div class="flex items-center gap-2">
           <Show when={props.onNavigateToVault}>
-            <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={state.handleBackToVault}>
+            <Button type="button" variant="outline" onClick={state.handleBackToVault}>
               <Icon path={vaultSvgIcons.arrowLeft} class="mr-1.5 size-3.5" />
               Back to Vault
             </Button>
           </Show>
-          <Button type="button" variant="filled" size="sm" class="h-8 text-sm" onClick={state.openCreate}>
+          <Button type="button" variant="filled" onClick={state.openCreate}>
             <Icon path={vaultSvgIcons.plus} class="mr-1.5 size-3.5" />
             New Send
           </Button>
@@ -165,8 +165,6 @@ export function SendListView(props: SendListViewProps): JSX.Element {
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 text-sm"
                         onClick={() => state.handleCopyLink(item)}
                         title="Copy Public Link"
                       >
@@ -176,29 +174,20 @@ export function SendListView(props: SendListViewProps): JSX.Element {
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 text-sm"
                         onClick={() => state.handleNavigateAccess(item)}
                         title="Access Send"
                       >
                         <Icon path={vaultSvgIcons.externalLink} class="mr-1 size-3" />
                         Access
                       </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        class="h-8 text-sm"
-                        onClick={() => state.handleOpenEdit(item)}
-                      >
+                      <Button type="button" variant="outline" onClick={() => state.handleOpenEdit(item)}>
                         <Icon path={vaultSvgIcons.edit} class="mr-1 size-3.5" />
                         Edit
                       </Button>
                       <Button
                         type="button"
                         variant="outline"
-                        size="sm"
-                        class="h-8 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                        class="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                         onClick={() => state.handleDeleteSend(item.id)}
                         disabled={state.isDeleting() && state.deleteTargetId() === item.id}
                       >

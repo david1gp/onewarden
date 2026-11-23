@@ -46,8 +46,7 @@ export function AdminShell<TSection extends string>(p: {
               <Button
                 type="button"
                 variant={state.sectionVariant(section.id)}
-                size="sm"
-                class="h-8 shrink-0 justify-start text-sm"
+                class="shrink-0 justify-start"
                 onClick={state.selectSection(section.id)}
                 aria-current={p.activeSection() === section.id ? "page" : undefined}
               >

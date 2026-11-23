@@ -30,7 +30,7 @@ export function AdminMailTestCard(props: AdminMailTestCardProps): JSX.Element {
           required
           class="h-8 w-full text-sm"
         />
-        <Button type="submit" variant="filled" size="sm" class="h-8 shrink-0 text-sm" disabled={state.isSending()}>
+        <Button type="submit" variant="filled" class="shrink-0" disabled={state.isSending()}>
           <Icon path={vaultSvgIcons.email} class="mr-1.5 size-3.5" />
           {state.isSending() ? "Sending..." : "Send Test Mail"}
         </Button>

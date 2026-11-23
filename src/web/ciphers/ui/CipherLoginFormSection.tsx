@@ -60,8 +60,7 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
             </Show>
             <Button
               variant="ghost"
-              size="sm"
-              class="h-8 px-2 text-sm text-blue-700 hover:text-blue-800 dark:text-blue-300"
+              class="text-blue-700 hover:text-blue-800 dark:text-blue-300"
               onClick={() => state.generatePassword()}
             >
               <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
@@ -80,11 +79,9 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
           <div class="absolute right-1 flex items-center">
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={state.isPasswordRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-              iconClass="size-3.5"
               onClick={() => state.togglePasswordReveal()}
-              class="h-8 px-2 text-sm text-slate-600 dark:text-slate-400"
+              class="text-slate-600 dark:text-slate-400"
               aria-label={state.isPasswordRevealed() ? "Hide password" : "Show password"}
             >
               {state.isPasswordRevealed() ? "Hide" : "Show"}
@@ -111,7 +108,7 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <Label class="text-sm">Website URLs</Label>
-          <Button variant="ghost" size="sm" class="h-8 px-2 text-sm" onClick={() => state.addUri()}>
+          <Button variant="ghost" onClick={() => state.addUri()}>
             <Icon path={vaultSvgIcons.plus} class="mr-1.5 size-3.5" />
             Add URL
           </Button>
@@ -144,8 +141,7 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
-                    class="h-9 shrink-0 px-2 text-sm text-rose-700 dark:text-rose-300"
+                    class="shrink-0 text-rose-700 dark:text-rose-300"
                     onClick={() => state.removeUri(index())}
                     aria-label={`Remove website URL ${index() + 1}`}
                   >

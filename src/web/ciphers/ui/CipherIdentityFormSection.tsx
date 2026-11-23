@@ -206,11 +206,9 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
               <div class="absolute right-1 flex items-center">
                 <ButtonIcon
                   variant="ghost"
-                  size="sm"
                   icon={state.isSsnRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                  iconClass="size-3.5"
                   onClick={() => state.toggleSsnReveal()}
-                  class="h-8 px-2 text-sm text-slate-600 dark:text-slate-400"
+                  class="text-slate-600 dark:text-slate-400"
                   aria-label={state.isSsnRevealed() ? "Hide SSN" : "Show SSN"}
                 >
                   {state.isSsnRevealed() ? "Hide" : "Show"}
@@ -234,11 +232,9 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
               <div class="absolute right-1 flex items-center">
                 <ButtonIcon
                   variant="ghost"
-                  size="sm"
                   icon={state.isPassportRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                  iconClass="size-3.5"
                   onClick={() => state.togglePassportReveal()}
-                  class="h-8 px-2 text-sm text-slate-600 dark:text-slate-400"
+                  class="text-slate-600 dark:text-slate-400"
                   aria-label={state.isPassportRevealed() ? "Hide Passport" : "Show Passport"}
                 >
                   {state.isPassportRevealed() ? "Hide" : "Show"}

@@ -94,7 +94,7 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
           </div>
 
           <div class="pt-2">
-            <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isChangingPassword()}>
+            <Button type="submit" variant="filled" disabled={state.isChangingPassword()}>
               <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
               {state.isChangingPassword() ? "Updating Password..." : "Change Master Password"}
             </Button>
@@ -210,7 +210,7 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
           </div>
 
           <div class="pt-2">
-            <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isChangingKdf()}>
+            <Button type="submit" variant="filled" disabled={state.isChangingKdf()}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               {state.isChangingKdf() ? "Updating KDF..." : "Save KDF Settings"}
             </Button>
@@ -240,8 +240,7 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
             <Button
               type="button"
               variant="outline"
-              size="sm"
-              class="h-8 text-sm text-amber-800 dark:text-amber-300"
+              class="text-amber-800 dark:text-amber-300"
               onClick={state.openRotateDialog}
             >
               <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
@@ -266,15 +265,14 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
                 <Button
                   type="button"
                   variant="filled"
-                  size="sm"
-                  class="h-8 shrink-0 text-sm bg-amber-600 hover:bg-amber-700 text-white"
+                  class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white"
                   onClick={state.handleRotateKeys}
                   disabled={state.isRotatingKeys()}
                 >
                   <Icon path={vaultSvgIcons.refresh} class="mr-1.5 size-3.5" />
                   {state.isRotatingKeys() ? "Rotating..." : "Confirm"}
                 </Button>
-                <Button type="button" variant="ghost" size="sm" class="h-8 text-sm" onClick={state.closeRotateDialog}>
+                <Button type="button" variant="ghost" onClick={state.closeRotateDialog}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>
@@ -303,8 +301,7 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
             <Button
               type="button"
               variant="outline"
-              size="sm"
-              class="h-8 text-sm text-red-600 dark:text-red-400"
+              class="text-red-600 dark:text-red-400"
               onClick={state.openDeauthorizeDialog}
             >
               <Icon path={vaultSvgIcons.server} class="mr-1.5 size-3.5" />
@@ -329,21 +326,14 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
                 <Button
                   type="button"
                   variant="filled"
-                  size="sm"
-                  class="h-8 shrink-0 text-sm bg-red-600 hover:bg-red-700 text-white"
+                  class="shrink-0 bg-red-600 hover:bg-red-700 text-white"
                   onClick={state.handleDeauthorizeSessions}
                   disabled={state.isDeauthorizing()}
                 >
                   <Icon path={vaultSvgIcons.server} class="mr-1.5 size-3.5" />
                   {state.isDeauthorizing() ? "Revoking..." : "Deauthorize"}
                 </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  class="h-8 text-sm"
-                  onClick={state.closeDeauthorizeDialog}
-                >
+                <Button type="button" variant="ghost" onClick={state.closeDeauthorizeDialog}>
                   <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                   Cancel
                 </Button>

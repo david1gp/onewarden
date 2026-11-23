@@ -1,9 +1,10 @@
 import { mdiCheck } from "@adaptive-ds/mdi/mdiCheck.js"
 import { mdiContentCopy } from "@adaptive-ds/mdi/mdiContentCopy.js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
-import type { ButtonCvaProps } from "#ui/interactive/button/buttonCva.js"
+import type { ButtonVariant } from "#ui/interactive/button/buttonCva.js"
 
-export interface CopyActionButtonProps extends ButtonCvaProps {
+export interface CopyActionButtonProps {
+  variant?: ButtonVariant
   /** Renders the copied icon and copied labels while true. */
   isCopied?: boolean
   disabled?: boolean
@@ -28,7 +29,6 @@ export function CopyActionButton(p: CopyActionButtonProps) {
     <ButtonIcon
       type="button"
       variant={p.variant ?? "subtle"}
-      size={p.size}
       class={p.class}
       icon={p.isCopied ? mdiCheck : mdiContentCopy}
       iconClass={p.iconClass}

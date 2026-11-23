@@ -23,11 +23,10 @@ export function OrganizationMemberList(props: OrganizationMemberListProps): JSX.
           </span>
           <ButtonIcon
             variant="filled"
-            size="sm"
             icon={vaultSvgIcons.plus}
             onClick={state.onInviteClick}
-            class="h-7 gap-1 px-2 text-sm"
-            iconClass="size-3.5 mr-1"
+            class="gap-1"
+            iconClass="mr-1"
             aria-label="Invite members"
           >
             <span>Invite</span>

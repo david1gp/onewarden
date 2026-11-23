@@ -75,7 +75,6 @@ export function DemoSettings(props: DemoSettingsProps = {}): JSX.Element {
               {(item) => (
                 <li>
                   <Button
-                    size="sm"
                     variant={state.currentSection() === item.id ? "filled" : "outline"}
                     aria-current={state.currentSection() === item.id ? "page" : undefined}
                     onClick={() => state.sectionSelect(item.id)}
@@ -87,7 +86,7 @@ export function DemoSettings(props: DemoSettingsProps = {}): JSX.Element {
               )}
             </For>
             <li>
-              <Button size="sm" variant="outline" onClick={() => state.sectionSelect("security")}>
+              <Button variant="outline" onClick={() => state.sectionSelect("security")}>
                 <Icon path={vaultSvgIcons.twoFactor} class="mr-1.5 size-4" />
                 Two-Step Login Setup
               </Button>
@@ -132,7 +131,6 @@ export function DemoSettings(props: DemoSettingsProps = {}): JSX.Element {
               </ul>
               <div class="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <Button
-                  size="sm"
                   variant="outline"
                   class="w-full justify-start text-blue-700 dark:text-blue-400"
                   onClick={() => state.sectionSelect("security")}
@@ -202,7 +200,6 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
                     Email unverified
                   </Badge>
                   <Button
-                    size="sm"
                     variant="outline"
                     disabled={props.state.verificationEmailSent()}
                     onClick={props.state.verificationEmailSend}
@@ -244,7 +241,7 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
               <span class="font-mono text-sm">{props.state.avatarColor.get()}</span>
             </div>
           </Field>
-          <Button type="submit" variant="filled" size="sm">
+          <Button type="submit" variant="filled">
             <Icon path={vaultSvgIcons.save} class="mr-1.5 size-4" /> Save Profile
           </Button>
         </form>
@@ -252,14 +249,14 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
       <CardWrapper class="p-5 sm:p-6">
         <h2 class="font-semibold">API Key</h2>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Credentials for compatible CLI and SDK clients.</p>
-        <Button variant="outline" size="sm" class="mt-4" onClick={props.state.apiKeyOpen}>
+        <Button variant="outline" class="mt-4" onClick={props.state.apiKeyOpen}>
           View API Key
         </Button>
         <Show when={props.state.apiKeyPanelOpen()}>
           <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
             <div class="flex items-center justify-between gap-3">
               <h3 class="font-semibold text-sm">Account API Credentials</h3>
-              <Button size="sm" variant="ghost" onClick={props.state.apiKeyClose}>
+              <Button variant="ghost" onClick={props.state.apiKeyClose}>
                 Close
               </Button>
             </div>
@@ -285,7 +282,7 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
                       value={props.state.apiKeyPassword.get()}
                       onInput={(event) => props.state.apiKeyPassword.set(event.currentTarget.value)}
                     />
-                    <Button size="sm" variant="filled" class="shrink-0" onClick={props.state.apiKeyReveal}>
+                    <Button variant="filled" class="shrink-0" onClick={props.state.apiKeyReveal}>
                       Reveal Key
                     </Button>
                   </div>
@@ -303,7 +300,7 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
                     <CodeBlock data={props.state.profile.apiKey} />
                   </div>
                 </div>
-                <Button size="sm" variant="outline" onClick={props.state.apiKeyRotate}>
+                <Button variant="outline" onClick={props.state.apiKeyRotate}>
                   Rotate API Key
                 </Button>
               </div>
@@ -337,7 +334,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
                   <CodeBlock data={props.state.twoFactorRecoveryCodes.join("\n")} />
                 </div>
               </div>
-              <Button size="sm" variant="outline" onClick={props.state.twoFactorReset}>
+              <Button variant="outline" onClick={props.state.twoFactorReset}>
                 Reset Demo Setup
               </Button>
             </div>
@@ -361,7 +358,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
                 required
               />
             </Field>
-            <Button type="submit" variant="filled" size="sm">
+            <Button type="submit" variant="filled">
               Confirm Authenticator
             </Button>
           </form>
@@ -386,7 +383,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
               onInput={(event) => props.state.passwordHint.set(event.currentTarget.value)}
             />
           </Field>
-          <Button type="submit" variant="filled" size="sm">
+          <Button type="submit" variant="filled">
             Change Master Password
           </Button>
         </form>
@@ -452,7 +449,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
               required
             />
           </Field>
-          <Button type="submit" variant="filled" size="sm">
+          <Button type="submit" variant="filled">
             Save KDF Settings
           </Button>
         </form>
@@ -463,7 +460,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Generate a new account encryption key and keypair.
           </p>
-          <Button size="sm" variant="outline" class="mt-4" onClick={props.state.rotateOpen}>
+          <Button variant="outline" class="mt-4" onClick={props.state.rotateOpen}>
             Rotate Demo Keys
           </Button>
           <Show when={props.state.rotateConfirmationOpen()}>
@@ -477,10 +474,10 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
                 onInput={(event) => props.state.rotateMasterPassword.set(event.currentTarget.value)}
               />
               <div class="flex gap-2">
-                <Button size="sm" variant="filled" onClick={props.state.keysRotate}>
+                <Button variant="filled" onClick={props.state.keysRotate}>
                   Confirm
                 </Button>
-                <Button size="sm" variant="ghost" onClick={props.state.rotateClose}>
+                <Button variant="ghost" onClick={props.state.rotateClose}>
                   Cancel
                 </Button>
               </div>
@@ -492,7 +489,7 @@ function SecuritySection(props: { state: DemoSettingsState }): JSX.Element {
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Invalidate all sessions except this demo browser.
           </p>
-          <Button size="sm" variant="outline" class="mt-4 text-red-600" onClick={props.state.deauthorizeOpen}>
+          <Button variant="outline" class="mt-4 text-red-600" onClick={props.state.deauthorizeOpen}>
             Deauthorize Others
           </Button>
           <DeauthorizeConfirmation state={props.state} />
@@ -536,10 +533,10 @@ function EmailSection(props: { state: DemoSettingsState }): JSX.Element {
                 />
               </Field>
               <div class="flex gap-2">
-                <Button type="submit" variant="filled" size="sm">
+                <Button type="submit" variant="filled">
                   Confirm Email Change
                 </Button>
-                <Button size="sm" variant="ghost" onClick={props.state.emailReset}>
+                <Button variant="ghost" onClick={props.state.emailReset}>
                   Back
                 </Button>
               </div>
@@ -559,7 +556,7 @@ function EmailSection(props: { state: DemoSettingsState }): JSX.Element {
             <Field label="Current Master Password" for="demo-email-password">
               <Input id="demo-email-password" type="password" required />
             </Field>
-            <Button type="submit" variant="filled" size="sm">
+            <Button type="submit" variant="filled">
               Send Verification Code
             </Button>
           </form>
@@ -577,14 +574,10 @@ function DevicesSection(props: { state: DemoSettingsState }): JSX.Element {
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <h2 class="font-semibold">Authorized Devices &amp; Sessions</h2>
           <div class="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => props.state.notify("Demo device list refreshed locally.")}
-            >
+            <Button variant="outline" onClick={() => props.state.notify("Demo device list refreshed locally.")}>
               Refresh
             </Button>
-            <Button size="sm" variant="outline" class="text-red-600" onClick={props.state.deauthorizeOpen}>
+            <Button variant="outline" class="text-red-600" onClick={props.state.deauthorizeOpen}>
               Deauthorize All
             </Button>
           </div>
@@ -606,12 +599,7 @@ function DevicesSection(props: { state: DemoSettingsState }): JSX.Element {
                     <p class="text-sm text-slate-500">{device.detail}</p>
                   </div>
                 </div>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  disabled={device.current}
-                  onClick={() => props.state.deviceRemove(device.id)}
-                >
+                <Button variant="ghost" disabled={device.current} onClick={() => props.state.deviceRemove(device.id)}>
                   Deauthorize
                 </Button>
               </div>
@@ -633,11 +621,7 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
       <CardWrapper class="p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="font-semibold">Invite Trusted Contact</h2>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => props.state.notify("Demo emergency access refreshed locally.")}
-          >
+          <Button variant="outline" onClick={() => props.state.notify("Demo emergency access refreshed locally.")}>
             Refresh
           </Button>
         </div>
@@ -697,21 +681,20 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                   </div>
                   <div class="flex flex-wrap gap-2">
                     <Show when={contact.status === "Invited"}>
-                      <Button size="sm" variant="outline" onClick={() => props.state.contactReinvite(contact.id)}>
+                      <Button variant="outline" onClick={() => props.state.contactReinvite(contact.id)}>
                         Re-invite
                       </Button>
                     </Show>
                     <Show when={contact.status === "Accepted"}>
-                      <Button size="sm" variant="filled" onClick={() => props.state.contactConfirm(contact.id)}>
+                      <Button variant="filled" onClick={() => props.state.contactConfirm(contact.id)}>
                         Confirm
                       </Button>
                     </Show>
                     <Show when={contact.status === "Recovery Initiated"}>
-                      <Button size="sm" variant="filled" onClick={() => props.state.contactRecoveryApprove(contact.id)}>
+                      <Button variant="filled" onClick={() => props.state.contactRecoveryApprove(contact.id)}>
                         Approve Access
                       </Button>
                       <Button
-                        size="sm"
                         variant="outline"
                         class="text-red-600"
                         onClick={() => props.state.contactRecoveryReject(contact.id)}
@@ -719,11 +702,10 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                         Reject Access
                       </Button>
                     </Show>
-                    <Button size="sm" variant="outline" onClick={() => props.state.contactEditOpen(contact.id)}>
+                    <Button variant="outline" onClick={() => props.state.contactEditOpen(contact.id)}>
                       Edit
                     </Button>
                     <Button
-                      size="sm"
                       variant="outline"
                       class="text-red-600"
                       onClick={() => props.state.contactRemove(contact.id)}
@@ -767,10 +749,10 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                       </select>
                     </Field>
                     <div class="flex gap-2 sm:col-span-2">
-                      <Button type="submit" size="sm" variant="filled">
+                      <Button type="submit" variant="filled">
                         Save Changes
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={props.state.contactEditCancel}>
+                      <Button variant="ghost" onClick={props.state.contactEditCancel}>
                         Cancel
                       </Button>
                     </div>
@@ -793,13 +775,12 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                     {vault.waitDays} day wait · {vault.status}
                   </p>
                   <Show when={vault.status === "Invited"}>
-                    <Button size="sm" variant="outline" onClick={() => props.state.emergencyVaultAccept(vault.id)}>
+                    <Button variant="outline" onClick={() => props.state.emergencyVaultAccept(vault.id)}>
                       Accept
                     </Button>
                   </Show>
                   <Show when={vault.status === "Confirmed"}>
                     <Button
-                      size="sm"
                       variant="outline"
                       onClick={() => props.state.notify(`Demo access request initiated for ${vault.email}.`)}
                     >
@@ -808,7 +789,6 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                   </Show>
                   <Show when={vault.status === "Recovery Approved" && vault.access === "View"}>
                     <Button
-                      size="sm"
                       variant="outline"
                       onClick={() => props.state.notify(`Viewing demo items shared by ${vault.email}.`)}
                     >
@@ -817,7 +797,6 @@ function EmergencySection(props: { state: DemoSettingsState }): JSX.Element {
                   </Show>
                   <Show when={vault.status === "Recovery Approved" && vault.access === "Takeover"}>
                     <Button
-                      size="sm"
                       variant="outline"
                       class="text-red-600"
                       onClick={() => props.state.notify(`Demo takeover started for ${vault.email}.`)}
@@ -875,7 +854,7 @@ function ToolsSection(props: { state: DemoSettingsState }): JSX.Element {
                 onInput={(event) => props.state.importContent.set(event.currentTarget.value)}
               />
             </Field>
-            <Button type="submit" variant="filled" size="sm">
+            <Button type="submit" variant="filled">
               Import Vault
             </Button>
           </form>
@@ -907,11 +886,11 @@ function ToolsSection(props: { state: DemoSettingsState }): JSX.Element {
               </div>
             </Show>
             <div class="flex flex-wrap gap-2">
-              <Button type="submit" variant="filled" size="sm">
+              <Button type="submit" variant="filled">
                 Export Vault
               </Button>
               <Show when={props.state.exportData()}>
-                <Button type="button" variant="outline" size="sm" onClick={props.state.exportCopy}>
+                <Button type="button" variant="outline" onClick={props.state.exportCopy}>
                   Copy to Clipboard
                 </Button>
               </Show>
@@ -973,10 +952,10 @@ function DangerSection(props: { state: DemoSettingsState }): JSX.Element {
           A real deletion removes all vault items and account settings. This demo only clears the confirmation field.
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" class="text-red-600" onClick={props.state.deleteOpen}>
+          <Button variant="outline" class="text-red-600" onClick={props.state.deleteOpen}>
             Delete Account
           </Button>
-          <Button variant="ghost" size="sm" onClick={props.state.recoveryDeletionToggle}>
+          <Button variant="ghost" onClick={props.state.recoveryDeletionToggle}>
             {props.state.recoveryDeletionOpen() ? "Hide Recovery Option" : "Request Deletion by Email"}
           </Button>
         </div>
@@ -1039,7 +1018,7 @@ function DangerSection(props: { state: DemoSettingsState }): JSX.Element {
                 required
               />
             </Field>
-            <Button type="submit" variant="filled" size="sm">
+            <Button type="submit" variant="filled">
               Send Deletion Link
             </Button>
           </form>
@@ -1086,14 +1065,13 @@ function DeauthorizeConfirmation(props: { state: DemoSettingsState }): JSX.Eleme
         />
         <div class="flex gap-2">
           <Button
-            size="sm"
             variant="filled"
             class="bg-red-600 text-white hover:bg-red-700"
             onClick={props.state.devicesRemoveOthers}
           >
             Confirm Deauthorize
           </Button>
-          <Button size="sm" variant="ghost" onClick={props.state.deauthorizeClose}>
+          <Button variant="ghost" onClick={props.state.deauthorizeClose}>
             Cancel
           </Button>
         </div>
@@ -1115,7 +1093,6 @@ function ChoiceButtons(props: {
         <For each={props.options}>
           {(option) => (
             <Button
-              size="sm"
               variant={props.value === option ? "filled" : "outline"}
               aria-pressed={props.value === option ? "true" : "false"}
               onClick={() => props.onSelect(option)}

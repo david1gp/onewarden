@@ -24,7 +24,6 @@ export function VaultDemoHeader(props: VaultDemoHeaderProps): JSX.Element {
           href={state.directoryPath}
           onClick={state.navigateTo(state.directoryPath)}
           variant="subtle"
-          size="none"
           icon={vaultSvgIcons.arrowLeft}
           iconClass="size-3.5 mr-1.5"
           class="px-2.5 py-1 text-sm font-semibold"
@@ -49,7 +48,6 @@ export function VaultDemoHeader(props: VaultDemoHeaderProps): JSX.Element {
                 href={link.path}
                 onClick={state.navigateTo(link.path)}
                 variant={isActive() ? "filledBlue" : "ghost"}
-                size="none"
                 class={`px-2 py-1 text-sm font-medium ${
                   isActive()
                     ? "bg-blue-600 text-white shadow-xs"

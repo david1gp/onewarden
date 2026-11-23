@@ -157,11 +157,11 @@ export function OrganizationGroupEditDialog(props: OrganizationGroupEditDialogPr
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <Button variant="outline" size="sm" class="h-8" type="button" onClick={state.onClose}>
+          <Button variant="outline" type="button" onClick={state.onClose}>
             <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
             Cancel
           </Button>
-          <Button variant="filled" size="sm" class="h-8" type="submit" disabled={state.isSubmitting()}>
+          <Button variant="filled" type="submit" disabled={state.isSubmitting()}>
             <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
             {state.isSubmitting() ? "Saving..." : "Save Changes"}
           </Button>

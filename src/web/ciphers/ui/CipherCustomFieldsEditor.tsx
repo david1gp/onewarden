@@ -60,8 +60,7 @@ export function CipherCustomFieldsEditor(props: CipherCustomFieldsEditorStatePro
                   fallback={
                     <Button
                       variant={field.value === "true" ? "filledGreen" : "outline"}
-                      size="sm"
-                      class="h-8 w-full text-sm"
+                      class="w-full"
                       onClick={() => state.updateFieldValue(idx(), field.value === "true" ? "false" : "true")}
                     >
                       {field.value === "true" ? "Enabled (true)" : "Disabled (false)"}
@@ -138,14 +137,7 @@ export function CipherCustomFieldsEditor(props: CipherCustomFieldsEditorStatePro
             class="h-8 text-sm py-1"
           />
         </div>
-        <ButtonIcon
-          variant="outline"
-          size="sm"
-          icon={vaultSvgIcons.plus}
-          iconClass="size-3.5"
-          onClick={() => state.addField()}
-          class="h-8 shrink-0 text-sm"
-        >
+        <ButtonIcon variant="outline" icon={vaultSvgIcons.plus} onClick={() => state.addField()} class="shrink-0">
           Add Field
         </ButtonIcon>
       </div>

@@ -104,11 +104,9 @@ export function CipherCardFormSection(props: CipherCardFormSectionStateProps): J
             <div class="absolute right-1 flex items-center">
               <ButtonIcon
                 variant="ghost"
-                size="sm"
                 icon={state.isCodeRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                iconClass="size-3.5"
                 onClick={() => state.toggleCodeReveal()}
-                class="h-8 px-2 text-sm text-slate-600 dark:text-slate-400"
+                class="text-slate-600 dark:text-slate-400"
                 aria-label={state.isCodeRevealed() ? "Hide code" : "Show code"}
               >
                 {state.isCodeRevealed() ? "Hide" : "Show"}

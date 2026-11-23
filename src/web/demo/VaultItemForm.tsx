@@ -36,16 +36,11 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
           </div>
 
           <div class="flex items-center gap-2">
-            <Button variant="ghost" size="sm" class="h-8 text-sm" onClick={state.cancel}>
+            <Button variant="ghost" onClick={state.cancel}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
               Cancel
             </Button>
-            <Button
-              variant="filled"
-              size="sm"
-              class="h-8 bg-blue-600 text-sm text-white hover:bg-blue-700"
-              onClick={state.save}
-            >
+            <Button variant="filled" class="bg-blue-600 text-white hover:bg-blue-700" onClick={state.save}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               Save Item
             </Button>
@@ -229,7 +224,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
                   />
                   <ButtonIconOnly
                     variant="ghost"
-                    size="none"
                     title={state.isPasswordRevealed() ? "Hide password" : "Show password"}
                     aria-label={state.isPasswordRevealed() ? "Hide password" : "Show password"}
                     icon={state.isPasswordRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
@@ -543,12 +537,7 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">
                 Custom Fields
               </h3>
-              <Button
-                variant="ghost"
-                size="sm"
-                class="text-sm text-blue-600 dark:text-blue-400"
-                onClick={state.addCustomField}
-              >
+              <Button variant="ghost" class="text-blue-600 dark:text-blue-400" onClick={state.addCustomField}>
                 + Add Custom Field
               </Button>
             </div>
@@ -599,7 +588,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
                       </Checkbox>
                       <ButtonIconOnly
                         variant="ghost"
-                        size="none"
                         title="Delete field"
                         aria-label="Delete field"
                         icon={mdiDelete}
@@ -616,16 +604,11 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
 
           {/* Form Bottom Actions */}
           <div class="flex items-center justify-end gap-2 pt-2 pb-6">
-            <Button variant="ghost" size="sm" class="h-8 text-sm" onClick={state.cancel}>
+            <Button variant="ghost" onClick={state.cancel}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
               Cancel
             </Button>
-            <Button
-              variant="filled"
-              size="sm"
-              class="h-8 bg-blue-600 text-sm text-white hover:bg-blue-700"
-              onClick={state.save}
-            >
+            <Button variant="filled" class="bg-blue-600 text-white hover:bg-blue-700" onClick={state.save}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               Save Item
             </Button>

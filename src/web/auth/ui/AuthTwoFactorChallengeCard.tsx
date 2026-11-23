@@ -120,8 +120,6 @@ export function AuthTwoFactorChallengeCard(props: AuthTwoFactorChallengeCardProp
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
-                    class="h-8 text-sm"
                     disabled={state.isEmailSending()}
                     onClick={state.handleSendLoginEmail}
                   >
@@ -163,13 +161,7 @@ export function AuthTwoFactorChallengeCard(props: AuthTwoFactorChallengeCardProp
                   Click the button below to prompt your hardware key or passkey.
                 </p>
                 <div class="mt-2">
-                  <Button
-                    type="button"
-                    variant="filledBlue"
-                    size="sm"
-                    class="h-8 text-sm font-medium"
-                    onClick={state.handleWebAuthnPrompt}
-                  >
+                  <Button type="button" variant="filledBlue" class="font-medium" onClick={state.handleWebAuthnPrompt}>
                     <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
                     Use Hardware Security Key
                   </Button>

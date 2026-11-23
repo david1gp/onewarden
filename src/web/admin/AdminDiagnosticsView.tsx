@@ -99,7 +99,7 @@ export function AdminDiagnosticsView(p: { state: AdminShellState }) {
               Generate a reviewable report with diagnostics and the current configuration.
             </p>
           </div>
-          <Button variant="filledBlue" size="sm" onClick={p.state.generateSupportInformation}>
+          <Button variant="filledBlue" onClick={p.state.generateSupportInformation}>
             <Icon path={vaultSvgIcons.file} class="mr-1.5 size-3.5" />
             Generate Support String
           </Button>
@@ -130,7 +130,7 @@ export function AdminDiagnosticsView(p: { state: AdminShellState }) {
                   {supportInformation}
                 </pre>
                 <div class="flex justify-end">
-                  <Button variant="outline" size="sm" onClick={p.state.copySupportInformation}>
+                  <Button variant="outline" onClick={p.state.copySupportInformation}>
                     <Icon path={vaultSvgIcons.copy} class="mr-1.5 size-3.5" />
                     Copy To Clipboard
                   </Button>

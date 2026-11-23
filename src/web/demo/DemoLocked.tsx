@@ -28,7 +28,7 @@ export function DemoLocked(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): 
                   <Icon path={vaultSvgIcons.shieldCheck} class="size-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Vault Decrypted &amp; Unlocked (Presentation Preview)</span>
                 </div>
-                <Button variant="outline" size="sm" class="h-8 text-sm" onClick={() => state.lock()}>
+                <Button variant="outline" onClick={() => state.lock()}>
                   <Icon path={vaultSvgIcons.lock} class="mr-1.5 size-3.5" />
                   Re-lock Vault
                 </Button>

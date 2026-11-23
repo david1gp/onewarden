@@ -65,15 +65,14 @@ export function AdminDemoLoginView(p: { onLogin: (token: string) => void }) {
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                class="h-8 flex-1 text-sm"
+                class="flex-1"
                 onClick={state.tokenVisibilityToggle}
                 aria-pressed={state.tokenVisible() ? "true" : "false"}
               >
                 <Icon path={state.tokenVisible() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye} class="mr-1.5 size-3.5" />
                 {state.tokenVisible() ? "Hide token" : "Show token"}
               </Button>
-              <Button type="submit" variant="filledBlue" size="sm" class="h-8 flex-1 text-sm">
+              <Button type="submit" variant="filledBlue" class="flex-1">
                 <Icon path={vaultSvgIcons.login} class="mr-1.5 size-3.5" />
                 Enter admin workspace
               </Button>

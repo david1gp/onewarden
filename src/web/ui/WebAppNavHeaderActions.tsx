@@ -19,36 +19,31 @@ export function WebAppNavHeaderActions(props: WebAppNavHeaderActionsProps) {
       <span class="min-w-0 flex-1 truncate text-sm text-slate-600 dark:text-slate-300 sm:max-w-56 sm:flex-none">
         {props.email()}
       </span>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onNavigateToVault}>
+      <Button variant="outline" class="shrink-0" onClick={props.onNavigateToVault}>
         <Icon path={vaultSvgIcons.personalVault} class="mr-1 size-3.5" />
         Vault
       </Button>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onNavigateToSends}>
+      <Button variant="outline" class="shrink-0" onClick={props.onNavigateToSends}>
         <Icon path={vaultSvgIcons.send} class="mr-1 size-3.5" />
         Send
       </Button>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onNavigateToEmergencyAccess}>
+      <Button variant="outline" class="shrink-0" onClick={props.onNavigateToEmergencyAccess}>
         <Icon path={vaultSvgIcons.lifebuoy} class="mr-1 size-3.5" />
         Emergency
       </Button>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onNavigateToSettings}>
+      <Button variant="outline" class="shrink-0" onClick={props.onNavigateToSettings}>
         <Icon path={vaultSvgIcons.server} class="mr-1 size-3.5" />
         Settings
       </Button>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onNavigateToTwoFactor}>
+      <Button variant="outline" class="shrink-0" onClick={props.onNavigateToTwoFactor}>
         <Icon path={vaultSvgIcons.twoFactor} class="mr-1 size-3.5" />
         2FA
       </Button>
-      <Button variant="outline" size="sm" class="h-8 shrink-0 text-sm" onClick={props.onLockVault}>
+      <Button variant="outline" class="shrink-0" onClick={props.onLockVault}>
         <Icon path={vaultSvgIcons.lock} class="mr-1 size-3.5" />
         Lock
       </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        class="h-8 shrink-0 text-sm text-red-600 dark:text-red-400"
-        onClick={props.onLogout}
-      >
+      <Button variant="outline" class="shrink-0 text-red-600 dark:text-red-400" onClick={props.onLogout}>
         <Icon path={vaultSvgIcons.login} class="mr-1 size-3.5" />
         Log Out
       </Button>

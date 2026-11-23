@@ -43,7 +43,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.allVaults}
                 iconClass="size-4 text-blue-700 dark:text-blue-300 fill-current dark:fill-current"
                 onClick={() => state.selectQuick("all")}
@@ -63,7 +62,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.star}
                 iconClass="size-4 text-amber-700 dark:text-amber-300 fill-current dark:fill-current"
                 onClick={() => state.selectQuick("favorites")}
@@ -80,7 +78,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.trash}
                 iconClass="size-4 text-rose-500 dark:text-rose-400 fill-current dark:fill-current"
                 onClick={() => state.selectQuick("trash")}
@@ -106,7 +103,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.personalVault}
                 iconClass="size-4 text-emerald-500 dark:text-emerald-400 fill-current dark:fill-current"
                 onClick={() => state.selectVault("personal")}
@@ -126,7 +122,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.workVault}
                 iconClass="size-4 text-indigo-500 dark:text-indigo-400 fill-current dark:fill-current"
                 onClick={() => state.selectVault("organization")}
@@ -155,7 +150,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.login}
                 iconClass="size-4 text-blue-700 dark:text-blue-300 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("login")}
@@ -172,7 +166,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.secureNote}
                 iconClass="size-4 text-amber-700 dark:text-amber-300 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("secureNote")}
@@ -189,7 +182,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.creditCard}
                 iconClass="size-4 text-emerald-700 dark:text-emerald-300 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("creditCard")}
@@ -206,7 +198,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.identity}
                 iconClass="size-4 text-purple-700 dark:text-purple-300 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("identity")}
@@ -223,7 +214,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.server}
                 iconClass="size-4 text-slate-600 dark:text-slate-400 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("server")}
@@ -240,7 +230,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
             <li>
               <ButtonIcon
                 variant="ghost"
-                size="none"
                 icon={vaultSvgIcons.sshKey}
                 iconClass="size-4 text-teal-700 dark:text-teal-300 fill-current dark:fill-current"
                 onClick={() => state.selectCategory("sshKey")}
@@ -269,7 +258,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
                   <li>
                     <ButtonIcon
                       variant="ghost"
-                      size="none"
                       icon={vaultSvgIcons.sharedVault}
                       iconClass="size-3.5 text-indigo-500 dark:text-indigo-400 fill-current dark:fill-current"
                       onClick={() => state.selectCollection(col.id)}
@@ -300,7 +288,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
                 {([folder, count]) => (
                   <Button
                     variant="ghost"
-                    size="none"
                     title={`${folder} (${count})`}
                     onClick={() => state.selectFolder(folder)}
                     class={`flex min-w-0 items-center justify-between gap-1 rounded-full px-2 py-0.5 font-medium text-sm transition-colors ${

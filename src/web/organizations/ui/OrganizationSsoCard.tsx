@@ -79,18 +79,14 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
               <Button
                 type="button"
                 variant={state.ssoType() === "oidc" ? "filled" : "outline"}
-                size="sm"
                 onClick={() => state.handleSsoTypeChange("oidc")}
-                class="text-sm"
               >
                 OpenID Connect (OIDC)
               </Button>
               <Button
                 type="button"
                 variant={state.ssoType() === "saml" ? "filled" : "outline"}
-                size="sm"
                 onClick={() => state.handleSsoTypeChange("saml")}
-                class="text-sm"
               >
                 SAML 2.0
               </Button>
@@ -215,7 +211,7 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
 
           {/* Save Button */}
           <div class="flex items-center justify-end">
-            <Button variant="filled" size="sm" class="h-8" type="submit" disabled={state.isSubmitting()}>
+            <Button variant="filled" type="submit" disabled={state.isSubmitting()}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               {state.isSubmitting() ? "Saving SSO Settings..." : "Save SSO Configuration"}
             </Button>

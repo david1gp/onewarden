@@ -23,12 +23,11 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
           <Show when={state.activeMobileTab() !== "nav"}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.arrowLeft}
               onClick={() => actions.setMobileTab(state.activeMobileTab() === "detail" ? "list" : "nav")}
               aria-label={state.activeMobileTab() === "detail" ? "Back to items" : "Back to vaults"}
-              class="h-7 gap-1 px-2 text-sm text-blue-600 dark:text-blue-400"
-              iconClass="size-3.5 mr-1 text-blue-600 dark:text-blue-400"
+              class="gap-1 text-blue-600 dark:text-blue-400"
+              iconClass="mr-1 text-blue-600 dark:text-blue-400"
             >
               <span>{state.activeMobileTab() === "detail" ? "Items" : "Vaults"}</span>
             </ButtonIcon>
@@ -41,7 +40,6 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
         <nav aria-label="Vault sections" class="inline-flex rounded-lg bg-slate-100 p-0.5 text-sm dark:bg-slate-800">
           <Button
             variant={state.activeMobileTab() === "nav" ? "filled" : "ghost"}
-            size="sm"
             onClick={() => actions.setMobileTab("nav")}
             class={`h-7 px-2.5 py-1 text-sm transition-colors ${
               state.activeMobileTab() === "nav"
@@ -53,7 +51,6 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
           </Button>
           <Button
             variant={state.activeMobileTab() === "list" ? "filled" : "ghost"}
-            size="sm"
             onClick={() => actions.setMobileTab("list")}
             class={`h-7 px-2.5 py-1 text-sm transition-colors ${
               state.activeMobileTab() === "list"
@@ -65,7 +62,6 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
           </Button>
           <Button
             variant={state.activeMobileTab() === "detail" ? "filled" : "ghost"}
-            size="sm"
             onClick={() => actions.setMobileTab("detail")}
             class={`h-7 px-2.5 py-1 text-sm transition-colors ${
               state.activeMobileTab() === "detail"

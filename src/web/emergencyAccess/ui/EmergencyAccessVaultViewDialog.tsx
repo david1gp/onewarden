@@ -40,7 +40,6 @@ export function EmergencyAccessVaultViewDialog(props: EmergencyAccessVaultViewDi
               <ButtonIconOnly
                 type="button"
                 variant="ghost"
-                size="none"
                 title="Close Emergency Vault View dialog"
                 aria-label="Close Emergency Vault View dialog"
                 icon={vaultSvgIcons.close}
@@ -108,7 +107,7 @@ export function EmergencyAccessVaultViewDialog(props: EmergencyAccessVaultViewDi
             </div>
 
             <div class="flex items-center justify-end border-t border-slate-200 pt-4 dark:border-slate-800">
-              <Button type="button" variant="outline" size="sm" class="h-8" onClick={state.handleClose}>
+              <Button type="button" variant="outline" onClick={state.handleClose}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Close
               </Button>

@@ -24,22 +24,14 @@ export function AdminConfigCard(props: AdminConfigCardProps): JSX.Element {
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            class="text-sm"
-            onClick={state.loadConfig}
-            disabled={state.isLoading()}
-          >
+          <Button type="button" variant="outline" onClick={state.loadConfig} disabled={state.isLoading()}>
             <Icon path={vaultSvgIcons.refresh} class="mr-1 size-3.5" />
             Reload
           </Button>
           <Button
             type="button"
             variant="outline"
-            size="sm"
-            class="text-sm text-red-600 dark:text-red-400"
+            class="text-red-600 dark:text-red-400"
             onClick={state.handleDeleteConfig}
             disabled={state.isDeleting()}
           >
@@ -63,13 +55,7 @@ export function AdminConfigCard(props: AdminConfigCardProps): JSX.Element {
         </div>
 
         <div class="flex items-center justify-end">
-          <Button
-            type="submit"
-            variant="filled"
-            size="sm"
-            class="text-sm"
-            disabled={state.isSaving() || state.isLoading()}
-          >
+          <Button type="submit" variant="filled" disabled={state.isSaving() || state.isLoading()}>
             {state.isSaving() ? "Saving Configuration..." : "Save Configuration"}
           </Button>
         </div>

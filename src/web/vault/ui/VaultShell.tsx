@@ -39,11 +39,10 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onOpenOrganizations}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.workVault}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onOpenOrganizations?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Organizations
             </ButtonIcon>
@@ -51,11 +50,10 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onOpenSends}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.send}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onOpenSends?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Send
             </ButtonIcon>
@@ -63,11 +61,10 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onOpenEmergencyAccess}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.lifebuoy}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onOpenEmergencyAccess?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Emergency
             </ButtonIcon>
@@ -75,11 +72,10 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onOpenSettings}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.server}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onOpenSettings?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Settings
             </ButtonIcon>
@@ -87,11 +83,10 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onLock}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.lock}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onLock?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Lock
             </ButtonIcon>
@@ -99,23 +94,21 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
           <Show when={actions.onLogout}>
             <ButtonIcon
               variant="ghost"
-              size="sm"
               icon={vaultSvgIcons.login}
-              iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+              iconClass="mr-1 text-slate-600 dark:text-slate-400"
               onClick={() => actions.onLogout?.()}
-              class="h-8 text-sm text-slate-600 dark:text-slate-300"
+              class="text-slate-600 dark:text-slate-300"
             >
               Log Out
             </ButtonIcon>
           </Show>
           <ButtonIcon
             variant="ghost"
-            size="sm"
             icon={vaultSvgIcons.clock}
-            iconClass="size-3.5 mr-1 text-slate-600 dark:text-slate-400"
+            iconClass="mr-1 text-slate-600 dark:text-slate-400"
             onClick={() => void actions.syncVault()}
             disabled={state.isLoading()}
-            class="h-8 text-sm text-slate-600 dark:text-slate-300"
+            class="text-slate-600 dark:text-slate-300"
           >
             {state.isLoading() ? "Syncing..." : "Sync"}
           </ButtonIcon>

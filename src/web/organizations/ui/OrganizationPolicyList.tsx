@@ -74,24 +74,14 @@ export function OrganizationPolicyList(props: OrganizationPolicyListProps): JSX.
                 <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                   <span class="font-mono text-sm text-slate-600">Type #{policy.type}</span>
                   <div class="flex items-center gap-2">
-                    <Button
-                      variant={isEnabled() ? "outline" : "subtle"}
-                      size="sm"
-                      onClick={() => state.handleToggle(policy)}
-                      class="h-8 px-2.5 text-sm"
-                    >
+                    <Button variant={isEnabled() ? "outline" : "subtle"} onClick={() => state.handleToggle(policy)}>
                       <Icon
                         path={isEnabled() ? vaultSvgIcons.shieldAlert : vaultSvgIcons.shieldCheck}
                         class="mr-1.5 size-3.5"
                       />
                       {isEnabled() ? "Disable" : "Enable"}
                     </Button>
-                    <Button
-                      variant="filled"
-                      size="sm"
-                      onClick={() => state.handleEdit(policy)}
-                      class="h-8 px-2.5 text-sm"
-                    >
+                    <Button variant="filled" onClick={() => state.handleEdit(policy)}>
                       <Icon path={vaultSvgIcons.cog} class="mr-1.5 size-3.5" />
                       Configure
                     </Button>

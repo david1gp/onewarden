@@ -55,8 +55,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
-                  class="h-9 shrink-0 text-sm text-amber-800 dark:text-amber-300"
+                  class="shrink-0 text-amber-800 dark:text-amber-300"
                   onClick={state.handleSendVerificationEmail}
                   disabled={state.isSendingVerification()}
                 >
@@ -101,7 +100,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
           </div>
 
           <div class="pt-2">
-            <Button type="submit" variant="filled" size="sm" class="h-9 text-sm" disabled={state.isSaving()}>
+            <Button type="submit" variant="filled" disabled={state.isSaving()}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />
               {state.isSaving() ? "Saving..." : "Save Profile"}
             </Button>
@@ -123,7 +122,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
               </p>
             </div>
           </div>
-          <Button type="button" variant="outline" size="sm" class="h-8 text-sm" onClick={state.openApiKeyDialog}>
+          <Button type="button" variant="outline" onClick={state.openApiKeyDialog}>
             <Icon path={vaultSvgIcons.key} class="mr-1.5 size-3.5" />
             View API Key
           </Button>
@@ -133,13 +132,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
           <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
             <div class="mb-3 flex items-center justify-between">
               <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">Account API Credentials</h3>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                class="h-8 px-2 text-sm"
-                onClick={state.closeApiKeyDialog}
-              >
+              <Button type="button" variant="ghost" onClick={state.closeApiKeyDialog}>
                 <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />
                 Close
               </Button>
@@ -174,8 +167,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
                     <Button
                       type="button"
                       variant="filled"
-                      size="sm"
-                      class="h-9 shrink-0 text-sm"
+                      class="shrink-0"
                       onClick={() => state.handleFetchApiKey(false)}
                       disabled={state.isApiKeyLoading()}
                     >
@@ -204,8 +196,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
                     <Button
                       type="button"
                       variant="outline"
-                      size="sm"
-                      class="h-8 text-sm text-amber-800 dark:text-amber-300"
+                      class="text-amber-800 dark:text-amber-300"
                       onClick={() => state.handleFetchApiKey(true)}
                       disabled={state.isApiKeyLoading()}
                     >

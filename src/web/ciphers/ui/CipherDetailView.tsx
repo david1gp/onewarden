@@ -86,13 +86,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </div>
                 <div class="flex items-center gap-2">
                   <Show when={item().permissions?.restore !== false}>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      class="h-8 text-sm"
-                      onClick={state.handleRestore}
-                      disabled={state.isActionLoading()}
-                    >
+                    <Button variant="outline" onClick={state.handleRestore} disabled={state.isActionLoading()}>
                       <Icon path={vaultSvgIcons.restore} class="mr-1.5 size-3.5" />
                       Restore Cipher
                     </Button>
@@ -100,8 +94,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                   <Show when={item().permissions?.delete !== false}>
                     <Button
                       variant="filledRed"
-                      size="sm"
-                      class="h-8 text-sm font-semibold"
+                      class="font-semibold"
                       onClick={() => state.openDeleteDialog(true)}
                       disabled={state.isActionLoading()}
                     >
@@ -163,7 +156,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               {/* Action Toolbar */}
               <div class="mt-3 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
                 <Show when={!state.isDeleted() && item().edit !== false && item().permissions?.delete !== false}>
-                  <Button variant="contrast" size="sm" class="h-8 w-full text-sm" onClick={() => state.editItem()}>
+                  <Button variant="contrast" class="w-full" onClick={() => state.editItem()}>
                     <Icon path={mdiSquareEditOutline} class="mr-1.5 size-3.5" />
                     Edit
                   </Button>
@@ -172,10 +165,9 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 <Show when={item().edit !== false}>
                   <ButtonIcon
                     variant="outline"
-                    size="sm"
-                    class="h-8 w-full text-sm"
+                    class="w-full"
                     icon={item().favorite ? mdiStar : mdiStarOutline}
-                    iconClass={`size-4 fill-current dark:fill-current ${
+                    iconClass={`fill-current dark:fill-current ${
                       item().favorite ? "text-amber-700 dark:text-amber-300" : "text-slate-600 dark:text-slate-400"
                     }`}
                     onClick={() => state.toggleFavorite()}
@@ -189,8 +181,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                   <Show when={state.fillAvailable() && [1, 3, 4].includes(item().type)}>
                     <Button
                       variant="filledBlue"
-                      size="sm"
-                      class="h-8 w-full text-sm"
+                      class="w-full"
                       onClick={state.handleFill}
                       aria-label={`Fill ${item().name}`}
                     >
@@ -200,8 +191,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                   </Show>
                   <Button
                     variant="ghost"
-                    size="sm"
-                    class="h-8 w-full text-sm"
+                    class="w-full"
                     onClick={state.openShareDialog}
                     title={item().organizationId ? "Manage Collections" : "Share to Organization"}
                   >
@@ -211,8 +201,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
 
                   <Button
                     variant="ghost"
-                    size="sm"
-                    class="h-8 w-full text-sm"
+                    class="w-full"
                     onClick={() => state.handleClone()}
                     disabled={state.isActionLoading()}
                     title="Clone cipher item"
@@ -223,8 +212,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
 
                   <Button
                     variant="ghost"
-                    size="sm"
-                    class="h-8 w-full text-sm"
+                    class="w-full"
                     onClick={() => state.handleToggleArchive()}
                     disabled={state.isActionLoading()}
                     title={state.isArchived() ? "Unarchive cipher" : "Archive cipher"}
@@ -235,8 +223,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
 
                   <Button
                     variant="ghost"
-                    size="sm"
-                    class="h-8 w-full text-sm text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                    class="w-full text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950/50"
                     onClick={() => state.openDeleteDialog(false)}
                     title="Move cipher to trash"
                   >
@@ -285,9 +272,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             ariaLabel="Copy username"
                             copiedAriaLabel="Copied username"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 shrink-0 text-sm"
-                            iconClass={`size-3.5 fill-current dark:fill-current ${
+                            class="shrink-0"
+                            iconClass={`fill-current dark:fill-current ${
                               state.copiedField() === "username"
                                 ? "text-emerald-700 dark:text-emerald-300"
                                 : "text-slate-600 dark:text-slate-400"
@@ -321,10 +307,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                           <Show when={state.canViewPassword()}>
                             <ButtonIcon
                               variant="ghost"
-                              size="sm"
-                              class="h-8 text-sm"
                               icon={state.isPasswordRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                              iconClass="size-3.5 fill-current dark:fill-current text-slate-600 dark:text-slate-400"
+                              iconClass="fill-current dark:fill-current text-slate-600 dark:text-slate-400"
                               onClick={() => state.togglePasswordReveal()}
                               aria-label={state.isPasswordRevealed() ? "Hide password" : "Show password"}
                             >
@@ -337,9 +321,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                               ariaLabel="Copy password"
                               copiedAriaLabel="Copied password"
                               variant="subtle"
-                              size="sm"
-                              class="h-8 text-sm"
-                              iconClass={`size-3.5 fill-current dark:fill-current ${
+                              iconClass={`fill-current dark:fill-current ${
                                 state.copiedField() === "password"
                                   ? "text-emerald-700 dark:text-emerald-300"
                                   : "text-slate-600 dark:text-slate-400"
@@ -378,9 +360,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             ariaLabel="Copy OTP"
                             copiedAriaLabel="Copied OTP"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 shrink-0 text-sm"
-                            iconClass={`size-3.5 fill-current dark:fill-current ${
+                            class="shrink-0"
+                            iconClass={`fill-current dark:fill-current ${
                               state.copiedField() === "totp"
                                 ? "text-emerald-700 dark:text-emerald-300"
                                 : "text-slate-600 dark:text-slate-400"
@@ -411,10 +392,9 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                         </div>
                         <ButtonIcon
                           variant="subtle"
-                          size="sm"
-                          class="h-8 shrink-0 text-sm"
+                          class="shrink-0"
                           icon={state.copiedField() === "uri" ? vaultSvgIcons.check : vaultSvgIcons.copy}
-                          iconClass={`size-3.5 fill-current dark:fill-current ${
+                          iconClass={`fill-current dark:fill-current ${
                             state.copiedField() === "uri"
                               ? "text-emerald-700 dark:text-emerald-300"
                               : "text-slate-600 dark:text-slate-400"
@@ -467,9 +447,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                           copiedLabel="Copied"
                           ariaLabel="Copy Cardholder Name"
                           variant="subtle"
-                          size="sm"
-                          class="h-8 shrink-0 text-sm"
-                          iconClass="size-3.5"
+                          class="shrink-0"
                           onCopy={() => state.copyToClipboard("cardholder", item().card?.cardholderName ?? "")}
                         />
                       }
@@ -492,10 +470,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                         <>
                           <ButtonIcon
                             variant="ghost"
-                            size="sm"
-                            class="h-8 text-sm"
                             icon={state.isCardNumberRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                            iconClass="size-3.5 text-slate-600 dark:text-slate-400"
+                            iconClass="text-slate-600 dark:text-slate-400"
                             onClick={() => state.toggleCardNumberReveal()}
                             aria-label={state.isCardNumberRevealed() ? "Hide card number" : "Show card number"}
                           >
@@ -507,9 +483,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy Card Number"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 text-sm"
-                            iconClass="size-3.5"
                             onCopy={() =>
                               state.copyToClipboard("cardNumber", item().card?.number?.replace(/\s+/g, "") ?? "")
                             }
@@ -547,10 +520,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                           <>
                             <ButtonIcon
                               variant="ghost"
-                              size="sm"
-                              class="h-8 text-sm"
                               icon={state.isCvvRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                              iconClass="size-3.5 text-slate-600 dark:text-slate-400"
+                              iconClass="text-slate-600 dark:text-slate-400"
                               onClick={() => state.toggleCvvReveal()}
                               aria-label={state.isCvvRevealed() ? "Hide CVV" : "Show CVV"}
                             >
@@ -562,9 +533,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                               copiedLabel="Copied"
                               ariaLabel="Copy CVV"
                               variant="subtle"
-                              size="sm"
-                              class="h-8 text-sm"
-                              iconClass="size-3.5"
                               onCopy={() => state.copyToClipboard("cvv", item().card?.code ?? "")}
                             />
                           </>
@@ -598,9 +566,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                           copiedLabel="Copied"
                           ariaLabel="Copy Full Name"
                           variant="subtle"
-                          size="sm"
-                          class="h-8 shrink-0 text-sm"
-                          iconClass="size-3.5"
+                          class="shrink-0"
                           onCopy={() => state.copyToClipboard("fullname", state.formattedIdentityFullName())}
                         />
                       }
@@ -630,9 +596,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                           copiedLabel="Copied"
                           ariaLabel="Copy Identity Username"
                           variant="subtle"
-                          size="sm"
-                          class="h-8 shrink-0 text-sm"
-                          iconClass="size-3.5"
+                          class="shrink-0"
                           onCopy={() => state.copyToClipboard("identity-username", item().identity?.username ?? "")}
                         />
                       }
@@ -657,9 +621,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy Email"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 shrink-0 text-sm"
-                            iconClass="size-3.5"
+                            class="shrink-0"
                             onCopy={() => state.copyToClipboard("email", item().identity?.email ?? "")}
                           />
                         }
@@ -683,9 +645,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy Phone"
                             variant="subtle"
-                            size="sm"
-                            class="shrink-0 text-sm"
-                            iconClass="size-3.5"
+                            class="shrink-0"
                             onCopy={() => state.copyToClipboard("phone", item().identity?.phone ?? "")}
                           />
                         }
@@ -706,10 +666,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                       </div>
                       <ButtonIcon
                         variant="subtle"
-                        size="sm"
-                        class="shrink-0 text-sm"
+                        class="shrink-0"
                         icon={state.copiedField() === "address" ? vaultSvgIcons.check : vaultSvgIcons.copy}
-                        iconClass="size-3.5"
                         onClick={() => state.copyToClipboard("address", state.formattedIdentityAddress())}
                         aria-label="Copy Address"
                       >
@@ -738,10 +696,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             <>
                               <ButtonIcon
                                 variant="ghost"
-                                size="sm"
-                                class="h-8 text-sm"
                                 icon={state.isSsnRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                                iconClass="size-3.5 text-slate-600 dark:text-slate-400"
+                                iconClass="text-slate-600 dark:text-slate-400"
                                 onClick={() => state.toggleSsnReveal()}
                                 aria-label={state.isSsnRevealed() ? "Hide SSN" : "Show SSN"}
                               >
@@ -753,9 +709,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                                 copiedLabel="Copied"
                                 ariaLabel="Copy SSN"
                                 variant="subtle"
-                                size="sm"
-                                class="h-8 text-sm"
-                                iconClass="size-3.5"
                                 onCopy={() => state.copyToClipboard("ssn", item().identity?.ssn ?? "")}
                               />
                             </>
@@ -778,10 +731,8 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             <>
                               <ButtonIcon
                                 variant="ghost"
-                                size="sm"
-                                class="h-8 text-sm"
                                 icon={state.isPassportRevealed() ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                                iconClass="size-3.5 text-slate-600 dark:text-slate-400"
+                                iconClass="text-slate-600 dark:text-slate-400"
                                 onClick={() => state.togglePassportReveal()}
                                 aria-label={state.isPassportRevealed() ? "Hide Passport" : "Show Passport"}
                               >
@@ -793,9 +744,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                                 copiedLabel="Copied"
                                 ariaLabel="Copy Passport"
                                 variant="subtle"
-                                size="sm"
-                                class="h-8 text-sm"
-                                iconClass="size-3.5"
                                 onCopy={() => state.copyToClipboard("passport", item().identity?.passportNumber ?? "")}
                               />
                             </>
@@ -820,9 +768,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                               copiedLabel="Copied"
                               ariaLabel="Copy License"
                               variant="subtle"
-                              size="sm"
-                              class="h-8 text-sm"
-                              iconClass="size-3.5"
                               onCopy={() => state.copyToClipboard("license", item().identity?.licenseNumber ?? "")}
                             />
                           }
@@ -855,9 +800,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy fingerprint"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 shrink-0 text-sm"
-                            iconClass="size-3.5"
+                            class="shrink-0"
                             onCopy={() => state.copyToClipboard("ssh-fingerprint", value())}
                           />
                         }
@@ -882,9 +825,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy public key"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 shrink-0 text-sm"
-                            iconClass="size-3.5"
+                            class="shrink-0"
                             onCopy={() => state.copyToClipboard("ssh-public-key", value())}
                           />
                         }
@@ -905,8 +846,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                         <div class="flex shrink-0 gap-1">
                           <ButtonIcon
                             variant="ghost"
-                            size="sm"
-                            class="h-8 text-sm"
                             disabled={!state.canViewPassword()}
                             aria-label={state.isSshPrivateKeyRevealed() ? "Hide private key" : "Reveal private key"}
                             onClick={state.toggleSshPrivateKeyReveal}
@@ -919,9 +858,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                             copiedLabel="Copied"
                             ariaLabel="Copy private key"
                             variant="subtle"
-                            size="sm"
-                            class="h-8 text-sm"
-                            iconClass="size-3.5"
                             onCopy={() => state.copyToClipboard("ssh-private-key", item().sshKey?.privateKey ?? "")}
                           />
                         </div>
@@ -949,9 +885,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                       copiedLabel="Copied"
                       ariaLabel="Copy Notes"
                       variant="subtle"
-                      size="sm"
-                      class="h-8 text-sm"
-                      iconClass="size-3.5"
                       onCopy={() => state.copyToClipboard("notes", item().notes ?? "")}
                     />
                   </div>

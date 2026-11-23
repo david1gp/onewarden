@@ -23,14 +23,7 @@ export function AdminBackupCard(props: AdminBackupCardProps): JSX.Element {
             </p>
           </div>
         </div>
-        <Button
-          type="button"
-          variant="filled"
-          size="sm"
-          class="text-sm"
-          onClick={state.handleCreateBackup}
-          disabled={state.isBackingUp()}
-        >
+        <Button type="button" variant="filled" onClick={state.handleCreateBackup} disabled={state.isBackingUp()}>
           <Icon path={vaultSvgIcons.download} class="mr-1 size-3.5" />
           {state.isBackingUp() ? "Backing up..." : "Backup Database"}
         </Button>

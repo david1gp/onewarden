@@ -35,10 +35,8 @@ export function CipherPasswordHistoryList(props: CipherPasswordHistoryListStateP
                 <div class="flex shrink-0 items-center gap-1.5">
                   <ButtonIcon
                     variant="ghost"
-                    size="sm"
-                    class="h-8 text-sm"
                     icon={state.isRevealed(index()) ? vaultSvgIcons.eyeOff : vaultSvgIcons.eye}
-                    iconClass="size-3.5 text-slate-600 dark:text-slate-400"
+                    iconClass="text-slate-600 dark:text-slate-400"
                     onClick={() => state.toggleReveal(index())}
                     aria-label={state.isRevealed(index()) ? "Hide password" : "Show password"}
                   >
@@ -46,10 +44,8 @@ export function CipherPasswordHistoryList(props: CipherPasswordHistoryListStateP
                   </ButtonIcon>
                   <ButtonIcon
                     variant="subtle"
-                    size="sm"
-                    class="h-8 text-sm"
                     icon={state.isCopied(index()) ? vaultSvgIcons.check : vaultSvgIcons.copy}
-                    iconClass={`size-3.5 ${state.isCopied(index()) ? "text-emerald-700 dark:text-emerald-300" : "text-slate-600 dark:text-slate-400"}`}
+                    iconClass={`${state.isCopied(index()) ? "text-emerald-700 dark:text-emerald-300" : "text-slate-600 dark:text-slate-400"}`}
                     onClick={() => state.copyPassword(index(), entry.password)}
                     aria-label={state.isCopied(index()) ? "Copied past password" : "Copy past password"}
                   >
