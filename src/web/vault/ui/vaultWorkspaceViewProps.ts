@@ -7,6 +7,7 @@ import type { VaultItemCategory } from "../model/vaultItemCategorySchema.js"
 import type { VaultItem } from "../../demo/vaultItemSchema.js"
 
 export interface VaultWorkspaceViewProps {
+  readonly idPrefix?: string
   readonly state: {
     readonly navigationItems: () => readonly VaultItem[]
     readonly folders: () => readonly VaultFolder[]

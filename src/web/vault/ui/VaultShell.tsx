@@ -14,7 +14,7 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
     <div class="flex h-dvh w-full flex-col overflow-hidden bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
       {/* Accessibility Skip Link */}
       <a
-        href="#main-content"
+        href={`#${props.idPrefix ?? ""}main-content`}
         class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-white focus:shadow-md"
       >
         Skip to main content
@@ -123,12 +123,12 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
       </header>
 
       {/* Main Vault Workspace Area */}
-      <main id="main-content" class="flex flex-1 min-h-0 overflow-hidden">
+      <main id={`${props.idPrefix ?? ""}main-content`} class="flex flex-1 min-h-0 overflow-hidden">
         <Show
           when={state.items().length > 0 || state.isLoading()}
           fallback={<VaultEmptyState onAction={() => void actions.syncVault()} actionLabel="Sync Now" />}
         >
-          <VaultWorkspace {...props.workspace} />
+          <VaultWorkspace {...props.workspace} idPrefix={props.idPrefix} />
         </Show>
       </main>
     </div>

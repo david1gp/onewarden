@@ -66,11 +66,11 @@ export function VaultEntryList(props: VaultEntryListStateProps): JSX.Element {
         </div>
 
         <div class="mt-2.5">
-          <label for="vault-sort-select" class="sr-only">
+          <label for={`${props.idPrefix ?? ""}vault-sort-select`} class="sr-only">
             Sort vault items
           </label>
           <SelectSingleNative
-            id="vault-sort-select"
+            id={`${props.idPrefix ?? ""}vault-sort-select`}
             valueSignal={state.sortSignal}
             getOptions={state.sortOptions}
             valueText={state.sortOptionLabel}

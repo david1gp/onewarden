@@ -57,9 +57,10 @@ test.describe("task 34 vault shell and navigation UI", () => {
   test("supports search input, keyboard workflow, and item selection", async ({ page }) => {
     await page.goto("/demo/all")
 
-    // Press '/' to focus search input
-    await page.keyboard.press("/")
+    // Wait for the lazy vault route to render before sending a global shortcut.
     const searchInput = page.getByRole("searchbox")
+    await expect(searchInput).toBeVisible()
+    await page.keyboard.press("/")
     await expect(searchInput).toBeFocused()
 
     // Type query
@@ -197,9 +198,7 @@ test.describe("task 34 vault shell and navigation UI", () => {
     for (const columnId of ["vault-navigation-column", "vault-items-column", "vault-detail-column"]) {
       const scrollOwner = page.locator(`#${columnId} .overflow-y-auto`)
       await expect(scrollOwner).toHaveCount(1)
-      await expect
-        .poll(() => scrollOwner.evaluate((element) => element.scrollHeight > element.clientHeight))
-        .toBe(true)
+      await expect.poll(() => scrollOwner.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true)
 
       await scrollOwner.hover()
       await page.mouse.wheel(0, 500)

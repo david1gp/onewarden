@@ -10,6 +10,7 @@ import { vaultCategoryTitleResolve } from "./vaultCategoryTitleResolve.js"
 import type { VaultItem } from "./vaultItemSchema.js"
 
 export interface VaultEntryListStateProps {
+  idPrefix?: string
   items: () => readonly VaultItem[]
   selectedItemId: () => string | null
   searchQuery: () => string

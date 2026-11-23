@@ -4,6 +4,7 @@ import type { VaultItem } from "../model/vaultItemSchema.js"
 import type { VaultWorkspaceViewProps } from "./vaultWorkspaceViewProps.js"
 
 export interface VaultShellViewProps {
+  readonly idPrefix?: string
   readonly workspace: VaultWorkspaceViewProps
   readonly state: {
     readonly items: () => readonly VaultItem[]

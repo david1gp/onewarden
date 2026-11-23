@@ -80,7 +80,7 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
 
       <div class="flex min-h-0 flex-1 overflow-hidden">
         <div
-          id="vault-navigation-column"
+          id={`${props.idPrefix ?? ""}vault-navigation-column`}
           class={`h-full min-h-0 min-w-0 shrink-0 border-r border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 lg:flex lg:w-64 xl:w-72 ${
             state.activeMobileTab() === "nav" ? "flex w-full" : "hidden"
           }`}
@@ -101,12 +101,13 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
         </div>
 
         <div
-          id="vault-items-column"
+          id={`${props.idPrefix ?? ""}vault-items-column`}
           class={`h-full min-h-0 min-w-0 shrink-0 border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:flex lg:w-80 xl:w-96 ${
             state.activeMobileTab() === "list" ? "flex w-full" : "hidden"
           }`}
         >
           <VaultEntryList
+            idPrefix={props.idPrefix}
             items={state.filteredItems}
             collections={state.collections}
             selectedItemId={state.selectedItemId}
@@ -125,7 +126,7 @@ export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
         </div>
 
         <div
-          id="vault-detail-column"
+          id={`${props.idPrefix ?? ""}vault-detail-column`}
           class={`h-full min-h-0 flex-1 min-w-0 bg-white dark:bg-slate-900 lg:flex ${
             state.activeMobileTab() === "detail" ? "flex w-full" : "hidden"
           }`}

@@ -355,6 +355,7 @@ export function ExtensionFullWindowView(p: ExtensionFullWindowViewProps): JSX.El
 
         <Show when={state.isReady()}>
           <VaultShell
+            idPrefix={p.idPrefix}
             workspace={state.sharedVaultState.workspace}
             state={{
               items: state.sharedVaultState.items,
