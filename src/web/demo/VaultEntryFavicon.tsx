@@ -31,8 +31,8 @@ export function VaultEntryFavicon(props: VaultEntryFaviconStateProps): JSX.Eleme
             loading="lazy"
             decoding="async"
             draggable="false"
-            onLoad={() => state.markLoaded(image)}
-            onError={() => state.markFailed(image)}
+            onLoad={() => queueMicrotask(() => state.markLoaded(image))}
+            onError={() => queueMicrotask(() => state.markFailed(image))}
           />
         )}
       </Show>

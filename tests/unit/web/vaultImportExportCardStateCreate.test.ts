@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { createRoot } from "solid-js"
+import { createRoot, flush } from "solid-js"
 import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"
 import type { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
 import type { organizationApiClientCreate } from "../../../src/web/organizations/api/organizationApiClientCreate.js"
@@ -18,15 +18,18 @@ const organizationApiClientStubCreate = (errorMessage: string) =>
 
 test("organization loading failures only show in the active sub tab", async () => {
   const notified: string[] = []
-  await createRoot(async (dispose) => {
-    const state = vaultImportExportCardStateCreate({
+  const { state, dispose } = createRoot((dispose) => ({
+    dispose,
+    state: vaultImportExportCardStateCreate({
       organizationApiClient: organizationApiClientStubCreate("Organizations unavailable."),
       onNotifyError: (message) => notified.push(message),
       session: sessionStubCreate(),
-    })
-
+    }),
+  }))
+  try {
     state.setImportScope("organization")
     await state.organizationsLoad()
+    flush()
 
     expect(state.importValidationMessage()).toBe("Organizations unavailable.")
     expect(state.exportValidationMessage()).toBeNull()
@@ -34,11 +37,12 @@ test("organization loading failures only show in the active sub tab", async () =
     state.setSubTab("export")
     state.setExportScope("organization")
     await state.organizationsLoad()
+    flush()
 
     expect(state.exportValidationMessage()).toBe("Organizations unavailable.")
     expect(state.importValidationMessage()).toBeNull()
     expect(notified).toEqual(["Organizations unavailable.", "Organizations unavailable."])
-
+  } finally {
     dispose()
-  })
+  }
 })

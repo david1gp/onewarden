@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { fireEvent, render } from "@solidjs/testing-library"
+import { fireEvent, render, waitFor } from "@solidjs/testing-library"
 import type { BitwardenPasswordTokenResponse } from "../../../src/shared/api/bitwardenPasswordTokenResponseSchema.js"
 import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 import { base64Encode } from "../../../src/shared/crypto/base64Encode.js"
@@ -707,10 +707,10 @@ describe("AuthSsoConnectorView", () => {
       />
     ))
 
-    await new Promise((r) => setTimeout(r, 25))
-
-    expect(navigatedToUnlock).toBe(true)
-    expect(session.isLocked()).toBe(true)
+    await waitFor(() => {
+      expect(navigatedToUnlock).toBe(true)
+      expect(session.isLocked()).toBe(true)
+    })
     expect(session.session()?.email).toBe("user@example.com")
     expect(transactionStorage.load(nowMs + 2000).data).toBeNull()
 
