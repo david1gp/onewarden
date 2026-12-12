@@ -93,7 +93,7 @@
     "@biomejs/biome": "^2.6.4",
     "@crxjs/vite-plugin": "2.7.1",
     "@happy-dom/global-registrator": "20.11.12",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@solidjs/babel-plugin": "^2.0.0",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",
