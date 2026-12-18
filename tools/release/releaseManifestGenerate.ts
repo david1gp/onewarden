@@ -6,6 +6,7 @@ import { type ReleaseManifest } from "../../src/server/release/releaseManifestSc
 import { sha256Hex } from "../../src/shared/crypto/sha256Hex.js"
 import { resultCreate } from "../../src/shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../src/shared/result/resultErrorCreate.js"
+import { releaseGitDirtyFilesRead } from "./releaseGitDirtyFilesRead.js"
 import { releaseMigrationsValidate } from "./releaseMigrationsValidate.js"
 
 type ReleaseManifestGenerateOptions = {
@@ -82,7 +83,7 @@ function releaseGitMetadataRead(gitDirectory: string, allowDirtyWorktree: boolea
   const tagResult = releaseGitCommandRead(gitDirectory, ["describe", "--tags", "--exact-match", "HEAD"])
   const tag = tagResult.success && tagResult.data.length > 0 ? tagResult.data : null
   if (!allowDirtyWorktree) {
-    const statusResult = releaseGitCommandRead(gitDirectory, ["status", "--porcelain=v1", "--untracked-files=all"])
+    const statusResult = releaseGitDirtyFilesRead(gitDirectory)
     if (!statusResult.success) return resultErrorCreate(op, "Git status could not be read.")
     if (statusResult.data.length > 0) return resultErrorCreate(op, "A release package requires a clean Git tree.")
   }

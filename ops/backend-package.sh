@@ -10,6 +10,18 @@ fail() {
   exit 1
 }
 
+# Uncommitted changes relevant to deploy; prodctl dirty ignores docs/, changelogs/, top-level *.md, agent dirs.
+# Falls back to the strict raw check when prodctl is missing or too old.
+deploy_dirty_files() {
+  local dir="$1" out rc
+  if command -v "${PRODCTL_BIN:-prodctl}" >/dev/null 2>&1; then
+    out="$("${PRODCTL_BIN:-prodctl}" dirty "$dir" 2>/dev/null)" && rc=0 || rc=$?
+    if [[ $rc -eq 0 ]]; then return 0; fi
+    if [[ $rc -eq 1 && -n "$out" ]]; then printf '%s\n' "$out"; return 0; fi
+  fi
+  git -C "$dir" status --porcelain=v1 --untracked-files=all
+}
+
 command -v bun >/dev/null 2>&1 || fail 'bun is required'
 command -v cp >/dev/null 2>&1 || fail 'cp is required'
 command -v mkdir >/dev/null 2>&1 || fail 'mkdir is required'
@@ -33,9 +45,7 @@ else
     allow_dirty_for_tests=true
   fi
   if [[ "$allow_dirty_for_tests" != true ]]; then
-    git -C "$source_dir" diff --quiet --exit-code || fail 'backend package requires a clean Git tree'
-    [[ -z "$(git -C "$source_dir" status --porcelain=v1 --untracked-files=all)" ]] ||
-      fail 'backend package requires a clean Git tree'
+    [[ -z "$(deploy_dirty_files "$source_dir")" ]] || fail 'backend package requires a clean Git tree'
   fi
 fi
 

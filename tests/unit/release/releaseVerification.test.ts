@@ -148,6 +148,18 @@ test("release manifest generation refuses a dirty Git fixture", async () => {
   expect(result).toMatchObject({ success: false, errorMessage: "A release package requires a clean Git tree." })
 })
 
+test.skipIf(Bun.which("prodctl") === null)("release manifest generation ignores docs-only Git changes", async () => {
+  const root = testDirectoryCreate()
+  const gitDirectory = gitFixtureCreate(root)
+  const packageDirectory = releasePackageFixtureCreate(root)
+  mkdirSync(join(gitDirectory, "docs"), { recursive: true })
+  writeFileSync(join(gitDirectory, "docs", "notes.md"), "docs only")
+  writeFileSync(join(gitDirectory, "README.md"), "readme only")
+
+  const result = await releaseManifestGenerate(packageDirectory, { gitDirectory })
+  expect(result.success).toBe(true)
+})
+
 test("required deployment command validation is injectable and fails closed", () => {
   const missingResult = releaseRequiredCommandsValidate({ commandExists: (command) => command !== "rsync" })
   expect(missingResult).toMatchObject({
