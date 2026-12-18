@@ -1,8 +1,17 @@
 import { defineManifest } from "@crxjs/vite-plugin"
 import { extensionEnvironmentDefaultSource } from "./api/extensionEnvironmentDefaultSource.js"
 
+/** Every source file referenced by the manifest; listed explicitly so crxjs checks each entry. */
+type ExtensionManifestSourceFile =
+  | "background/extensionBackgroundStart.ts"
+  | "popup/index.html"
+  | "autofill/extensionCredentialNetworkBridgeEntry.ts"
+  | "autofill/extensionAutofillContentStart.ts"
+  | "webauthn/extensionWebAuthnPageBridge.ts"
+  | "webauthn/extensionWebAuthnContentBridge.ts"
+
 /** Chrome MV3 manifest for the OneWarden browser extension build. */
-export const extensionManifest = defineManifest({
+export const extensionManifest = defineManifest<ExtensionManifestSourceFile>({
   manifest_version: 3,
   name: "OneWarden",
   version: "0.0.0",
