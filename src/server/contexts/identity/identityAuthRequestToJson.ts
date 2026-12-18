@@ -1,5 +1,5 @@
-import { identityDeviceTypeName } from "./identityDeviceTypeName.js"
 import type { IdentityAuthRequest } from "./identityAuthRequest.js"
+import { identityDeviceTypeName } from "./identityDeviceTypeName.js"
 
 export function identityAuthRequestToJson(request: IdentityAuthRequest, origin: string) {
   return {

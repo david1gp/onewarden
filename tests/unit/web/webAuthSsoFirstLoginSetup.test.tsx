@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import type { BitwardenPasswordTokenResponse } from "../../../src/shared/api/bitwardenPasswordTokenResponseSchema.js"
 import { base64UrlEncode } from "../../../src/shared/crypto/base64UrlEncode.js"
 import { webAuthApiClientCreate } from "../../../src/web/auth/model/webAuthApiClientCreate.js"

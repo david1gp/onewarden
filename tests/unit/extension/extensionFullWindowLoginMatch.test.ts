@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
 import type { ExtensionLogin } from "../../../src/extension/ExtensionLogin.js"
+import { extensionLoginSearchMatch } from "../../../src/extension/extensionLoginSearchMatch.js"
 import { extensionFullWindowLoginSearchMatch } from "../../../src/extension/fullwindow/extensionFullWindowLoginSearchMatch.js"
 import { extensionFullWindowLoginUriMatch } from "../../../src/extension/fullwindow/extensionFullWindowLoginUriMatch.js"
-import { extensionLoginSearchMatch } from "../../../src/extension/extensionLoginSearchMatch.js"
 
 const login: ExtensionLogin = {
   id: "login-1",

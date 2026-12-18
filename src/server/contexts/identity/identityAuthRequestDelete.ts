@@ -1,10 +1,10 @@
+import { eq } from "drizzle-orm"
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { authRequests } from "../../database/schema/authRequests.js"
 import type { IdentityAuthRequest } from "./identityAuthRequest.js"
-import { eq } from "drizzle-orm"
 
 export function identityAuthRequestDelete(
   database: DatabaseConnection,

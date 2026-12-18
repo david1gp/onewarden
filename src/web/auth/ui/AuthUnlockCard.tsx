@@ -1,5 +1,5 @@
+import { Dynamic, type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { Dynamic } from "@solidjs/web"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
@@ -10,7 +10,6 @@ import { classMerge } from "#ui/utils/classMerge.js"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { AuthErrorFeedback } from "./AuthErrorFeedback.jsx"
 import { type AuthUnlockCardProps, authUnlockCardStateCreate } from "./authUnlockCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthUnlockCard(props: AuthUnlockCardProps): JSX.Element {
   const state = authUnlockCardStateCreate(props)

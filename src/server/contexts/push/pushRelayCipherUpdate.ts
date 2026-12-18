@@ -1,7 +1,7 @@
 import type { DatabaseConnection } from "../../database/database.js"
-import type { IdentityDevice } from "../identity/identityDevice.js"
 import type { Cipher } from "../ciphers/cipher.js"
 import type { cipherUpdateType } from "../ciphers/cipherUpdateType.js"
+import type { IdentityDevice } from "../identity/identityDevice.js"
 import { identityDeviceFindByUser } from "../identity/identityDeviceFindByUser.js"
 import type { PushRelayAdapter } from "./pushRelayAdapter.js"
 

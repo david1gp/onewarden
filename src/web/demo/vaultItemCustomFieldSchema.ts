@@ -1,4 +1,4 @@
 export {
-  vaultItemCustomFieldSchema,
   type VaultItemCustomField,
+  vaultItemCustomFieldSchema,
 } from "../vault/model/vaultItemCustomFieldSchema.js"

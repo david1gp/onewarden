@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { bitwardenCipherStringEncrypt } from "../../../src/shared/crypto/bitwardenCipherStringEncrypt.js"
 import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"

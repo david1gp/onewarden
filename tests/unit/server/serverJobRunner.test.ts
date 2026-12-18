@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
-import { resultCreate } from "../../../src/shared/result/resultCreate.js"
-import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"
 import { serverJobRunnerCreate } from "../../../src/server/jobs/serverJobRunner.js"
 import type { ServerJobTimers } from "../../../src/server/jobs/serverJobTimers.js"
+import { resultCreate } from "../../../src/shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"
 
 type FakeTimer = {
   callback: () => void

@@ -1,4 +1,5 @@
 import Popover, { type TriggerProps } from "@corvu-next/popover"
+import { type ComponentProps } from "@solidjs/web"
 import { type Component, omit } from "solid-js"
 import { classesDisabledDirectly } from "#ui/classes/classesDisabledDirectly.js"
 import { type ButtonCvaProps, buttonCvaIconOnly } from "#ui/interactive/button/buttonCva.js"
@@ -12,7 +13,6 @@ import type { MayHaveChildren } from "#ui/utils/MayHaveChildren.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 import type { MayHaveInnerClass } from "#ui/utils/MayHaveInnerClass.js"
 import { isLoading, type MayHaveIsLoading } from "#ui/utils/MayHaveIsLoading.js"
-import { type ComponentProps } from "@solidjs/web"
 
 export interface CorvuPopoverIconProps
   extends Omit<ComponentProps<"button">, "title" | "class" | "ref" | "type">,

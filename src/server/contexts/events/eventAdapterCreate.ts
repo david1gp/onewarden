@@ -1,15 +1,15 @@
+import { and, eq } from "drizzle-orm"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
-import type { DatabaseConnection } from "../../database/database.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import type { DatabaseConnection } from "../../database/database.js"
+import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 import type { Event } from "./event.js"
-import { eventCreate } from "./eventCreate.js"
 import type { EventAdapter } from "./eventAdapter.js"
+import { eventCreate } from "./eventCreate.js"
 import type { EventCreateData } from "./eventCreateDataSchema.js"
 import type { EventLogContext } from "./eventLogContext.js"
 import type { EventNotificationAdapter } from "./eventNotificationAdapter.js"
-import { and, eq } from "drizzle-orm"
-import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 
 type EventAdapterCreateOptions = {
   clock: Clock

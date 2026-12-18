@@ -1,5 +1,5 @@
-import type { OrganizationMembership } from "./organizationMembershipSchema.js"
 import type { UserOrganizationRow } from "../../database/schema/usersOrganizations.js"
+import type { OrganizationMembership } from "./organizationMembershipSchema.js"
 
 export function organizationMembershipFromRow(row: UserOrganizationRow): OrganizationMembership {
   return {

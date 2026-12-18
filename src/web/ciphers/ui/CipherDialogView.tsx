@@ -1,6 +1,7 @@
-import { Match, Show, Switch } from "solid-js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import Dialog from "@corvu-next/dialog"
+import { type JSX } from "@solidjs/web"
+import { Match, Show, Switch } from "solid-js"
 import { buttonCvaIconOnly, buttonVariant } from "#ui/interactive/button/buttonCva.js"
 import { buttonIconCva } from "#ui/interactive/button/buttonIconCva.js"
 import { classesDialogContentMerge, classesDialogOverlayMerge } from "#ui/interactive/dialog/classesDialogContent.js"
@@ -8,7 +9,6 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { CipherDetailView } from "./CipherDetailView.jsx"
 import { CipherEditForm } from "./CipherEditForm.jsx"
 import type { CipherDialogViewProps } from "./cipherDialogViewProps.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherDialogView(props: CipherDialogViewProps): JSX.Element {
   const state = props.state

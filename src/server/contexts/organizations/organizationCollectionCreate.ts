@@ -4,9 +4,9 @@ import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { OrganizationCollection } from "./organizationCollection.js"
 import { organizationCollectionAssignmentsReplace } from "./organizationCollectionAssignmentsReplace.js"
+import type { OrganizationCollectionData } from "./organizationCollectionDataSchema.js"
 import { organizationCollectionExternalIdNormalize } from "./organizationCollectionExternalIdNormalize.js"
 import { organizationCollectionSave } from "./organizationCollectionSave.js"
-import type { OrganizationCollectionData } from "./organizationCollectionDataSchema.js"
 
 export function organizationCollectionCreate(
   database: DatabaseConnection,

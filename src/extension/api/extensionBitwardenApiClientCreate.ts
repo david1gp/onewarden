@@ -68,6 +68,7 @@ import {
   type SessionHandoffCreateResponse,
   sessionHandoffCreateResponseSchema,
 } from "../../shared/sessionHandoff/sessionHandoffCreateResponseSchema.js"
+import { twoFactorChallengeSchema } from "../../web/auth/model/twoFactorChallengeSchema.js"
 import {
   type WebAuthRegisterRequestInput,
   webAuthRegisterRequestSchema,
@@ -77,6 +78,10 @@ import {
   webAuthSetPasswordRequestSchema,
 } from "../../web/auth/model/webAuthSetPasswordRequestSchema.js"
 import {
+  type WebAuthTwoFactorEmailLoginSendRequestInput,
+  webAuthTwoFactorEmailLoginSendRequestSchema,
+} from "../../web/auth/model/webAuthTwoFactorEmailLoginSendRequestSchema.js"
+import {
   type WebAuthVerificationEmailSendRequestInput,
   webAuthVerificationEmailSendRequestSchema,
 } from "../../web/auth/model/webAuthVerificationEmailSendRequestSchema.js"
@@ -84,11 +89,6 @@ import {
   type WebAuthVerifyEmailRequestInput,
   webAuthVerifyEmailRequestSchema,
 } from "../../web/auth/model/webAuthVerifyEmailRequestSchema.js"
-import { twoFactorChallengeSchema } from "../../web/auth/model/twoFactorChallengeSchema.js"
-import {
-  type WebAuthTwoFactorEmailLoginSendRequestInput,
-  webAuthTwoFactorEmailLoginSendRequestSchema,
-} from "../../web/auth/model/webAuthTwoFactorEmailLoginSendRequestSchema.js"
 import type { ExtensionEnvironment } from "./extensionEnvironmentSchema.js"
 
 type FetchImplementation = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>

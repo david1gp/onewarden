@@ -1,6 +1,6 @@
+import { type ComponentProps } from "@solidjs/web"
 import { TextareaS } from "#ui/input/textarea/TextareaS.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
-import { type ComponentProps } from "@solidjs/web"
 
 /** Extension-themed signal-bound textarea. */
 export function ExtensionTextareaS(p: ComponentProps<typeof TextareaS>) {

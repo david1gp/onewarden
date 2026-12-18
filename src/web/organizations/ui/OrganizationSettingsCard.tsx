@@ -1,6 +1,7 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { Button } from "#ui/interactive/button/Button.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
+import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -9,7 +10,6 @@ import {
   type OrganizationSettingsCardProps,
   organizationSettingsCardStateCreate,
 } from "./organizationSettingsCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function OrganizationSettingsCard(props: OrganizationSettingsCardProps): JSX.Element {
   const state = organizationSettingsCardStateCreate(props)

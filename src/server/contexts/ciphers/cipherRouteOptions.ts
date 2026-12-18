@@ -2,10 +2,10 @@ import type { KeyInput } from "jose"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import type { CipherNotificationAdapter } from "./cipherNotificationAdapter.js"
 import type { AttachmentFileStorageAdapter } from "../attachments/attachmentFileStorageAdapter.js"
 import type { EventAdapter } from "../events/eventAdapter.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
+import type { CipherNotificationAdapter } from "./cipherNotificationAdapter.js"
 
 export type CipherRouteOptions = {
   clock: Clock

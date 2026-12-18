@@ -1,6 +1,6 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { classMerge } from "#ui/utils/classMerge.js"
-import { type JSX } from "@solidjs/web"
 
 export interface LabeledValueRowProps {
   /** Caller-supplied label content. */

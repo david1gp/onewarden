@@ -1,9 +1,9 @@
+import { and, eq } from "drizzle-orm"
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { twoFactorIncomplete } from "../../database/schema/twoFactorIncomplete.js"
-import { and, eq } from "drizzle-orm"
 
 export function twoFactorIncompleteComplete(
   database: DatabaseConnection,

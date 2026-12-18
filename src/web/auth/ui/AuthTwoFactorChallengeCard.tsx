@@ -1,5 +1,5 @@
+import { Dynamic, type JSX } from "@solidjs/web"
 import { Match, Show, Switch } from "solid-js"
-import { Dynamic } from "@solidjs/web"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -15,7 +15,6 @@ import {
   type AuthTwoFactorChallengeCardProps,
   authTwoFactorChallengeCardStateCreate,
 } from "./authTwoFactorChallengeCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 const providerLabels: Record<number, string> = {
   [twoFactorProviderType.authenticator]: "Authenticator App",

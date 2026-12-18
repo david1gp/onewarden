@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test"
+import { identityTokenKeyPairResolve } from "../../../src/server/contexts/identity/identityTokenKeyPairResolve.js"
 import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import { databaseTestCreate } from "../../../src/server/database/databaseTestCreate.js"
-import { identityTokenKeyPairResolve } from "../../../src/server/contexts/identity/identityTokenKeyPairResolve.js"
 
 const databases: Array<Parameters<typeof databaseClose>[0]> = []
 

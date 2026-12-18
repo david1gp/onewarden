@@ -1,5 +1,5 @@
-import type { Event } from "./event.js"
 import type { EventRow } from "../../database/schema/event.js"
+import type { Event } from "./event.js"
 
 export function eventFromRow(row: EventRow): Event {
   return {

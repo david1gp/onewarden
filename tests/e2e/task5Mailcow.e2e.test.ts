@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { ImapFlow, type FetchMessageObject } from "imapflow"
+import { type FetchMessageObject, ImapFlow } from "imapflow"
 
 type MailcowE2eConfig = {
   baseUrl: string

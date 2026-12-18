@@ -2,8 +2,8 @@ import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { identityDeviceSave } from "../identity/identityDeviceSave.js"
 import type { IdentityDevice } from "../identity/identityDevice.js"
+import { identityDeviceSave } from "../identity/identityDeviceSave.js"
 
 export function authenticationTrustedDeviceClear(
   database: DatabaseConnection,

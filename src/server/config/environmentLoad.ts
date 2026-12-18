@@ -1,8 +1,8 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import { resultCreate } from "../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../shared/result/resultErrorCreate.js"
-import { environmentSchema, type Environment } from "./environmentSchema.js"
+import { type Environment, environmentSchema } from "./environmentSchema.js"
 
 export function environmentLoad(source: Readonly<Record<string, string | undefined>> = Bun.env): Result<Environment> {
   const op = "environmentLoad"

@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from "bun:test"
 import { createHmac } from "node:crypto"
 import { identityConfigCreate } from "../../../src/server/contexts/identity/identityConfigCreate.js"
-import { twoFactorAdaptersCreate } from "../../../src/server/contexts/twoFactor/twoFactorAdaptersCreate.js"
 import type { TwoFactorWebAuthnState } from "../../../src/server/contexts/twoFactor/twoFactorAdapters.js"
+import { twoFactorAdaptersCreate } from "../../../src/server/contexts/twoFactor/twoFactorAdaptersCreate.js"
 import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 
 const originalFetch = globalThis.fetch

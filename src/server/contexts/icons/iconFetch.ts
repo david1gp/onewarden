@@ -3,9 +3,9 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { IconConfig } from "./iconConfigSchema.js"
-import type { IconHttpAdapter } from "./iconHttpAdapter.js"
 import { iconHostBlocked } from "./iconHostBlocked.js"
 import { iconHostValidate } from "./iconHostValidate.js"
+import type { IconHttpAdapter } from "./iconHttpAdapter.js"
 
 type IconFetchOptions = {
   config: IconConfig

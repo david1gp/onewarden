@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Label } from "#ui/input/label/Label.jsx"
 import { TextareaS } from "#ui/input/textarea/TextareaS.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -5,7 +6,6 @@ import {
   type CipherSecureNoteFormSectionStateProps,
   cipherSecureNoteFormSectionStateCreate,
 } from "./cipherSecureNoteFormSectionStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherSecureNoteFormSection(props: CipherSecureNoteFormSectionStateProps): JSX.Element {
   const state = cipherSecureNoteFormSectionStateCreate(props)

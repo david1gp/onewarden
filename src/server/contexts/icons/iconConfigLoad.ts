@@ -1,8 +1,8 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { iconConfigSchema, type IconConfig } from "./iconConfigSchema.js"
+import { type IconConfig, iconConfigSchema } from "./iconConfigSchema.js"
 
 export function iconConfigLoad(source: Readonly<Record<string, string | undefined>> = Bun.env): Result<IconConfig> {
   const op = "iconConfigLoad"

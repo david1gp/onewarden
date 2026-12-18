@@ -1,14 +1,14 @@
+import { and, eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { databaseTransaction } from "../../database/databaseTransaction.js"
-import { and, eq } from "drizzle-orm"
 import { collectionsGroups } from "../../database/schema/collectionsGroups.js"
 import { groups } from "../../database/schema/groups.js"
 import { groupsUsers } from "../../database/schema/groupsUsers.js"
-import type { OrganizationGroup } from "./organizationGroup.js"
 import { organizationCollectionRevisionUpdate } from "./organizationCollectionRevisionUpdate.js"
+import type { OrganizationGroup } from "./organizationGroup.js"
 import { organizationGroupAffectedUserUuidsFind } from "./organizationGroupAffectedUserUuidsFind.js"
 
 export function organizationGroupDelete(

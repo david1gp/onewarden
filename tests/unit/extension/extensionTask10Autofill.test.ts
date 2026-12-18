@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test"
-import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 import { extensionAutofillBackgroundPortsCreate } from "../../../src/extension/autofill/extensionAutofillBackgroundPortsCreate.js"
 import { extensionAutofillControlsFill } from "../../../src/extension/autofill/extensionAutofillControlsFill.js"
 import { extensionAutofillFillValuesCreate } from "../../../src/extension/autofill/extensionAutofillFillValuesCreate.js"
 import { extensionAutofillPortName } from "../../../src/extension/autofill/extensionAutofillPortName.js"
 import type { ExtensionCipher } from "../../../src/extension/crypto/extensionCipherSchema.js"
 import { extensionCipherFillInjected } from "../../../src/extension/fill/extensionCipherFillInjected.js"
+import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 
 function eventCreate<T extends (...args: never[]) => void>() {
   const listeners: T[] = []

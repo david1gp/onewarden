@@ -2,8 +2,8 @@ import type { Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { base64UrlEncode } from "../../../shared/crypto/base64UrlEncode.js"
 import { secureRandomBytes } from "../../../shared/crypto/secureRandomBytes.js"
-import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
+import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { OrganizationDomain } from "./organizationDomain.js"
 
 export function organizationDomainCreate(

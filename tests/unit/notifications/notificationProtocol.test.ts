@@ -1,17 +1,17 @@
 import { expect, test } from "bun:test"
-import { notificationAnonymousUpdateFrameCreate } from "../../../src/server/contexts/notifications/notificationAnonymousUpdateFrameCreate.js"
 import { cipherNotificationSend } from "../../../src/server/contexts/ciphers/cipherNotificationSend.js"
 import { cipherUserNotificationSend } from "../../../src/server/contexts/ciphers/cipherUserNotificationSend.js"
 import { folderNotificationSend } from "../../../src/server/contexts/folders/folderNotificationSend.js"
 import { folderUpdateType } from "../../../src/server/contexts/folders/folderUpdateType.js"
+import { notificationAdapterCreate } from "../../../src/server/contexts/notifications/notificationAdapterCreate.js"
+import { notificationAnonymousUpdateFrameCreate } from "../../../src/server/contexts/notifications/notificationAnonymousUpdateFrameCreate.js"
+import { notificationConnectionRegistryCreate } from "../../../src/server/contexts/notifications/notificationConnectionRegistry.js"
 import { notificationMessagePackEncode } from "../../../src/server/contexts/notifications/notificationMessagePackEncode.js"
 import { notificationMessagePackFrameCreate } from "../../../src/server/contexts/notifications/notificationMessagePackFrameCreate.js"
 import { notificationPingFrameCreate } from "../../../src/server/contexts/notifications/notificationPingFrameCreate.js"
 import { notificationSignalRHandshake } from "../../../src/server/contexts/notifications/notificationSignalRHandshake.js"
 import { notificationUpdateFrameCreate } from "../../../src/server/contexts/notifications/notificationUpdateFrameCreate.js"
 import { notificationUpdateType } from "../../../src/server/contexts/notifications/notificationUpdateType.js"
-import { notificationConnectionRegistryCreate } from "../../../src/server/contexts/notifications/notificationConnectionRegistry.js"
-import { notificationAdapterCreate } from "../../../src/server/contexts/notifications/notificationAdapterCreate.js"
 
 const device = {
   uuid: "acting-device",

@@ -1,15 +1,15 @@
+import { type JSX } from "@solidjs/web"
 import { lazy } from "solid-js"
+import { webCipherPresentationAdapterCreate } from "../ciphers/actions/webCipherPresentationAdapterCreate.js"
 import { getRoutesDemo } from "../demo/demo_url/getRoutesDemo.jsx"
 import type { PageNameDemo } from "../demo/demo_url/pageNameDemo.js"
 import { vaultDemoData } from "../demo/vaultDemoData.js"
-import { webCipherPresentationAdapterCreate } from "../ciphers/actions/webCipherPresentationAdapterCreate.js"
 import type { webAppStateCreate } from "../ui/webAppStateCreate.js"
 import type { PageNameWebApp } from "./pageNameWebApp.js"
 import { pageNameWebApp } from "./pageNameWebApp.js"
 import type { PageRouteWebApp } from "./pageRouteWebApp.js"
 import { pageRouteWebApp } from "./pageRouteWebApp.js"
 import { urlWebApp } from "./urlWebApp.js"
-import { type JSX } from "@solidjs/web"
 
 const AdminDashboardView = lazy(() =>
   import("../admin/ui/AdminDashboardView.jsx").then((module) => ({ default: module.AdminDashboardView })),

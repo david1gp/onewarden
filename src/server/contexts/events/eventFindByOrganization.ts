@@ -1,9 +1,9 @@
+import { and, between, desc, eq } from "drizzle-orm"
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, between, desc, eq } from "drizzle-orm"
-import { event as eventTable, type EventRow } from "../../database/schema/event.js"
+import { type EventRow, event as eventTable } from "../../database/schema/event.js"
 import type { Event } from "./event.js"
 import { eventFromRow } from "./eventFromRow.js"
 

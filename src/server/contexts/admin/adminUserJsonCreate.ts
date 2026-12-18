@@ -1,15 +1,15 @@
+import { and, count, eq, max } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import type { IdentityConfig } from "../identity/identityConfigSchema.js"
-import type { IdentityUser } from "../identity/identityUser.js"
-import { identityUserProfileToJson } from "../identity/identityUserProfileToJson.js"
-import { and, count, eq, max } from "drizzle-orm"
 import { devices } from "../../database/schema/devices.js"
 import { organizations } from "../../database/schema/organizations.js"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
+import type { IdentityConfig } from "../identity/identityConfigSchema.js"
+import type { IdentityUser } from "../identity/identityUser.js"
+import { identityUserProfileToJson } from "../identity/identityUserProfileToJson.js"
 
 export function adminUserJsonCreate(
   database: DatabaseConnection,

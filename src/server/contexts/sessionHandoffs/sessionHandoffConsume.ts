@@ -1,3 +1,4 @@
+import { and, eq, gt, isNull, ne } from "drizzle-orm"
 import { type KeyInput } from "jose"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
@@ -10,12 +11,11 @@ import type { SessionHandoffConsumeResponse } from "../../../shared/sessionHando
 import type { DatabaseConnection } from "../../database/database.js"
 import { databaseTransaction } from "../../database/databaseTransaction.js"
 import { extensionSessionHandoffs } from "../../database/schema/extensionSessionHandoffs.js"
+import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import { identityDeviceCreate } from "../identity/identityDeviceCreate.js"
 import { identityDeviceSave } from "../identity/identityDeviceSave.js"
-import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import { identityTokenBundleCreate } from "../identity/identityTokenBundleCreate.js"
 import { identityUserFindByUuid } from "../identity/identityUserFindByUuid.js"
-import { and, eq, gt, ne, isNull } from "drizzle-orm"
 
 type SessionHandoffConsumeOptions = {
   clock: Clock

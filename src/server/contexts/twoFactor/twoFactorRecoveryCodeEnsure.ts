@@ -1,3 +1,4 @@
+import { eq, sql } from "drizzle-orm"
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
@@ -5,7 +6,6 @@ import type { DatabaseConnection } from "../../database/database.js"
 import { users } from "../../database/schema/users.js"
 import type { IdentityUser } from "../identity/identityUser.js"
 import { twoFactorRecoveryCodeCreate } from "./twoFactorRecoveryCodeCreate.js"
-import { eq, sql } from "drizzle-orm"
 
 export function twoFactorRecoveryCodeEnsure(database: DatabaseConnection, user: IdentityUser): Result<string> {
   const op = "twoFactorRecoveryCodeEnsure"

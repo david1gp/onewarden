@@ -1,8 +1,8 @@
+import { and, asc, eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, asc, eq } from "drizzle-orm"
 import { groups } from "../../database/schema/groups.js"
 import { groupsUsers } from "../../database/schema/groupsUsers.js"
 

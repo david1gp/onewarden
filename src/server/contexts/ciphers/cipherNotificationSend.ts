@@ -1,7 +1,7 @@
 import type { IdentityDevice } from "../identity/identityDevice.js"
 import type { Cipher } from "./cipher.js"
-import type { CipherNotificationAdapter } from "./cipherNotificationAdapter.js"
 import type { CipherNotification } from "./cipherNotification.js"
+import type { CipherNotificationAdapter } from "./cipherNotificationAdapter.js"
 
 export async function cipherNotificationSend(
   adapter: CipherNotificationAdapter,

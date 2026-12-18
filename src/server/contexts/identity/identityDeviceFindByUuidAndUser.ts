@@ -1,10 +1,10 @@
+import { and, eq } from "drizzle-orm"
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { devices } from "../../database/schema/devices.js"
 import type { IdentityDevice } from "./identityDevice.js"
-import { and, eq } from "drizzle-orm"
 
 export function identityDeviceFindByUuidAndUser(
   database: DatabaseConnection,

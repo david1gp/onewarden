@@ -1,5 +1,5 @@
-import type { OrganizationGroup } from "./organizationGroup.js"
 import type { OrganizationCollectionAccessData } from "./organizationCollectionAccessDataSchema.js"
+import type { OrganizationGroup } from "./organizationGroup.js"
 
 export function organizationGroupDetailsToJson(
   group: OrganizationGroup,

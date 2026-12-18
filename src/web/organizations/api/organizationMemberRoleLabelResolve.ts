@@ -1,4 +1,4 @@
-import { organizationMemberRole, type OrganizationMemberRole } from "../schemas/organizationMemberRole.js"
+import { type OrganizationMemberRole, organizationMemberRole } from "../schemas/organizationMemberRole.js"
 
 export function organizationMemberRoleLabelResolve(role: number | OrganizationMemberRole): string {
   if (role === organizationMemberRole.owner) return "Owner"

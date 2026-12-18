@@ -3,9 +3,9 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import { iconContentTypeResolve } from "./iconContentTypeResolve.js"
-import type { IconRouteOptions } from "./iconRouteOptions.js"
 import { iconFetch } from "./iconFetch.js"
 import { iconHostValidate } from "./iconHostValidate.js"
+import type { IconRouteOptions } from "./iconRouteOptions.js"
 
 type IconResource = {
   bytes: Uint8Array

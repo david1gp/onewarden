@@ -1,3 +1,4 @@
+import { and, eq } from "drizzle-orm"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { constantTimeStringsEqual } from "../../../shared/crypto/constantTimeStringsEqual.js"
@@ -10,7 +11,6 @@ import type { TwoFactorEmailData } from "./twoFactorEmailData.js"
 import { twoFactorEmailDataSchema } from "./twoFactorEmailDataSchema.js"
 import { twoFactorPersistedJsonParse } from "./twoFactorPersistedJsonParse.js"
 import { twoFactorProviderType } from "./twoFactorProviderType.js"
-import { and, eq } from "drizzle-orm"
 
 export function twoFactorEmailLoginValidate(
   database: DatabaseConnection,

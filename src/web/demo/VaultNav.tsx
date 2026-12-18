@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
@@ -8,7 +9,6 @@ import { classesScrollbar } from "#ui/static/scrollbar/classesScrollbar.js"
 import { vaultNavFolderIsWide } from "./vaultNavFolderIsWide.js"
 import { type VaultNavStateProps, vaultNavStateCreate } from "./vaultNavStateCreate.js"
 import { vaultSvgIcons } from "./vaultSvgIcons.js"
-import { type JSX } from "@solidjs/web"
 
 export function VaultNav(props: VaultNavStateProps): JSX.Element {
   const state = vaultNavStateCreate(props)

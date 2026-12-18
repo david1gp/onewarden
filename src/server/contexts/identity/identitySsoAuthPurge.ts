@@ -1,10 +1,10 @@
+import { lt } from "drizzle-orm"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { ssoAuth } from "../../database/schema/ssoAuth.js"
-import { lt } from "drizzle-orm"
 
 const IDENTITY_SSO_AUTH_EXPIRATION_MS = 10 * 60 * 1_000
 const IDENTITY_SSO_AUTH_PURGE_BATCH_SIZE = 100

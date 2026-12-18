@@ -1,9 +1,10 @@
-import { type Result } from "#result"
-import { resultCreate } from "../../../shared/result/resultCreate.js"
-import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import { and, eq } from "drizzle-orm"
 import * as v from "valibot"
+import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
+import { resultCreate } from "../../../shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
@@ -15,7 +16,6 @@ import { twoFactorProtectedActionDataSchema } from "./twoFactorProtectedActionDa
 import { twoFactorProtectedActionInvalidate } from "./twoFactorProtectedActionInvalidate.js"
 import { twoFactorProviderType } from "./twoFactorProviderType.js"
 import { twoFactorRecordSave } from "./twoFactorRecordSave.js"
-import { and, eq } from "drizzle-orm"
 
 export async function twoFactorProtectedActionCreate(
   database: DatabaseConnection,

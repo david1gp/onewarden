@@ -85,14 +85,14 @@ or existing attachments will be unavailable.
 ## Deploy
 
 1. Keep the production environment in the managed runtime's `.env` file. The
-    deployment preserves `.env`, `.env.*`, `data/`, and root `onewarden.sqlite*`
-    files; the default SQLite database, Send files, attachment files, and icon
-    cache therefore survive package replacement. `ATTACHMENTS_FOLDER` defaults
-    to `./data/attachments`; relative paths resolve from the runtime working
-    directory, as with `SENDS_FOLDER`. Configured attachment folders inside the
-    managed runtime are protected during package replacement; absolute folders
-    outside it are unaffected. S3 attachment locations are external and are not
-    copied, restored, or protected by the deployment tooling.
+   deployment preserves `.env`, `.env.*`, `data/`, and root `onewarden.sqlite*`
+   files; the default SQLite database, Send files, attachment files, and icon
+   cache therefore survive package replacement. `ATTACHMENTS_FOLDER` defaults
+   to `./data/attachments`; relative paths resolve from the runtime working
+   directory, as with `SENDS_FOLDER`. Configured attachment folders inside the
+   managed runtime are protected during package replacement; absolute folders
+   outside it are unaffected. S3 attachment locations are external and are not
+   copied, restored, or protected by the deployment tooling.
 2. Ensure the default managed runtime directory exists:
    `mkdir -p ~/projects/adaptive/onewarden`.
 3. Run `bun run backend:deploy` from this checkout.

@@ -1,8 +1,8 @@
+import { type JSX } from "@solidjs/web"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
 import { extensionDemoFrameStateCreate } from "./extensionDemoFrameStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function ExtensionDemoFrame(p: {
   label: string

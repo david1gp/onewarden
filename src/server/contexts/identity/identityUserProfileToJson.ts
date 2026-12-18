@@ -1,10 +1,10 @@
+import { and, asc, eq } from "drizzle-orm"
 import type { DatabaseConnection } from "../../database/database.js"
 import { organizations } from "../../database/schema/organizations.js"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
 import type { IdentityUser } from "./identityUser.js"
-import { and, asc, eq } from "drizzle-orm"
 
 export function identityUserProfileToJson(
   user: IdentityUser,

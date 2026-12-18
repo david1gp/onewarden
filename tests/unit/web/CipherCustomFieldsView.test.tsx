@@ -1,7 +1,7 @@
+import { expect, test } from "bun:test"
+import { render } from "@solidjs/testing-library"
 import { flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import { render } from "@solidjs/testing-library"
-import { expect, test } from "bun:test"
 import type { CipherCustomField } from "../../../src/web/ciphers/schemas/cipherCustomFieldSchema.js"
 import { CipherCustomFieldsView } from "../../../src/web/ciphers/ui/CipherCustomFieldsView.jsx"
 

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import manifest from "../../tools/compatibility/upstream-route-manifest.json"
 import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
+import manifest from "../../tools/compatibility/upstream-route-manifest.json"
 
 const emergencyHandlers = new Set([
   "get_contacts",

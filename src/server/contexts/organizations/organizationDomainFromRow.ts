@@ -1,5 +1,5 @@
-import type { OrganizationDomain } from "./organizationDomain.js"
 import type { OrganizationDomainRow } from "../../database/schema/organizationDomains.js"
+import type { OrganizationDomain } from "./organizationDomain.js"
 
 export function organizationDomainFromRow(row: OrganizationDomainRow): OrganizationDomain {
   return {

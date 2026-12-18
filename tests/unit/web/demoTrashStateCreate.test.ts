@@ -1,5 +1,5 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
+import { flush } from "solid-js"
 import { demoTrashStateCreate } from "../../../src/web/demo/demoTrashStateCreate.js"
 import { vaultTrashDemoData } from "../../../src/web/demo/vaultTrashDemoData.js"
 

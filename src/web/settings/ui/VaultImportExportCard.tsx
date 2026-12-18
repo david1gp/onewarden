@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -12,7 +13,6 @@ import {
   type VaultImportExportCardProps,
   vaultImportExportCardStateCreate,
 } from "./vaultImportExportCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 const exportFormatLabels: Record<VaultExportFormat, string> = {
   "json-decrypted": "Unencrypted JSON (.json)",

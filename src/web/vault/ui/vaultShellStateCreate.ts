@@ -1,12 +1,12 @@
 import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
+import { vaultWorkspaceStateCreate } from "../../demo/vaultWorkspaceStateCreate.js"
 import { vaultSyncApiFetch } from "../api/vaultSyncApiFetch.js"
 import type { VaultCollection } from "../model/vaultCollectionSchema.js"
 import type { VaultFolder } from "../model/vaultFolderSchema.js"
 import type { VaultItem } from "../model/vaultItemSchema.js"
 import { vaultSyncModelMap } from "../model/vaultSyncModelMap.js"
 import type { VaultSyncResponse } from "../model/vaultSyncResponseSchema.js"
-import { vaultWorkspaceStateCreate } from "../../demo/vaultWorkspaceStateCreate.js"
 
 export interface WebVaultShellProps {
   initialSyncData?: VaultSyncResponse

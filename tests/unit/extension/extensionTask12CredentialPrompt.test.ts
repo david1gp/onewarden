@@ -13,7 +13,11 @@ test("credential prompt exposes accessible add, change and at-risk actions", () 
       { id: "risk", kind: "atRisk" as const, site: "example.test", risk: "insecure" as const },
     ]) {
       const decisions: string[] = []
-      const mounted = extensionCredentialPromptMount({ document, prompt, onDecision: (decision) => decisions.push(decision) })
+      const mounted = extensionCredentialPromptMount({
+        document,
+        prompt,
+        onDecision: (decision) => decisions.push(decision),
+      })
       const host = document.querySelector("[data-onewarden-autofill='credential-prompt']") as HTMLElement
       const dialog = host.shadowRoot?.querySelector("[role='dialog']")
       expect(dialog?.getAttribute("aria-live")).toBe("polite")
@@ -21,7 +25,8 @@ test("credential prompt exposes accessible add, change and at-risk actions", () 
         prompt.kind === "add" ? "Add login" : prompt.kind === "change" ? "Change login" : "Not now",
       )
       const dismissOrAcceptButton = dialog?.querySelector("button")
-      if (!(dismissOrAcceptButton instanceof HTMLButtonElement)) throw new Error("Credential prompt has no action button")
+      if (!(dismissOrAcceptButton instanceof HTMLButtonElement))
+        throw new Error("Credential prompt has no action button")
       dismissOrAcceptButton.click()
       expect(decisions).toEqual([prompt.kind === "atRisk" ? "dismiss" : "accept"])
       mounted.dismiss()

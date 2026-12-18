@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
@@ -5,7 +6,6 @@ import {
   type CipherPasswordHistoryListStateProps,
   cipherPasswordHistoryListStateCreate,
 } from "./cipherPasswordHistoryListStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherPasswordHistoryList(props: CipherPasswordHistoryListStateProps): JSX.Element {
   const state = cipherPasswordHistoryListStateCreate(props)

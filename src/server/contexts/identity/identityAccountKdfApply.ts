@@ -1,8 +1,8 @@
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
-import type { IdentityUser } from "./identityUser.js"
-import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import type { IdentityAccountKdf } from "./identityAccountKdf.js"
+import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
+import type { IdentityUser } from "./identityUser.js"
 
 export function identityAccountKdfApply(user: IdentityUser, kdf: IdentityAccountKdf): Result<void> {
   if (kdf.kdf === 0 && kdf.kdfIterations < 100_000)

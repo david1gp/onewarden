@@ -1,18 +1,18 @@
 import type { Context } from "hono"
 import { compactVerify, type KeyInput } from "jose"
-import type { Result } from "#result"
 import * as v from "valibot"
+import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { identityOrganizationApiKeyFindByOrganizationUuid } from "../identity/identityOrganizationApiKeyFindByOrganizationUuid.js"
-import {
-  identityOrganizationApiKeyAccessTokenClaimsSchema,
-  type IdentityOrganizationApiKeyAccessTokenClaims,
-} from "../identity/identityOrganizationApiKeyAccessTokenClaimsSchema.js"
-import { identityOriginResolve } from "../identity/identityOriginResolve.js"
-import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
 import { authenticationBearerTokenResolve } from "../authentication/authenticationBearerTokenResolve.js"
+import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
 import { authenticationGuardErrorCreate } from "../authentication/authenticationGuardErrorCreate.js"
+import {
+  type IdentityOrganizationApiKeyAccessTokenClaims,
+  identityOrganizationApiKeyAccessTokenClaimsSchema,
+} from "../identity/identityOrganizationApiKeyAccessTokenClaimsSchema.js"
+import { identityOrganizationApiKeyFindByOrganizationUuid } from "../identity/identityOrganizationApiKeyFindByOrganizationUuid.js"
+import { identityOriginResolve } from "../identity/identityOriginResolve.js"
 import type { OrganizationPublicRouteOptions } from "./organizationPublicRouteOptions.js"
 
 export async function organizationPublicTokenResolve(

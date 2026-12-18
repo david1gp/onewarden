@@ -1,15 +1,15 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { AuthUnlockCard } from "../auth/ui/AuthUnlockCard.jsx"
-import { demoLockedStateCreate } from "./demoLockedStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
+import { demoLockedStateCreate } from "./demoLockedStateCreate.js"
 import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
-import { vaultSvgIcons } from "./vaultSvgIcons.js"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
-import { type JSX } from "@solidjs/web"
+import { vaultSvgIcons } from "./vaultSvgIcons.js"
 
 export function DemoLocked(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoLockedStateCreate()

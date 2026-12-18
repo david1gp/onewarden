@@ -5,13 +5,13 @@ import { requestBodyParse } from "../../../shared/validation/requestBodyParse.js
 import { authenticationContextGet } from "../authentication/authenticationContextGet.js"
 import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
 import { authenticationMiddleware } from "../authentication/authenticationMiddleware.js"
-import type { IdentityRouteOptions } from "./identityRouteOptions.js"
 import { identityDeviceClearPushTokenByUuid } from "./identityDeviceClearPushTokenByUuid.js"
 import { identityDeviceFindByUuid } from "./identityDeviceFindByUuid.js"
 import { identityDeviceFindByUuidAndUser } from "./identityDeviceFindByUuidAndUser.js"
 import { identityDevicePushTokenDataSchema } from "./identityDevicePushTokenDataSchema.js"
 import { identityDeviceSave } from "./identityDeviceSave.js"
 import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
+import type { IdentityRouteOptions } from "./identityRouteOptions.js"
 
 export function identityDevicePushRoutesRegister(
   app: Hono<AuthenticationEnvironment>,

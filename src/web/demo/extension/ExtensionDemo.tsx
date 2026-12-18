@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
 import { For } from "solid-js"
 import { ExtensionFullWindowView } from "../../../extension/fullwindow/ExtensionFullWindowView.jsx"
 import { ExtensionPasskeyConsentApp } from "../../../extension/passkey-consent/ExtensionPasskeyConsentApp.jsx"
 import { ExtensionPopupView } from "../../../extension/popup/ExtensionPopupView.jsx"
 import { ExtensionDemoFrame } from "./ExtensionDemoFrame.jsx"
 import { extensionDemoFixtures } from "./extensionDemoFixtures.js"
-import { type JSX } from "@solidjs/web"
 
 export function ExtensionDemo(): JSX.Element {
   return (

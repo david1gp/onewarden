@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
 import { SignJWT } from "jose"
-import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 import { identityRegistrationInviteTokenDecode } from "../../../src/server/contexts/identity/identityRegistrationInviteTokenDecode.js"
 import { identityRegistrationVerifyTokenCreate } from "../../../src/server/contexts/identity/identityRegistrationVerifyTokenCreate.js"
 import { identityRegistrationVerifyTokenDecode } from "../../../src/server/contexts/identity/identityRegistrationVerifyTokenDecode.js"
+import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 import { rsaKeyPairGenerate } from "../../../src/shared/crypto/rsaKeyPairGenerate.js"
 import fixtures from "../../fixtures/identityFixtures.json"
 

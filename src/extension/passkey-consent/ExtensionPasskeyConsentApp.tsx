@@ -1,14 +1,13 @@
 import { mdiCheck } from "@adaptive-ds/mdi/mdiCheck.js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
+import { Dynamic, type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { Dynamic } from "@solidjs/web"
 import { CheckSingle } from "#ui/input/check/CheckSingle.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { LoaderShuffle4Dots } from "#ui/static/loaders/LoaderShuffle4Dots.jsx"
 import { ExtensionInputS } from "../ui/ExtensionInputS.jsx"
 import { extensionPasskeyConsentStateCreate } from "./extensionPasskeyConsentStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export interface ExtensionPasskeyConsentAppProps {
   options?: Parameters<typeof extensionPasskeyConsentStateCreate>[0]

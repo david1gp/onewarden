@@ -1,9 +1,9 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
+import { base64Decode } from "../../../shared/crypto/base64Decode.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { base64Decode } from "../../../shared/crypto/base64Decode.js"
-import { identityConfigSchema, type IdentityConfig } from "./identityConfigSchema.js"
+import { type IdentityConfig, identityConfigSchema } from "./identityConfigSchema.js"
 
 export function identityConfigLoad(
   source: Readonly<Record<string, string | undefined>> = Bun.env,

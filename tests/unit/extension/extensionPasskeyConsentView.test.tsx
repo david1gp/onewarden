@@ -1,9 +1,9 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render, waitFor } from "@solidjs/testing-library"
-import { ExtensionPasskeyConsentApp } from "../../../src/extension/passkey-consent/ExtensionPasskeyConsentApp.jsx"
-import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"
+import { flush } from "solid-js"
 import type { Result } from "#result"
+import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"
+import { ExtensionPasskeyConsentApp } from "../../../src/extension/passkey-consent/ExtensionPasskeyConsentApp.jsx"
 import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 
 test("passkey consent view requests fresh verification before confirmation", async () => {

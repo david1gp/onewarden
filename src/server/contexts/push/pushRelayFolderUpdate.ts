@@ -1,8 +1,8 @@
 import type { DatabaseConnection } from "../../database/database.js"
-import type { IdentityDevice } from "../identity/identityDevice.js"
-import { identityDeviceFindByUser } from "../identity/identityDeviceFindByUser.js"
 import type { Folder } from "../folders/folder.js"
 import type { folderUpdateType } from "../folders/folderUpdateType.js"
+import type { IdentityDevice } from "../identity/identityDevice.js"
+import { identityDeviceFindByUser } from "../identity/identityDeviceFindByUser.js"
 import type { PushRelayAdapter } from "./pushRelayAdapter.js"
 
 export async function pushRelayFolderUpdate(

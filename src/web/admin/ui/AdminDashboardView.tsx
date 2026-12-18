@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Match, Show, Switch } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -11,7 +12,6 @@ import { AdminMailTestCard } from "./AdminMailTestCard.jsx"
 import { AdminOrganizationsCard } from "./AdminOrganizationsCard.jsx"
 import { AdminUsersCard } from "./AdminUsersCard.jsx"
 import { adminDashboardViewStateCreate } from "./adminDashboardViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminDashboardView(props: AdminDashboardViewProps): JSX.Element {
   const state = adminDashboardViewStateCreate(props)

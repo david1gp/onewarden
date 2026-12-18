@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AdminDiagnosticsCardProps, adminDiagnosticsCardStateCreate } from "./adminDiagnosticsCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminDiagnosticsCard(props: AdminDiagnosticsCardProps): JSX.Element {
   const state = adminDiagnosticsCardStateCreate(props)

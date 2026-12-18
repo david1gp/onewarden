@@ -6,8 +6,8 @@ import type { Cipher } from "./cipher.js"
 import { cipherAccessFindByUser } from "./cipherAccessFindByUser.js"
 import { cipherErrorCreate } from "./cipherErrorCreate.js"
 import { cipherFindByUuid } from "./cipherFindByUuid.js"
-import { cipherSave } from "./cipherSave.js"
 import { cipherRevisionUpdate } from "./cipherRevisionUpdate.js"
+import { cipherSave } from "./cipherSave.js"
 
 export function cipherRestore(
   database: DatabaseConnection,

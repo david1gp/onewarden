@@ -1,7 +1,7 @@
 import { type Result } from "#result"
+import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import type { Clock } from "../../../shared/clock/clock.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { identityDeviceFindByUser } from "./identityDeviceFindByUser.js"
 import { identityDeviceRefreshTokenCreate } from "./identityDeviceRefreshTokenCreate.js"

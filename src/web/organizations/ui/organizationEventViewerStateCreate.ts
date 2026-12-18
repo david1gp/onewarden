@@ -1,8 +1,8 @@
-import { createMemo, type Accessor } from "solid-js"
+import { type Accessor, createMemo } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
+import { organizationEventNameResolve } from "../api/organizationEventNameResolve.js"
 import type { OrganizationEvent } from "../schemas/organizationEventSchema.js"
 import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
-import { organizationEventNameResolve } from "../api/organizationEventNameResolve.js"
 
 export interface OrganizationEventViewerProps {
   continuationToken?: Accessor<string | null>

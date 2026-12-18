@@ -1,9 +1,9 @@
+import { readFile } from "node:fs/promises"
 import { transformAsync } from "@babel/core"
 import presetTypescript from "@babel/preset-typescript"
-import solid from "@solidjs/babel-plugin"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
+import solid from "@solidjs/babel-plugin"
 import { plugin } from "bun"
-import { readFile } from "node:fs/promises"
 
 const nativeHeaders = globalThis.Headers
 const nativeRequest = globalThis.Request

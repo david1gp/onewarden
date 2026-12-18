@@ -1,6 +1,6 @@
 import * as v from "valibot"
-import { identityAccountKeysDataSchema } from "./identityAccountKeysDataSchema.js"
 import { identityAccountKdfDataSchema } from "./identityAccountKdfDataSchema.js"
+import { identityAccountKeysDataSchema } from "./identityAccountKeysDataSchema.js"
 
 export const identityAccountSetPasswordDataSchema = v.object({
   ...identityAccountKdfDataSchema.entries,

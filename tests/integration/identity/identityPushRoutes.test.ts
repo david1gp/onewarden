@@ -6,14 +6,14 @@ import { identityPasswordTokenResponseSchema } from "../../../src/server/context
 import type { IdentityUser } from "../../../src/server/contexts/identity/identityUser.js"
 import { identityUserSave } from "../../../src/server/contexts/identity/identityUserSave.js"
 import type { PushRelayAdapter } from "../../../src/server/contexts/push/pushRelayAdapter.js"
-import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import type { DatabaseConnection } from "../../../src/server/database/database.js"
+import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import { databaseTestCreate } from "../../../src/server/database/databaseTestCreate.js"
+import { serverAppCreate } from "../../../src/server/serverAppCreate.js"
 import { passwordHashCreate } from "../../../src/shared/crypto/passwordHashCreate.js"
+import { rsaKeyPairGenerate } from "../../../src/shared/crypto/rsaKeyPairGenerate.js"
 import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"
-import { rsaKeyPairGenerate } from "../../../src/shared/crypto/rsaKeyPairGenerate.js"
-import { serverAppCreate } from "../../../src/server/serverAppCreate.js"
 
 const keyPairResult = rsaKeyPairGenerate()
 if (!keyPairResult.success) throw new Error(keyPairResult.errorMessage)

@@ -1,3 +1,4 @@
+import { asc, lt } from "drizzle-orm"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
@@ -8,7 +9,6 @@ import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import type { IdentityMailAdapter } from "../identity/identityMailAdapter.js"
 import { identityUserFindByUuid } from "../identity/identityUserFindByUuid.js"
 import { twoFactorIncompleteComplete } from "./twoFactorIncompleteComplete.js"
-import { asc, lt } from "drizzle-orm"
 
 type TwoFactorIncompleteNotificationOptions = {
   clock: Clock

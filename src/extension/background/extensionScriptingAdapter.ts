@@ -1,7 +1,7 @@
 import type { Result } from "#result"
-import type { ExtensionLoginFillData } from "../fill/extensionLoginFillDataSchema.js"
 import type { ExtensionAutofillFillValue } from "../autofill/extensionAutofillFillValueSchema.js"
 import type { ExtensionCipherFillData } from "../fill/extensionCipherFillDataSchema.js"
+import type { ExtensionLoginFillData } from "../fill/extensionLoginFillDataSchema.js"
 
 type ExtensionScriptingTarget = {
   tabId: number

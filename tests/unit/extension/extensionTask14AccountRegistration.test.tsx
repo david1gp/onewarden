@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render, waitFor } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import * as v from "valibot"
 import { extensionBitwardenApiClientCreate } from "../../../src/extension/api/extensionBitwardenApiClientCreate.js"
 import { extensionEnvironmentResolve } from "../../../src/extension/api/extensionEnvironmentResolve.js"

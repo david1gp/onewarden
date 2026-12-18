@@ -1,7 +1,7 @@
 import type { Accessor } from "solid-js"
-import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 import { organizationMemberRoleLabelResolve } from "../api/organizationMemberRoleLabelResolve.js"
 import { organizationMemberStatusLabelResolve } from "../api/organizationMemberStatusLabelResolve.js"
+import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 import { organizationMemberStatus } from "../schemas/organizationMemberStatus.js"
 
 export interface OrganizationMemberDetailProps {

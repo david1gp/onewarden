@@ -1,11 +1,11 @@
-import { type Result } from "#result"
 import { type JWTPayload, type KeyInput } from "jose"
 import * as v from "valibot"
+import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { jwtVerify } from "../../../shared/crypto/jwtVerify.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { identityAccessTokenClaimsSchema, type IdentityAccessTokenClaims } from "./identityAccessTokenClaimsSchema.js"
+import { type IdentityAccessTokenClaims, identityAccessTokenClaimsSchema } from "./identityAccessTokenClaimsSchema.js"
 
 export async function identityAccessTokenClaimsDecode(
   token: string,

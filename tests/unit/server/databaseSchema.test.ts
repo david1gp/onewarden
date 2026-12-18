@@ -4,7 +4,7 @@ import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import { databaseSchemaTablesValidate } from "../../../src/server/database/databaseSchemaTablesValidate.js"
 import { databaseTestCreate } from "../../../src/server/database/databaseTestCreate.js"
 import { databaseSchema } from "../../../src/server/database/schema/databaseSchema.js"
-import { users, type UserRow } from "../../../src/server/database/schema/users.js"
+import { type UserRow, users } from "../../../src/server/database/schema/users.js"
 
 type TableInfoRow = {
   name: string

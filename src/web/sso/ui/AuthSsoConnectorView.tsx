@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Match, Show, Switch } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -9,7 +10,6 @@ import { LoaderShuffle4Dots } from "#ui/static/loaders/LoaderShuffle4Dots.jsx"
 import { AuthErrorFeedback } from "../../auth/ui/AuthErrorFeedback.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AuthSsoConnectorViewProps, authSsoConnectorViewStateCreate } from "./authSsoConnectorViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthSsoConnectorView(props: AuthSsoConnectorViewProps): JSX.Element {
   const state = authSsoConnectorViewStateCreate(props)

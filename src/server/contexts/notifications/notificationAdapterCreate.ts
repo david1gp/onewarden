@@ -4,8 +4,8 @@ import type { FolderNotification } from "../folders/folderNotification.js"
 import type { SendNotification } from "../sends/sendNotification.js"
 import type { NotificationAdapter } from "./notificationAdapter.js"
 import type { NotificationConnectionRegistry } from "./notificationConnectionRegistry.js"
-import { notificationUpdateFrameCreate } from "./notificationUpdateFrameCreate.js"
 import type { NotificationUpdate } from "./notificationUpdate.js"
+import { notificationUpdateFrameCreate } from "./notificationUpdateFrameCreate.js"
 
 export function notificationAdapterCreate(registry: NotificationConnectionRegistry): NotificationAdapter {
   const sendUpdate = (userIds: readonly string[], update: NotificationUpdate): void => {

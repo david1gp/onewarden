@@ -1,9 +1,9 @@
-import { createEffect, type Accessor } from "solid-js"
+import { type Accessor, createEffect } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import type { OrganizationGroup } from "../schemas/organizationGroupSchema.js"
-import type { OrganizationGroupInput } from "../schemas/organizationGroupInputSchema.js"
-import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 import type { OrganizationCollection } from "../schemas/organizationCollectionSchema.js"
+import type { OrganizationGroupInput } from "../schemas/organizationGroupInputSchema.js"
+import type { OrganizationGroup } from "../schemas/organizationGroupSchema.js"
+import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 
 export interface OrganizationGroupEditDialogProps {
   collections: Accessor<OrganizationCollection[]>

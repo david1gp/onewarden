@@ -1,6 +1,6 @@
 import type { Clock } from "../../../shared/clock/clock.js"
-import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import type { DatabaseConnection } from "../../database/database.js"
+import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 
 export type WebRouteOptions = {
   clock: Clock

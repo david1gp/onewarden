@@ -1,5 +1,5 @@
-import type { TwoFactorRecord } from "./twoFactorRecord.js"
 import type { TwoFactorRow } from "../../database/schema/twoFactor.js"
+import type { TwoFactorRecord } from "./twoFactorRecord.js"
 
 export function twoFactorRecordFromRow(row: TwoFactorRow): TwoFactorRecord {
   return {

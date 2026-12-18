@@ -4,8 +4,8 @@ import { bitwardenCipherStringDecrypt } from "../../../shared/crypto/bitwardenCi
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import {
-  bitwardenAccountEncryptedJsonEnvelopeSchema,
   type BitwardenAccountEncryptedJsonEnvelope,
+  bitwardenAccountEncryptedJsonEnvelopeSchema,
 } from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
 
 const GUID_MARKER_PATTERN = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i

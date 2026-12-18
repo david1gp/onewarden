@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
-import { serverAppCreate } from "../../src/server/serverAppCreate.js"
-import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
 import { pushRelayAdapterCreate } from "../../src/server/contexts/push/pushRelayAdapterCreate.js"
 import type { PushRelayConfiguration } from "../../src/server/contexts/push/pushRelayConfiguration.js"
+import { serverAppCreate } from "../../src/server/serverAppCreate.js"
+import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
 import { clockTestCreate } from "../../src/shared/clock/clockTestCreate.js"
 import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
 

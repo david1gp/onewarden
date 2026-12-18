@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from "hono"
 import { apiErrorResponseCreate } from "../../../shared/api/apiErrorResponseCreate.js"
-import type { AuthenticationEnvironment } from "./authenticationEnvironment.js"
 import { authenticationClientVersionParse } from "./authenticationClientVersionParse.js"
+import type { AuthenticationEnvironment } from "./authenticationEnvironment.js"
 
 export function authenticationClientVersionMiddleware(): MiddlewareHandler<AuthenticationEnvironment> {
   return async (context, next) => {

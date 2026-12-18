@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
 import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
+import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
 
 const expectedResponse = { data: [], object: "list" }
 

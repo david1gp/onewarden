@@ -1,7 +1,7 @@
 import { type Result } from "#result"
+import { constantTimeStringsEqual } from "../../../shared/crypto/constantTimeStringsEqual.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { constantTimeStringsEqual } from "../../../shared/crypto/constantTimeStringsEqual.js"
 import { twoFactorTotpCodeCreate } from "./twoFactorTotpCodeCreate.js"
 
 export async function twoFactorTotpCodeValidate(

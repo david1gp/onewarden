@@ -1,7 +1,7 @@
 import type { Result } from "#result"
-import { bitwardenCipherStringDecrypt } from "./bitwardenCipherStringDecrypt.js"
 import { resultCreate } from "../result/resultCreate.js"
 import { resultErrorCreate } from "../result/resultErrorCreate.js"
+import { bitwardenCipherStringDecrypt } from "./bitwardenCipherStringDecrypt.js"
 
 export async function bitwardenCipherStringDecryptText(
   encryptedString: string,

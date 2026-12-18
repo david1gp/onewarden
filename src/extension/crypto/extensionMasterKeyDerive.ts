@@ -1,6 +1,6 @@
+import { argon2id } from "hash-wasm"
 import * as v from "valibot"
 import { type Result } from "#result"
-import { argon2id } from "hash-wasm"
 import { passwordHashCreate } from "../../shared/crypto/passwordHashCreate.js"
 import { resultCreate } from "../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../shared/result/resultErrorCreate.js"

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { vaultKeyboardWorkflowHandle } from "../../../src/web/vault/model/vaultKeyboardWorkflowHandle.js"
 import type { VaultItem } from "../../../src/web/vault/model/vaultItemSchema.js"
+import { vaultKeyboardWorkflowHandle } from "../../../src/web/vault/model/vaultKeyboardWorkflowHandle.js"
 
 const items: readonly VaultItem[] = [
   {

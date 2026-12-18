@@ -2,12 +2,12 @@ import { describe, expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { adminDashboardViewStateCreate } from "../../../src/web/admin/ui/adminDashboardViewStateCreate.js"
-import { cipherDialogStateCreate } from "../../../src/web/ciphers/ui/cipherDialogStateCreate.js"
+import type { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
 import { webCipherPresentationAdapterCreate } from "../../../src/web/ciphers/actions/webCipherPresentationAdapterCreate.js"
+import { cipherDialogStateCreate } from "../../../src/web/ciphers/ui/cipherDialogStateCreate.js"
 import { organizationWorkspaceStateCreate } from "../../../src/web/organizations/ui/organizationWorkspaceStateCreate.js"
 import { settingsViewStateCreate } from "../../../src/web/settings/ui/settingsViewStateCreate.js"
 import { vaultUrlStateSync } from "../../../src/web/vault/model/vaultUrlStateSync.js"
-import type { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
 
 window.happyDOM.setURL("http://localhost/")
 

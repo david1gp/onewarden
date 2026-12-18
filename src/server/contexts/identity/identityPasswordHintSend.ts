@@ -1,10 +1,10 @@
 import { type Result } from "#result"
+import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
+import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import type { IdentityMailAdapter } from "./identityMailAdapter.js"
 import { identityUserFindByEmail } from "./identityUserFindByEmail.js"
-import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
-import { resultCreate } from "../../../shared/result/resultCreate.js"
 
 const identityPasswordHintNoneMessage = "Sorry, you have no password hint..."
 

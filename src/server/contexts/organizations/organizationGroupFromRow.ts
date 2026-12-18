@@ -1,5 +1,5 @@
-import type { OrganizationGroup } from "./organizationGroup.js"
 import type { GroupRow } from "../../database/schema/groups.js"
+import type { OrganizationGroup } from "./organizationGroup.js"
 
 export function organizationGroupFromRow(row: GroupRow): OrganizationGroup {
   return {

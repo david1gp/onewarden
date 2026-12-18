@@ -1,5 +1,5 @@
-import type { ExtensionPersonalLoginCipher } from "../crypto/extensionPersonalLoginCipherSchema.js"
 import { extensionPersonalLoginSiteMatch } from "../background/extensionPersonalLoginSiteMatch.js"
+import type { ExtensionPersonalLoginCipher } from "../crypto/extensionPersonalLoginCipherSchema.js"
 import type { ExtensionCredentialCaptureRequest } from "./extensionCredentialCaptureRequestSchema.js"
 
 type CapturePlan =

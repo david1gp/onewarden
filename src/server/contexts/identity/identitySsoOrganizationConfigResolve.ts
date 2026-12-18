@@ -4,8 +4,8 @@ import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { OrganizationSsoConfig } from "../organizations/organizationSsoConfig.js"
 import { organizationSsoConfigFindByOrganization } from "../organizations/organizationSsoConfigFindByOrganization.js"
-import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
+import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 
 const identitySsoOrganizationDataSchema = v.object({
   authority: v.optional(v.string()),

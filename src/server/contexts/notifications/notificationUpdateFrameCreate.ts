@@ -1,5 +1,5 @@
-import type { NotificationUpdate } from "./notificationUpdate.js"
 import { notificationMessagePackFrameCreate } from "./notificationMessagePackFrameCreate.js"
+import type { NotificationUpdate } from "./notificationUpdate.js"
 
 export function notificationUpdateFrameCreate(update: NotificationUpdate): Uint8Array {
   return notificationMessagePackFrameCreate([

@@ -1,7 +1,7 @@
 import type { Result } from "#result"
+import type { IdentityConfig } from "./identityConfigSchema.js"
 import type { IdentitySsoAuth } from "./identitySsoAuth.js"
 import type { IdentitySsoAuthenticatedUser } from "./identitySsoAuthenticatedUserSchema.js"
-import type { IdentityConfig } from "./identityConfigSchema.js"
 
 export type IdentitySsoAdapter = {
   authorize: (input: {

@@ -1,7 +1,7 @@
 import { type Result } from "#result"
+import { secureRandomBytes } from "../../../shared/crypto/secureRandomBytes.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { secureRandomBytes } from "../../../shared/crypto/secureRandomBytes.js"
 
 export function twoFactorEmailTokenCreate(size: number): Result<string> {
   const op = "twoFactorEmailTokenCreate"

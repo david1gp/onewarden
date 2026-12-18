@@ -1,17 +1,17 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
+import { fieldIconPathGet } from "../../../shared/field/fieldIconPathGet.js"
 import { CopyActionButton } from "../../../ui/interactive/button/CopyActionButton.jsx"
 import { LabeledValueRow } from "../../../ui/static/value/LabeledValueRow.jsx"
-import { fieldIconPathGet } from "../../../shared/field/fieldIconPathGet.js"
+import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import {
   type CipherCustomFieldsViewStateProps,
   cipherCustomFieldsViewStateCreate,
 } from "./cipherCustomFieldsViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherCustomFieldsView(props: CipherCustomFieldsViewStateProps): JSX.Element {
   const state = cipherCustomFieldsViewStateCreate(props)

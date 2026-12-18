@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { afterEach, expect, test } from "bun:test"
 import { fireEvent, render, within } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { ExtensionFullWindowView } from "../../../src/extension/fullwindow/ExtensionFullWindowView.jsx"
 import { ExtensionPopupView } from "../../../src/extension/popup/ExtensionPopupView.jsx"
 import { extensionPopupViewModelCreate } from "../../../src/extension/popup/extensionPopupViewModelCreate.js"

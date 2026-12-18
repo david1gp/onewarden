@@ -1,3 +1,4 @@
+import * as v from "valibot"
 import type { Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { clockCreate } from "../../../shared/clock/clockCreate.js"
@@ -12,7 +13,6 @@ import { identityDeviceIsMobile } from "../identity/identityDeviceIsMobile.js"
 import type { PushRelayAdapter } from "./pushRelayAdapter.js"
 import type { PushRelayConfiguration } from "./pushRelayConfiguration.js"
 import type { PushRelayNotification } from "./pushRelayNotification.js"
-import * as v from "valibot"
 
 const pushRelayTokenResponseSchema = v.object({
   access_token: v.pipe(v.string(), v.minLength(1)),

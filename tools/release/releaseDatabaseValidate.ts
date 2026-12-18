@@ -3,10 +3,10 @@ import { constants } from "node:fs"
 import { lstat, open } from "node:fs/promises"
 import { drizzle } from "drizzle-orm/bun-sqlite"
 import { type Result } from "#result"
-import { resultCreate } from "../../src/shared/result/resultCreate.js"
-import { resultErrorCreate } from "../../src/shared/result/resultErrorCreate.js"
 import { databaseSchemaTablesValidate } from "../../src/server/database/databaseSchemaTablesValidate.js"
 import { databaseSchema } from "../../src/server/database/schema/databaseSchema.js"
+import { resultCreate } from "../../src/shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../src/shared/result/resultErrorCreate.js"
 
 export async function releaseDatabaseValidate(
   databasePath: string,

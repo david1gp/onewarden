@@ -1,5 +1,5 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
+import { flush } from "solid-js"
 import { vaultDemoStoreCreate } from "../../../src/web/demo/vaultDemoStoreCreate.js"
 
 function storageCreate() {

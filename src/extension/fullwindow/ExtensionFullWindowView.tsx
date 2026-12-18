@@ -6,8 +6,8 @@ import { mdiLogout } from "@adaptive-ds/mdi/mdiLogout.js"
 import { mdiSync } from "@adaptive-ds/mdi/mdiSync.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
+import { Dynamic, type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { Dynamic } from "@solidjs/web"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { LoaderShuffle4Dots } from "#ui/static/loaders/LoaderShuffle4Dots.jsx"
 import type { VaultSort } from "../../shared/vault/vaultSortSchema.js"
@@ -26,7 +26,6 @@ import type { ExtensionFullWindowInitialState } from "./ExtensionFullWindowIniti
 import { ExtensionFullWindowSettingsPane } from "./ExtensionFullWindowSettingsPane.jsx"
 import type { ExtensionFullWindowViewModel } from "./ExtensionFullWindowViewModel.js"
 import { extensionFullWindowViewStateCreate } from "./extensionFullWindowViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export interface ExtensionFullWindowViewProps {
   model: () => ExtensionFullWindowViewModel

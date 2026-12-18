@@ -2,9 +2,9 @@ import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { databaseTransaction } from "../../database/databaseTransaction.js"
+import type { CipherData } from "./cipherDataSchema.js"
 import { cipherErrorCreate } from "./cipherErrorCreate.js"
 import { cipherShare } from "./cipherShare.js"
-import type { CipherData } from "./cipherDataSchema.js"
 
 export function cipherShareSelected(
   database: DatabaseConnection,

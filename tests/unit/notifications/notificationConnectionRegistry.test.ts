@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { notificationAnonymousConnectionRegistryCreate } from "../../../src/server/contexts/notifications/notificationAnonymousConnectionRegistry.js"
 import { notificationAnonymousConnectionLimit } from "../../../src/server/contexts/notifications/notificationAnonymousConnectionLimit.js"
+import { notificationAnonymousConnectionRegistryCreate } from "../../../src/server/contexts/notifications/notificationAnonymousConnectionRegistry.js"
 import { notificationConnectionRegistryCreate } from "../../../src/server/contexts/notifications/notificationConnectionRegistry.js"
 
 test("authenticated connections fan out to every open connection and clean up independently", () => {

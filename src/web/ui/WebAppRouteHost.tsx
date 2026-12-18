@@ -1,11 +1,10 @@
-import { Show, Loading } from "solid-js"
-import { Dynamic } from "@solidjs/web"
+import { Dynamic, type JSX } from "@solidjs/web"
+import { Loading, Show } from "solid-js"
 import { LoadingPage } from "#ui/static/loaders/LoadingPage.jsx"
 import { WebAppNavHeaderActions } from "./WebAppNavHeaderActions.jsx"
 import { WebAppShell } from "./WebAppShell.jsx"
 import { webAppRouteHostStateCreate } from "./webAppRouteHostStateCreate.js"
 import type { webAppStateCreate } from "./webAppStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function WebAppRouteHost(props: { readonly state: ReturnType<typeof webAppStateCreate> }): JSX.Element {
   const state = webAppRouteHostStateCreate(props)

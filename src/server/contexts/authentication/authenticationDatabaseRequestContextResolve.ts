@@ -1,5 +1,5 @@
-import { type Result, type ResultErr } from "#result"
 import type { Context } from "hono"
+import { type Result, type ResultErr } from "#result"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { AuthenticationContext } from "./authenticationContext.js"
 import { authenticationContextGet } from "./authenticationContextGet.js"

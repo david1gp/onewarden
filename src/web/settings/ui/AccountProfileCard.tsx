@@ -1,14 +1,14 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { Badge } from "#ui/static/badge/Badge.jsx"
+import { Input } from "#ui/input/input/Input.jsx"
+import { Label } from "#ui/input/label/Label.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
+import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { CodeBlock } from "#ui/static/code/CodeBlock.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
-import { Label } from "#ui/input/label/Label.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AccountProfileCardProps, accountProfileCardStateCreate } from "./accountProfileCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element {
   const state = accountProfileCardStateCreate(props)

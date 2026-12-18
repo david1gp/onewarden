@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { getRoutesDemo } from "../../../src/web/demo/demo_url/getRoutesDemo.jsx"
 import { demoRouteAliases } from "../../../src/web/demo/demo_url/demoRouteAliases.js"
 import { demoRouteMatch } from "../../../src/web/demo/demo_url/demoRouteMatch.js"
+import { getRoutesDemo } from "../../../src/web/demo/demo_url/getRoutesDemo.jsx"
 import { pageNameDemo } from "../../../src/web/demo/demo_url/pageNameDemo.js"
 import type { PageRouteDemo } from "../../../src/web/demo/demo_url/pageRouteDemo.js"
 import { pageRouteDemo } from "../../../src/web/demo/demo_url/pageRouteDemo.js"

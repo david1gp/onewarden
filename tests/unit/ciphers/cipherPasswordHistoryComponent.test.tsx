@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { describe, expect, test } from "bun:test"
 import { render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { CipherPasswordHistoryList } from "../../../src/web/ciphers/ui/CipherPasswordHistoryList.jsx"
 
 describe("CipherPasswordHistory components", () => {

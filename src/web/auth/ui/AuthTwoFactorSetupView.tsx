@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
@@ -11,7 +12,6 @@ import {
   type AuthTwoFactorSetupViewProps,
   authTwoFactorSetupViewStateCreate,
 } from "./authTwoFactorSetupViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.Element {
   const state = authTwoFactorSetupViewStateCreate(props)

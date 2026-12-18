@@ -1,5 +1,5 @@
-import * as nodemailer from "nodemailer"
 import type { SendMailOptions } from "nodemailer"
+import * as nodemailer from "nodemailer"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"

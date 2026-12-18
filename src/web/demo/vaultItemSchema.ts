@@ -1,1 +1,1 @@
-export { vaultItemSchema, type VaultItem } from "../vault/model/vaultItemSchema.js"
+export { type VaultItem, vaultItemSchema } from "../vault/model/vaultItemSchema.js"

@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
+import type { Send } from "../../../src/server/contexts/sends/send.js"
 import { sendIsAccessible } from "../../../src/server/contexts/sends/sendIsAccessible.js"
 import { sendPasswordSet } from "../../../src/server/contexts/sends/sendPasswordSet.js"
 import { sendPasswordVerify } from "../../../src/server/contexts/sends/sendPasswordVerify.js"
-import type { Send } from "../../../src/server/contexts/sends/send.js"
 import { sendToJson } from "../../../src/server/contexts/sends/sendToJson.js"
 import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 

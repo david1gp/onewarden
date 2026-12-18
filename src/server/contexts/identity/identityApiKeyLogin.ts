@@ -1,9 +1,9 @@
 import { type Result } from "#result"
+import type { IdentityApiKeyLoginOptions } from "./identityApiKeyLoginOptions.js"
 import type { IdentityApiKeyTokenResponse } from "./identityApiKeyTokenResponseSchema.js"
 import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import { identityOrganizationApiKeyLogin } from "./identityOrganizationApiKeyLogin.js"
 import type { IdentityOrganizationApiKeyTokenResponse } from "./identityOrganizationApiKeyTokenResponseSchema.js"
-import type { IdentityApiKeyLoginOptions } from "./identityApiKeyLoginOptions.js"
 import { identityPersonalApiKeyLogin } from "./identityPersonalApiKeyLogin.js"
 import type { IdentityTokenRequest } from "./identityTokenRequestSchema.js"
 

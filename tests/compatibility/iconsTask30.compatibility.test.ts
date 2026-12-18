@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import manifest from "../../tools/compatibility/upstream-route-manifest.json"
 import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
+import manifest from "../../tools/compatibility/upstream-route-manifest.json"
 
 test("task 30 preserves both upstream icon route aliases", () => {
   const iconRoutes = manifest.routes.filter((route) => route.mount === "/icons")

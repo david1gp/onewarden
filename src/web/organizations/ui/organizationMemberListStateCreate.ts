@@ -1,8 +1,8 @@
 import { type Accessor, createMemo } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 import { organizationMemberRoleLabelResolve } from "../api/organizationMemberRoleLabelResolve.js"
 import { organizationMemberStatusLabelResolve } from "../api/organizationMemberStatusLabelResolve.js"
+import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
 
 export interface OrganizationMemberListProps {
   members: Accessor<OrganizationMember[]>

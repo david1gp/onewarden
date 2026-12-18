@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { InputS } from "#ui/input/input/InputS.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
 import { SelectSingleNative } from "#ui/input/select/SelectSingleNative.jsx"
@@ -9,7 +10,6 @@ import {
   type CipherCardFormSectionStateProps,
   cipherCardFormSectionStateCreate,
 } from "./cipherCardFormSectionStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherCardFormSection(props: CipherCardFormSectionStateProps): JSX.Element {
   const state = cipherCardFormSectionStateCreate(props)

@@ -1,7 +1,7 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
-import { cipherItemFromDemo } from "../../../src/web/ciphers/model/cipherItemFromDemo.js"
+import { flush } from "solid-js"
 import { webCipherPresentationAdapterCreate } from "../../../src/web/ciphers/actions/webCipherPresentationAdapterCreate.js"
+import { cipherItemFromDemo } from "../../../src/web/ciphers/model/cipherItemFromDemo.js"
 import type { VaultItem } from "../../../src/web/demo/vaultItemSchema.js"
 import { vaultWorkspaceStateCreate } from "../../../src/web/demo/vaultWorkspaceStateCreate.js"
 

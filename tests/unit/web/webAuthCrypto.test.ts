@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
 import { webAuthMasterKeyDerive } from "../../../src/web/auth/model/webAuthMasterKeyDerive.js"
 import { webAuthMasterPasswordHashDerive } from "../../../src/web/auth/model/webAuthMasterPasswordHashDerive.js"
-import { webAuthUserKeyUnlock } from "../../../src/web/auth/model/webAuthUserKeyUnlock.js"
 import { webAuthUserKeysGenerate } from "../../../src/web/auth/model/webAuthUserKeysGenerate.js"
+import { webAuthUserKeyUnlock } from "../../../src/web/auth/model/webAuthUserKeyUnlock.js"
 
 test("webAuth crypto derives master key and master password hash deterministically", async () => {
   const kdfMetadata = { kdfType: 0, iterations: 100_000, memory: null, parallelism: null }

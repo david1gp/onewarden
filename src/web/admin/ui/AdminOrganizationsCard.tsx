@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
@@ -7,7 +8,6 @@ import {
   type AdminOrganizationsCardProps,
   adminOrganizationsCardStateCreate,
 } from "./adminOrganizationsCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminOrganizationsCard(props: AdminOrganizationsCardProps): JSX.Element {
   const state = adminOrganizationsCardStateCreate(props)

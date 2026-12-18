@@ -1,7 +1,7 @@
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
-import type { AuthenticationClientVersion } from "./authenticationClientVersionSchema.js"
 import { authenticationClientVersionParse } from "./authenticationClientVersionParse.js"
+import type { AuthenticationClientVersion } from "./authenticationClientVersionSchema.js"
 
 export function authenticationClientVersionOptionalParse(
   value: string | undefined,

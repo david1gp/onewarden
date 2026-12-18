@@ -2,7 +2,7 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { twoFactor, type TwoFactorInsert } from "../../database/schema/twoFactor.js"
+import { type TwoFactorInsert, twoFactor } from "../../database/schema/twoFactor.js"
 import type { TwoFactorRecord } from "./twoFactorRecord.js"
 
 export function twoFactorRecordSave(database: DatabaseConnection, record: TwoFactorRecord): Result<void> {

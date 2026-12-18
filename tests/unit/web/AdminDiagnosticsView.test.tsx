@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { AdminDiagnosticsView } from "../../../src/web/admin/AdminDiagnosticsView.jsx"
 import { adminDemoStateCreate } from "../../../src/web/demo/adminDemoStateCreate.js"
 

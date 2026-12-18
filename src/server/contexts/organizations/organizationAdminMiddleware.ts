@@ -1,8 +1,8 @@
 import type { MiddlewareHandler } from "hono"
 import { apiErrorResponseCreate } from "../../../shared/api/apiErrorResponseCreate.js"
 import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
-import type { AuthenticationOptions } from "../authentication/authenticationOptions.js"
 import { authenticationGuardErrorCreate } from "../authentication/authenticationGuardErrorCreate.js"
+import type { AuthenticationOptions } from "../authentication/authenticationOptions.js"
 import { organizationGuardContextResolve } from "./organizationGuardContextResolve.js"
 import { organizationMembershipRoleCheck } from "./organizationMembershipRoleCheck.js"
 

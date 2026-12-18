@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
-import manifest from "../../tools/compatibility/upstream-route-manifest.json"
+import { notificationUpdateType } from "../../src/server/contexts/notifications/notificationUpdateType.js"
 import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
-import { notificationUpdateType } from "../../src/server/contexts/notifications/notificationUpdateType.js"
+import manifest from "../../tools/compatibility/upstream-route-manifest.json"
 
 const sendHandlers = new Set([
   "get_sends",

@@ -1,10 +1,10 @@
+import { and, eq, isNull } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { ssoAuth } from "../../database/schema/ssoAuth.js"
 import type { IdentitySsoAuth } from "./identitySsoAuth.js"
-import { and, eq, isNull } from "drizzle-orm"
 
 export function identitySsoAuthDelete(database: DatabaseConnection, auth: IdentitySsoAuth): Result<void> {
   const op = "identitySsoAuthDelete"

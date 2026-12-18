@@ -1,9 +1,9 @@
+import { type JSX } from "@solidjs/web"
 import { For } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type SettingsNavStateCreateProps, settingsNavStateCreate } from "./settingsNavStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function SettingsNav(props: SettingsNavStateCreateProps): JSX.Element {
   const state = settingsNavStateCreate(props)

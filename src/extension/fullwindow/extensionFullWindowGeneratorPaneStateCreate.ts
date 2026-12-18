@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { createMemo } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { passphraseGenerate } from "../../shared/crypto/passphraseGenerate.js"
@@ -5,7 +6,6 @@ import { passwordGenerate } from "../../shared/crypto/passwordGenerate.js"
 import { extensionGeneratorPreferencesDefault } from "../storage/extensionGeneratorPreferencesDefault.js"
 import type { ExtensionGeneratorPreferences } from "../storage/extensionGeneratorPreferencesSchema.js"
 import { extensionFullWindowGeneratorMode } from "./ExtensionFullWindowGeneratorMode.js"
-import { type JSX } from "@solidjs/web"
 
 type PasswordCopyStatus = "idle" | "copying" | "copied" | "error"
 

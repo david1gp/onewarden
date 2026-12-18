@@ -1,4 +1,4 @@
-import { expect, afterEach, test } from "bun:test"
+import { afterEach, expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import type { Result } from "#result"
 import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"

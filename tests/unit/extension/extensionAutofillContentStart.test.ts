@@ -14,7 +14,7 @@ function eventCreate<T extends (...args: never[]) => void>() {
 test("content lifecycle rescans mutations, handles SPA navigation, and tears down ephemeral UI", async () => {
   document.documentElement.innerHTML = `<head></head><body><input autocomplete="username"></body>`
   const detachedHost = document.createElement("div")
-  detachedHost.attachShadow({ mode: "open" }).innerHTML = `<span>component</span>`
+  detachedHost.attachShadow({ mode: "open" }).innerHTML = "<span>component</span>"
   document.body.append(detachedHost)
   const sent: unknown[] = []
   let observerDisconnects = 0

@@ -2,6 +2,7 @@ import type { KeyInput } from "jose"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
 import type { DatabaseConnection } from "../../database/database.js"
+import type { EventAdapter } from "../events/eventAdapter.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import type { IdentityMailAdapter } from "../identity/identityMailAdapter.js"
 import type { PushRelayAdapter } from "../push/pushRelayAdapter.js"
@@ -9,7 +10,6 @@ import type { AdminBackupAdapter } from "./adminBackupAdapter.js"
 import type { AdminConfig } from "./adminConfigSchema.js"
 import type { AdminConfigurationAdapter } from "./adminConfigurationAdapter.js"
 import type { AdminDiagnosticsAdapter } from "./adminDiagnosticsAdapter.js"
-import type { EventAdapter } from "../events/eventAdapter.js"
 
 export type AdminRouteOptions = {
   clock: Clock
