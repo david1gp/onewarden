@@ -50,8 +50,11 @@ describe("LabeledValueRow", () => {
     const row = screen.container.firstElementChild as HTMLElement
     expect(row.className).toContain("pb-0")
     expect(row.className).not.toContain("pb-2.5")
-    expect((row.firstElementChild?.firstElementChild as HTMLElement).className).toContain("text-red-500")
-    expect((row.firstElementChild?.lastElementChild as HTMLElement).className).toContain("font-mono")
+    const valueContent = row.firstElementChild as HTMLElement
+    const labelElement = valueContent.firstElementChild as HTMLElement
+    const valueElement = valueContent.lastElementChild as HTMLElement
+    expect(labelElement.className).toContain("text-red-500")
+    expect(valueElement.className).toContain("font-mono")
     expect((row.lastElementChild as HTMLElement).className).toContain("gap-4")
 
     screen.unmount()

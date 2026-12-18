@@ -88,7 +88,9 @@ test("credential prompt accepts a seed only through explicit manual entry", () =
     const shadow = (document.querySelector("[data-onewarden-autofill='credential-prompt']") as HTMLElement).shadowRoot
     const input = shadow?.querySelector("input") as HTMLInputElement
     input.value = secret
-    ;(shadow?.querySelector("button") as HTMLButtonElement).click()
+    const submitButton = shadow?.querySelector("button")
+    if (!(submitButton instanceof HTMLButtonElement)) throw new Error("TOTP prompt has no submit button")
+    submitButton.click()
     expect(submitted).toEqual({ decision: "accept", totp: secret })
     expect(shadow?.textContent).toContain("never enter a one-time code")
   } finally {

@@ -64,6 +64,7 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
 
       {/* Events Table / List */}
       <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the scrollable event table must be keyboard-focusable */}
         <section class="overflow-x-auto" tabindex="0" aria-label="Scrollable event log table">
           <table class="w-full text-left text-sm">
             <thead class="border-b border-slate-200 bg-slate-50 font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-300">

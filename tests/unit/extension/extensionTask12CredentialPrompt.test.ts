@@ -20,7 +20,9 @@ test("credential prompt exposes accessible add, change and at-risk actions", () 
       expect(dialog?.querySelector("button")?.textContent).toBe(
         prompt.kind === "add" ? "Add login" : prompt.kind === "change" ? "Change login" : "Not now",
       )
-      ;(dialog?.querySelector("button") as HTMLButtonElement).click()
+      const dismissOrAcceptButton = dialog?.querySelector("button")
+      if (!(dismissOrAcceptButton instanceof HTMLButtonElement)) throw new Error("Credential prompt has no action button")
+      dismissOrAcceptButton.click()
       expect(decisions).toEqual([prompt.kind === "atRisk" ? "dismiss" : "accept"])
       mounted.dismiss()
     }
