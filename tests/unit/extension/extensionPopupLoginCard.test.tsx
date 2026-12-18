@@ -54,7 +54,7 @@ test("ExtensionPopupLoginCard uses semantic field icons and preserves password i
   screen.unmount()
 })
 
-test("ExtensionPopupLoginCard spans its summary and lays out field actions in equal columns", () => {
+test("ExtensionPopupLoginCard spans its summary, stacks Edit and Fill, and lays out field copies in equal columns", () => {
   const screen = render(() => (
     <ExtensionPopupLoginCard
       login={{ ...login, name: "Northstar Mail" }}
@@ -79,8 +79,8 @@ test("ExtensionPopupLoginCard spans its summary and lays out field actions in eq
 
   expect(card.classList.contains("grid-cols-2")).toBe(true)
   expect(summary?.classList.contains("col-span-2")).toBe(true)
-  expect(screen.getByRole("heading", { name: "Northstar Mail" }).classList.contains("text-base")).toBe(true)
-  expect(edit.parentElement?.classList.contains("grid-cols-2")).toBe(true)
+  expect(screen.getByRole("heading", { name: "Northstar Mail" }).classList.contains("text-lg")).toBe(true)
+  expect(edit.parentElement?.classList.contains("grid-cols-1")).toBe(true)
   expect(edit.parentElement).toBe(fill.parentElement)
   expect(edit.classList.contains("w-full")).toBe(true)
   expect(fill.classList.contains("w-full")).toBe(true)
