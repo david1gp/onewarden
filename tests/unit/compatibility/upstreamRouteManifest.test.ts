@@ -5,7 +5,7 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import * as v from "valibot"
 import manifest from "../../../tools/compatibility/upstream-route-manifest.json"
-import { upstreamRouteManifestGenerate } from "../../../tools/compatibility/upstreamRouteManifestGenerate.js"
+import { upstreamRouteManifestGenerateAtRevision } from "../../../tools/compatibility/upstreamRouteManifestGenerate.js"
 
 const referenceRoot = "/home/david/opensource/vaultwarden"
 const manifestPath = resolve("tools/compatibility/upstream-route-manifest.json")
@@ -217,7 +217,7 @@ test("manifest generator reproduces the checked-in artifact byte-for-byte", asyn
   const generatedPath = join(temporaryDirectory, "manifest.json")
 
   try {
-    await upstreamRouteManifestGenerate(referenceRoot, generatedPath)
+    await upstreamRouteManifestGenerateAtRevision(referenceRoot, generatedPath)
     expect(await Bun.file(generatedPath).text()).toBe(await Bun.file(manifestPath).text())
   } finally {
     rmSync(temporaryDirectory, { force: true, recursive: true })
