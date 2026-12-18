@@ -181,12 +181,7 @@ describe("SSO first-login master password setup", () => {
     const harness = await connectorSetupHarnessCreate()
 
     let replaceStatePath: string | null = null
-    const originalReplaceState = window.history.replaceState
-    window.history.replaceState = (_data, _unused, url) => {
-      replaceStatePath = String(url)
-    }
 
-    let navigatedToVault = false
     const screen = render(() => (
       <AuthSsoConnectorView
         session={harness.session}
@@ -196,8 +191,8 @@ describe("SSO first-login master password setup", () => {
         pendingSetupStorage={harness.pendingSetupStorage}
         urlOverride={harness.url}
         nowMs={nowMs + 1000}
-        onNavigateToVault={() => {
-          navigatedToVault = true
+        navigateReplace={(path) => {
+          replaceStatePath = path
         }}
       />
     ))
@@ -215,7 +210,6 @@ describe("SSO first-login master password setup", () => {
     flush()
 
     await new Promise((r) => setTimeout(r, 2000))
-    window.history.replaceState = originalReplaceState
 
     const setPasswordRequest = harness.requests.find((r) => r.url.endsWith("/api/accounts/set-password"))
     expect(setPasswordRequest).toBeDefined()
@@ -268,7 +262,6 @@ describe("SSO first-login master password setup", () => {
     expect(unlockResult.success).toBe(true)
 
     expect(replaceStatePath).toBe("/")
-    expect(navigatedToVault).toBe(true)
 
     screen.unmount()
   }, 30_000)
