@@ -57,8 +57,11 @@ test("extension styles define every semantic color in light and dark themes", ()
   expect(extensionStyles).toContain('@import "./extensionThemeStyles.css"')
   expect(extensionThemeStyles).toContain(".extension-theme-root.dark")
 
+  // The light root and the dark root each define every color; later scoped overrides (for example
+  // the dark selected navigation text) may redefine a color, so the count is a lower bound.
   for (const color of semanticColors) {
-    expect(extensionThemeStyles.match(new RegExp(`--color-${color}:`, "g"))).toHaveLength(2)
+    const definitions = extensionThemeStyles.match(new RegExp(`--color-${color}:`, "g")) ?? []
+    expect(definitions.length).toBeGreaterThanOrEqual(2)
   }
 
   expect(extensionThemeStyles).toContain("--color-placeholder: var(--color-muted-foreground)")

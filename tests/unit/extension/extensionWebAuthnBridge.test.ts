@@ -319,49 +319,49 @@ test("content bridge excludes the configured OneWarden origin and forwards no pa
 test("content bridge excludes the OneWarden origin when first-run environment storage is unset", async () => {
   const listeners = new Set<unknown>()
   const sentMessages: unknown[] = []
-  const globalWithExtensionContext = globalThis as typeof globalThis & {
-    window?: unknown
-    document?: unknown
-    location?: unknown
-    chrome?: unknown
-    addEventListener?: (type: string, listener: unknown) => void
-    removeEventListener?: (type: string, listener: unknown) => void
-    postMessage?: (...args: unknown[]) => void
-  }
-  const previousWindow = globalWithExtensionContext.window
-  const previousDocument = globalWithExtensionContext.document
-  const previousLocation = globalWithExtensionContext.location
-  const previousChrome = globalWithExtensionContext.chrome
-  const previousAddEventListener = globalWithExtensionContext.addEventListener
-  const previousRemoveEventListener = globalWithExtensionContext.removeEventListener
-  const previousPostMessage = globalWithExtensionContext.postMessage
+  // Other suites may install DOM globals whose `location` setter navigates, so every global is redefined
+  // as a plain data property and its previous descriptor is restored afterwards.
+  const globalNames = [
+    "window",
+    "document",
+    "location",
+    "chrome",
+    "addEventListener",
+    "removeEventListener",
+    "postMessage",
+  ] as const
+  const previousDescriptors = new Map(
+    globalNames.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
+  )
+  const globalDefine = (name: (typeof globalNames)[number], value: unknown) =>
+    Object.defineProperty(globalThis, name, { value, configurable: true, writable: true })
 
-  globalWithExtensionContext.window = globalThis
-  globalWithExtensionContext.document = {
+  globalDefine("window", globalThis)
+  globalDefine("document", {
     contentType: "text/html",
     featurePolicy: { allowsFeature: () => true },
-  }
-  globalWithExtensionContext.location = {
+  })
+  globalDefine("location", {
     href: `${oneWardenOrigin}/vault`,
     origin: oneWardenOrigin,
     protocol: "https:",
     hostname: "onewarden.contentoren.de",
-  }
-  globalWithExtensionContext.chrome = {
+  })
+  globalDefine("chrome", {
     storage: { local: { get: async () => ({}) } },
     runtime: { sendMessage: async () => undefined },
-  }
-  globalWithExtensionContext.addEventListener = (_type, listener) => {
+  })
+  globalDefine("addEventListener", (_type: string, listener: unknown) => {
     listeners.add(listener)
     flush()
-  }
-  globalWithExtensionContext.removeEventListener = (_type, listener) => {
+  })
+  globalDefine("removeEventListener", (_type: string, listener: unknown) => {
     listeners.delete(listener)
     flush()
-  }
-  globalWithExtensionContext.postMessage = (message) => {
+  })
+  globalDefine("postMessage", (message: unknown) => {
     sentMessages.push(message)
-  }
+  })
 
   try {
     const cleanup = await extensionWebAuthnContentBridgeInstall()
@@ -370,19 +370,10 @@ test("content bridge excludes the OneWarden origin when first-run environment st
     expect(sentMessages).toHaveLength(0)
     cleanup()
   } finally {
-    if (previousWindow === undefined) delete globalWithExtensionContext.window
-    else globalWithExtensionContext.window = previousWindow
-    if (previousDocument === undefined) delete globalWithExtensionContext.document
-    else globalWithExtensionContext.document = previousDocument
-    if (previousLocation === undefined) delete globalWithExtensionContext.location
-    else globalWithExtensionContext.location = previousLocation
-    if (previousChrome === undefined) delete globalWithExtensionContext.chrome
-    else globalWithExtensionContext.chrome = previousChrome
-    if (previousAddEventListener === undefined) delete globalWithExtensionContext.addEventListener
-    else globalWithExtensionContext.addEventListener = previousAddEventListener
-    if (previousRemoveEventListener === undefined) delete globalWithExtensionContext.removeEventListener
-    else globalWithExtensionContext.removeEventListener = previousRemoveEventListener
-    if (previousPostMessage === undefined) delete globalWithExtensionContext.postMessage
-    else globalWithExtensionContext.postMessage = previousPostMessage
+    for (const name of globalNames) {
+      const descriptor = previousDescriptors.get(name)
+      if (descriptor === undefined) Reflect.deleteProperty(globalThis, name)
+      else Object.defineProperty(globalThis, name, descriptor)
+    }
   }
 })

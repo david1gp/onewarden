@@ -13,14 +13,7 @@ export interface AuthTwoFactorSetupViewProps {
 }
 
 export type ActiveSetupSection =
-  | null
-  | "authenticator"
-  | "email"
-  | "webauthn"
-  | "duo"
-  | "yubikey"
-  | "recovery"
-  | "rememberedDevices"
+  null | "authenticator" | "email" | "webauthn" | "duo" | "yubikey" | "recovery" | "rememberedDevices"
 
 export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewProps = {}) {
   const session = props.session ?? webAuthSessionDefault()

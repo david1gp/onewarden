@@ -1,7 +1,12 @@
-import { resolve } from "node:path"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import { join, resolve } from "node:path"
 
 const defaultReferenceRoot = "/home/david/opensource/vaultwarden"
 const defaultOutputPath = "tools/compatibility/upstream-route-manifest.json"
+
+/** Upstream Vaultwarden commit the checked-in route manifest was generated from. */
+export const upstreamRouteManifestRevision = "923f5d0b5eb7e223855031e35ba9606372ff5fa3"
 
 type RouteCondition =
   | "admin_disabled"
@@ -287,6 +292,23 @@ export async function upstreamRouteManifestGenerate(
   await Bun.write(outputPath, upstreamRouteManifestSerialize(manifest))
 }
 
+/**
+ * Generates the manifest from `upstreamRouteManifestRevision` regardless of the reference checkout's HEAD:
+ * the `src/api` tree of that commit is extracted into a temporary directory first.
+ */
+export async function upstreamRouteManifestGenerateAtRevision(
+  referenceRoot = defaultReferenceRoot,
+  outputPath = defaultOutputPath,
+): Promise<void> {
+  const temporaryDirectory = await mkdtemp(join(tmpdir(), "onewarden-route-reference-"))
+  try {
+    await Bun.$`git -C ${referenceRoot} archive ${upstreamRouteManifestRevision} src/api | tar -x -C ${temporaryDirectory}`
+    await upstreamRouteManifestGenerate(temporaryDirectory, outputPath)
+  } finally {
+    await rm(temporaryDirectory, { force: true, recursive: true })
+  }
+}
+
 if (import.meta.main) {
-  await upstreamRouteManifestGenerate()
+  await upstreamRouteManifestGenerateAtRevision()
 }

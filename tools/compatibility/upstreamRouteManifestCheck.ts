@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { upstreamRouteManifestGenerate } from "./upstreamRouteManifestGenerate.js"
+import { upstreamRouteManifestGenerateAtRevision, upstreamRouteManifestRevision } from "./upstreamRouteManifestGenerate.js"
 
 const defaultReferenceRoot = "/home/david/opensource/vaultwarden"
 const defaultManifestPath = "tools/compatibility/upstream-route-manifest.json"
@@ -14,11 +14,11 @@ export async function upstreamRouteManifestCheck(
   const generatedPath = join(temporaryDirectory, "manifest.json")
 
   try {
-    await upstreamRouteManifestGenerate(referenceRoot, generatedPath)
+    await upstreamRouteManifestGenerateAtRevision(referenceRoot, generatedPath)
     const [generated, checkedIn] = await Promise.all([readFile(generatedPath, "utf8"), readFile(manifestPath, "utf8")])
     if (generated !== checkedIn) {
       throw new Error(
-        `Checked-in route manifest is stale. Regenerate ${manifestPath} from ${referenceRoot} and review the route changes.`,
+        `Checked-in route manifest is stale. Regenerate ${manifestPath} from ${referenceRoot} at ${upstreamRouteManifestRevision} and review the route changes.`,
       )
     }
   } finally {
