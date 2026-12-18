@@ -1,6 +1,6 @@
+import { type JSX } from "@solidjs/web"
 import type { Accessor } from "solid-js"
 import { classMerge } from "#ui/utils/classMerge.js"
-import { type JSX } from "@solidjs/web"
 
 interface AuthErrorFeedbackProps {
   message: Accessor<string>

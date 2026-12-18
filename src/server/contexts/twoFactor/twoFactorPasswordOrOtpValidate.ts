@@ -1,9 +1,9 @@
 import { type Result } from "#result"
 import { passwordHashVerify } from "../../../shared/crypto/passwordHashVerify.js"
+import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import type { IdentityUser } from "../identity/identityUser.js"
-import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import { twoFactorProtectedActionValidate } from "./twoFactorProtectedActionValidate.js"
 
 export type TwoFactorPasswordOrOtp = {

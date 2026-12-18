@@ -1,14 +1,14 @@
+import { and, eq, inArray } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, eq, inArray } from "drizzle-orm"
 import { collections as collectionsTable } from "../../database/schema/collections.js"
 import { collectionsGroups } from "../../database/schema/collectionsGroups.js"
 import type { OrganizationCollectionAccessData } from "./organizationCollectionAccessDataSchema.js"
 import { organizationCollectionRevisionUpdate } from "./organizationCollectionRevisionUpdate.js"
-import { organizationGroupAffectedUserUuidsFind } from "./organizationGroupAffectedUserUuidsFind.js"
 import { organizationErrorCreate } from "./organizationErrorCreate.js"
+import { organizationGroupAffectedUserUuidsFind } from "./organizationGroupAffectedUserUuidsFind.js"
 
 export function organizationCollectionGroupAccessReplace(
   database: DatabaseConnection,

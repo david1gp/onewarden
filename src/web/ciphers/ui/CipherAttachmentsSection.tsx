@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
@@ -9,7 +10,6 @@ import {
   type CipherAttachmentsSectionStateProps,
   cipherAttachmentsSectionStateCreate,
 } from "./cipherAttachmentsSectionStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherAttachmentsSection(props: CipherAttachmentsSectionStateProps): JSX.Element {
   const state = cipherAttachmentsSectionStateCreate(props)

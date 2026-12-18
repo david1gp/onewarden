@@ -1,9 +1,9 @@
+import { type JSX } from "@solidjs/web"
 import { AuthTwoFactorChallengeCard } from "./AuthTwoFactorChallengeCard.jsx"
 import {
   type AuthTwoFactorChallengeViewProps,
   authTwoFactorChallengeViewStateCreate,
 } from "./authTwoFactorChallengeViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthTwoFactorChallengeView(props: AuthTwoFactorChallengeViewProps): JSX.Element {
   const state = authTwoFactorChallengeViewStateCreate(props)

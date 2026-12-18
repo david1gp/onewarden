@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { type Accessor, Show } from "solid-js"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
@@ -14,7 +15,6 @@ import type { AdminSettingsPasswordKey } from "./adminSettingsSchema.js"
 import { adminSettingsViewStateCreate } from "./adminSettingsViewStateCreate.js"
 import { AdminBackupCard } from "./ui/AdminBackupCard.jsx"
 import { AdminMailTestCard } from "./ui/AdminMailTestCard.jsx"
-import { type JSX } from "@solidjs/web"
 
 type SettingFrameProps = {
   id: string

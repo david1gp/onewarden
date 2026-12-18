@@ -1,5 +1,5 @@
-import type { IdentityUser } from "./identityUser.js"
 import type { UserRow } from "../../database/schema/users.js"
+import type { IdentityUser } from "./identityUser.js"
 
 export function identityUserFromRow(row: UserRow): IdentityUser {
   return {

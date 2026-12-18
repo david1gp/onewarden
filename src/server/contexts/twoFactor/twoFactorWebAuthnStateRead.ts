@@ -2,8 +2,8 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { TwoFactorWebAuthnState } from "./twoFactorAdapters.js"
-import { twoFactorWebAuthnOriginResolve } from "./twoFactorWebAuthnOriginResolve.js"
 import { twoFactorPersistedJsonParse } from "./twoFactorPersistedJsonParse.js"
+import { twoFactorWebAuthnOriginResolve } from "./twoFactorWebAuthnOriginResolve.js"
 import { twoFactorWebAuthnStateSchema } from "./twoFactorWebAuthnStateSchema.js"
 
 export function twoFactorWebAuthnStateRead(data: string): Result<TwoFactorWebAuthnState> {

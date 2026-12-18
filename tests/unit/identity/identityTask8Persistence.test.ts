@@ -6,8 +6,8 @@ import { identitySsoAuthFindByCode } from "../../../src/server/contexts/identity
 import { identitySsoAuthFindByState } from "../../../src/server/contexts/identity/identitySsoAuthFindByState.js"
 import { identitySsoAuthSave } from "../../../src/server/contexts/identity/identitySsoAuthSave.js"
 import { identitySsoUserSave } from "../../../src/server/contexts/identity/identitySsoUserSave.js"
-import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import type { DatabaseConnection } from "../../../src/server/database/database.js"
+import { databaseClose } from "../../../src/server/database/databaseClose.js"
 import { databaseTestCreate } from "../../../src/server/database/databaseTestCreate.js"
 import { clockTestCreate } from "../../../src/shared/clock/clockTestCreate.js"
 

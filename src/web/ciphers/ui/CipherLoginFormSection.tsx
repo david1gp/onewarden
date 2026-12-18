@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { InputS } from "#ui/input/input/InputS.jsx"
@@ -12,7 +13,6 @@ import {
   type CipherLoginFormSectionStateProps,
   cipherLoginFormSectionStateCreate,
 } from "./cipherLoginFormSectionStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps): JSX.Element {
   const state = cipherLoginFormSectionStateCreate(props)

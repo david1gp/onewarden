@@ -1,13 +1,13 @@
+import { eq } from "drizzle-orm"
 import { type Result } from "#result"
-import { resultCreate } from "../../../shared/result/resultCreate.js"
-import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import type { RsaKeyPair } from "../../../shared/crypto/rsaKeyPair.js"
 import { rsaKeyPairGenerate } from "../../../shared/crypto/rsaKeyPairGenerate.js"
 import { rsaPrivateKeyLoad } from "../../../shared/crypto/rsaPrivateKeyLoad.js"
 import { rsaPublicKeyLoad } from "../../../shared/crypto/rsaPublicKeyLoad.js"
+import { resultCreate } from "../../../shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { identitySigningKeys, type IdentitySigningKeyInsert } from "../../database/schema/identitySigningKeys.js"
-import type { RsaKeyPair } from "../../../shared/crypto/rsaKeyPair.js"
-import { eq } from "drizzle-orm"
+import { type IdentitySigningKeyInsert, identitySigningKeys } from "../../database/schema/identitySigningKeys.js"
 
 export function identityTokenKeyPairResolve(database: DatabaseConnection | undefined): Result<RsaKeyPair> {
   const op = "identityTokenKeyPairResolve"

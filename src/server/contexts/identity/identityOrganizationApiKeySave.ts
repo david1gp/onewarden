@@ -2,7 +2,7 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { organizationApiKey, type OrganizationApiKeyInsert } from "../../database/schema/organizationApiKey.js"
+import { type OrganizationApiKeyInsert, organizationApiKey } from "../../database/schema/organizationApiKey.js"
 import type { IdentityOrganizationApiKey } from "./identityOrganizationApiKey.js"
 
 export function identityOrganizationApiKeySave(

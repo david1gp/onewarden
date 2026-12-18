@@ -1,8 +1,8 @@
 import { type Result } from "#result"
-import type { Send } from "./send.js"
 import { passwordHashCreate } from "../../../shared/crypto/passwordHashCreate.js"
 import { secureRandomBytes } from "../../../shared/crypto/secureRandomBytes.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
+import type { Send } from "./send.js"
 
 const SEND_PASSWORD_ITERATIONS = 100_000
 

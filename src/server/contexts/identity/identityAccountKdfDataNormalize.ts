@@ -1,8 +1,8 @@
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
-import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import type { IdentityAccountKdf } from "./identityAccountKdf.js"
 import type { IdentityAccountKdfData } from "./identityAccountKdfDataSchema.js"
+import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 
 export function identityAccountKdfDataNormalize(data: IdentityAccountKdfData): Result<IdentityAccountKdf> {
   const kdf = data.kdf ?? data.kdfType

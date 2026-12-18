@@ -1,5 +1,5 @@
 import type { BadgeVariant } from "#ui/static/badge/badgeCva.jsx"
-import { organizationMemberStatus, type OrganizationMemberStatus } from "../schemas/organizationMemberStatus.js"
+import { type OrganizationMemberStatus, organizationMemberStatus } from "../schemas/organizationMemberStatus.js"
 
 export function organizationMemberStatusLabelResolve(status: number | OrganizationMemberStatus): {
   label: string

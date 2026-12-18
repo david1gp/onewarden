@@ -1,9 +1,9 @@
+import { lt } from "drizzle-orm"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { lt } from "drizzle-orm"
 import { event as eventTable } from "../../database/schema/event.js"
 
 export function eventPurge(

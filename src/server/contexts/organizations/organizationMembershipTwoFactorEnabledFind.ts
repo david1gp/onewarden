@@ -1,8 +1,8 @@
+import { and, count, eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, count, eq } from "drizzle-orm"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 
 export function organizationMembershipTwoFactorEnabledFind(

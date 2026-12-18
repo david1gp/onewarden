@@ -228,6 +228,7 @@ export function buttonCva2(variant: ButtonVariant = buttonVariant.ghost, ...cust
 }
 
 export function buttonCvaIconOnly(
+  // biome-ignore lint/style/useDefaultParameterLast: optional variant keeps the existing positional call signature
   variant: ButtonVariant = buttonVariant.ghost,
   isLoading: boolean | undefined,
   isDisabled: boolean | undefined,

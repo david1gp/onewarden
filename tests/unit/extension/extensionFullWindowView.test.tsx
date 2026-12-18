@@ -1,10 +1,10 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { mdiAccountPlus } from "@adaptive-ds/mdi/mdiAccountPlus.js"
 import { mdiLock } from "@adaptive-ds/mdi/mdiLock.js"
 import { mdiLogout } from "@adaptive-ds/mdi/mdiLogout.js"
 import { mdiSync } from "@adaptive-ds/mdi/mdiSync.js"
 import { fireEvent, render, within } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import type { ExtensionLogin } from "../../../src/extension/ExtensionLogin.js"
 import type { ExtensionFullWindowCommands } from "../../../src/extension/fullwindow/ExtensionFullWindowCommands.js"
 import {

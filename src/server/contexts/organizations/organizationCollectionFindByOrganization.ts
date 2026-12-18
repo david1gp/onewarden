@@ -1,8 +1,8 @@
+import { eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { eq } from "drizzle-orm"
 import { collections } from "../../database/schema/collections.js"
 import type { OrganizationCollection } from "./organizationCollection.js"
 

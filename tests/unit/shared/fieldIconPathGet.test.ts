@@ -1,3 +1,4 @@
+import { expect, test } from "bun:test"
 import { mdiAccountOutline } from "@adaptive-ds/mdi/mdiAccountOutline.js"
 import { mdiEmailOutline } from "@adaptive-ds/mdi/mdiEmailOutline.js"
 import { mdiFormTextboxPassword } from "@adaptive-ds/mdi/mdiFormTextboxPassword.js"
@@ -7,7 +8,6 @@ import { mdiKeyVariant } from "@adaptive-ds/mdi/mdiKeyVariant.js"
 import { mdiTextBoxOutline } from "@adaptive-ds/mdi/mdiTextBoxOutline.js"
 import { mdiTwoFactorAuthentication } from "@adaptive-ds/mdi/mdiTwoFactorAuthentication.js"
 import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
-import { expect, test } from "bun:test"
 import { fieldIconPathGet } from "../../../src/shared/field/fieldIconPathGet.js"
 
 test("fieldIconPathGet resolves shared semantic vault field icons", () => {

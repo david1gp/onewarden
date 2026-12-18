@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
+import type { PageNameDemo } from "./demo_url/pageNameDemo.js"
 import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import { vaultAvailableCollectionsResolve } from "./vaultAvailableCollectionsResolve.js"
-import type { VaultItem } from "./vaultItemSchema.js"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
-import type { PageNameDemo } from "./demo_url/pageNameDemo.js"
-import { type JSX } from "@solidjs/web"
+import type { VaultItem } from "./vaultItemSchema.js"
 
 type DemoSelectedVaultItemProps = {
   currentDemo: PageNameDemo

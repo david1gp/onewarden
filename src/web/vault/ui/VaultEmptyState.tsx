@@ -1,9 +1,9 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type VaultEmptyStateProps, vaultEmptyStateStateCreate } from "./vaultEmptyStateStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function VaultEmptyState(props: VaultEmptyStateProps = {}): JSX.Element {
   const state = vaultEmptyStateStateCreate(props)

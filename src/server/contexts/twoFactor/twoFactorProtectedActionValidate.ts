@@ -1,15 +1,15 @@
+import { and, eq } from "drizzle-orm"
 import { type Result } from "#result"
+import type { Clock } from "../../../shared/clock/clock.js"
+import { constantTimeStringsEqual } from "../../../shared/crypto/constantTimeStringsEqual.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { constantTimeStringsEqual } from "../../../shared/crypto/constantTimeStringsEqual.js"
-import type { Clock } from "../../../shared/clock/clock.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 import { twoFactorPersistedJsonParse } from "./twoFactorPersistedJsonParse.js"
 import { twoFactorProtectedActionDataSchema } from "./twoFactorProtectedActionDataSchema.js"
 import { twoFactorProviderType } from "./twoFactorProviderType.js"
-import { and, eq } from "drizzle-orm"
 
 export function twoFactorProtectedActionValidate(
   database: DatabaseConnection,

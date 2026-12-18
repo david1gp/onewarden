@@ -1,10 +1,10 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import type { SsoAuthRow } from "../../database/schema/ssoAuth.js"
 import type { IdentitySsoAuth } from "./identitySsoAuth.js"
 import { identitySsoAuthenticatedUserSchema } from "./identitySsoAuthenticatedUserSchema.js"
-import type { SsoAuthRow } from "../../database/schema/ssoAuth.js"
 import { identitySsoCodeResponseErrorSchema } from "./identitySsoCodeResponseErrorSchema.js"
 
 export function identitySsoAuthFromRow(row: SsoAuthRow): Result<IdentitySsoAuth> {

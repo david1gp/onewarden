@@ -4,16 +4,16 @@ import { extensionFido2CredentialDecrypt } from "../../../extension/crypto/exten
 import { bitwardenCipherStringDecrypt } from "../../../shared/crypto/bitwardenCipherStringDecrypt.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import { bitwardenAccountEncryptedJsonEnvelopeKeyValidate } from "./bitwardenAccountEncryptedJsonEnvelopeKeyValidate.js"
+import { bitwardenAccountEncryptedJsonEnvelopeReferencesValidate } from "./bitwardenAccountEncryptedJsonEnvelopeReferencesValidate.js"
+import {
+  type BitwardenAccountEncryptedJsonEnvelope,
+  bitwardenAccountEncryptedJsonEnvelopeSchema,
+} from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
+import { bitwardenAccountEncryptedJsonSensitiveValueClear } from "./bitwardenAccountEncryptedJsonSensitiveValueClear.js"
 import type { BitwardenJsonItem } from "./bitwardenJsonItemSchema.js"
 import type { BitwardenJsonPayload } from "./bitwardenJsonPayloadSchema.js"
 import { bitwardenJsonPayloadSchema } from "./bitwardenJsonPayloadSchema.js"
-import {
-  bitwardenAccountEncryptedJsonEnvelopeSchema,
-  type BitwardenAccountEncryptedJsonEnvelope,
-} from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
-import { bitwardenAccountEncryptedJsonEnvelopeKeyValidate } from "./bitwardenAccountEncryptedJsonEnvelopeKeyValidate.js"
-import { bitwardenAccountEncryptedJsonEnvelopeReferencesValidate } from "./bitwardenAccountEncryptedJsonEnvelopeReferencesValidate.js"
-import { bitwardenAccountEncryptedJsonSensitiveValueClear } from "./bitwardenAccountEncryptedJsonSensitiveValueClear.js"
 
 type AccountItem = BitwardenAccountEncryptedJsonEnvelope["items"][number]
 type AccountLogin = NonNullable<AccountItem["login"]>

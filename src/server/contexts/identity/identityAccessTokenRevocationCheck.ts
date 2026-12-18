@@ -2,8 +2,8 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { identityDeviceFindByUuidAndUser } from "./identityDeviceFindByUuidAndUser.js"
 import type { IdentityAccessTokenClaims } from "./identityAccessTokenClaimsSchema.js"
+import { identityDeviceFindByUuidAndUser } from "./identityDeviceFindByUuidAndUser.js"
 import { identityUserFindByUuid } from "./identityUserFindByUuid.js"
 
 export function identityAccessTokenRevocationCheck(

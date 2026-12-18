@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { extensionPasskeyConsentUiCreate } from "../../../src/extension/passkey/extensionPasskeyConsentUiCreate.js"
 import type { ExtensionPasskeyConsentContext } from "../../../src/extension/passkey/extensionPasskeyConsentContextSchema.js"
+import { extensionPasskeyConsentUiCreate } from "../../../src/extension/passkey/extensionPasskeyConsentUiCreate.js"
 import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../src/shared/result/resultErrorCreate.js"
 

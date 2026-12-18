@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -9,7 +10,6 @@ import { SeparatorWithText } from "#ui/static/separator/SeparatorWithText.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { AuthErrorFeedback } from "./AuthErrorFeedback.jsx"
 import { type AuthVerifyEmailViewProps, authVerifyEmailViewStateCreate } from "./authVerifyEmailViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthVerifyEmailView(props: AuthVerifyEmailViewProps): JSX.Element {
   const state = authVerifyEmailViewStateCreate(props)

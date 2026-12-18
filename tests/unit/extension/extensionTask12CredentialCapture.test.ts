@@ -47,7 +47,9 @@ const request = {
   password: "new-password",
 }
 
-afterEach(() => document.documentElement.replaceChildren(document.createElement("head"), document.createElement("body")))
+afterEach(() =>
+  document.documentElement.replaceChildren(document.createElement("head"), document.createElement("body")),
+)
 
 describe("task 12 credential comparison", () => {
   test("returns no prompt for unchanged credentials and a guarded change plan for a changed password", () => {
@@ -101,9 +103,9 @@ describe("task 12 credential comparison", () => {
 
   test("bounds strict capture contracts", () => {
     expect(v.safeParse(extensionCredentialCaptureRequestSchema, request).success).toBe(true)
-    expect(v.safeParse(extensionCredentialCaptureRequestSchema, { ...request, password: "x".repeat(4_097) }).success).toBe(
-      false,
-    )
+    expect(
+      v.safeParse(extensionCredentialCaptureRequestSchema, { ...request, password: "x".repeat(4_097) }).success,
+    ).toBe(false)
     expect(v.safeParse(extensionCredentialCaptureRequestSchema, { ...request, totp: "123456" }).success).toBe(false)
   })
 })
@@ -194,7 +196,9 @@ test("content suppresses delayed submit and correlated network duplicates but pe
     now += 31_000
     form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }))
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(sent.filter((message) => (message as { type?: string }).type === "autofill.credentialCapture")).toHaveLength(3)
+    expect(sent.filter((message) => (message as { type?: string }).type === "autofill.credentialCapture")).toHaveLength(
+      3,
+    )
     stop()
   } finally {
     Date.now = dateNow
@@ -211,10 +215,12 @@ test("page bridge reports POST, PUT and PATCH metadata without reading or changi
     calls.push({ input, init })
     return new Response(null, { status: 204 })
   }) as typeof page.fetch
-  const stop = extensionCredentialNetworkBridgeStart(page as unknown as Window & {
-    XMLHttpRequest: typeof XMLHttpRequest
-    HTMLFormElement: typeof HTMLFormElement
-  })
+  const stop = extensionCredentialNetworkBridgeStart(
+    page as unknown as Window & {
+      XMLHttpRequest: typeof XMLHttpRequest
+      HTMLFormElement: typeof HTMLFormElement
+    },
+  )
   await page.fetch("/post", { method: "POST", body: body as unknown as BodyInit })
   await page.fetch("/put", { method: "PUT" })
   await page.fetch("/patch", { method: "PATCH" })
@@ -241,10 +247,12 @@ test("page bridge reports XHR method and URL metadata while passing the body thr
   }
   page.postMessage = ((message: unknown) => reports.push(message)) as typeof page.postMessage
   page.XMLHttpRequest = FakeXMLHttpRequest as unknown as typeof page.XMLHttpRequest
-  const stop = extensionCredentialNetworkBridgeStart(page as unknown as Window & {
-    XMLHttpRequest: typeof XMLHttpRequest
-    HTMLFormElement: typeof HTMLFormElement
-  })
+  const stop = extensionCredentialNetworkBridgeStart(
+    page as unknown as Window & {
+      XMLHttpRequest: typeof XMLHttpRequest
+      HTMLFormElement: typeof HTMLFormElement
+    },
+  )
   const body = { privateValue: "must-pass-through-unchanged" }
   const xhr = new FakeXMLHttpRequest()
   xhr.open("PATCH", "/session")

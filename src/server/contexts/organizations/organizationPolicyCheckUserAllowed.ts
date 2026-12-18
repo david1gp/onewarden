@@ -1,7 +1,7 @@
+import { and, count, eq, inArray, ne } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, count, eq, ne, inArray } from "drizzle-orm"
 import { twoFactor } from "../../database/schema/twoFactor.js"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 import { organizationErrorCreate } from "./organizationErrorCreate.js"

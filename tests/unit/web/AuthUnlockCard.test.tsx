@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
-import { fireEvent, render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
+import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { AuthUnlockCard } from "../../../src/web/auth/ui/AuthUnlockCard.jsx"
 
 test("AuthUnlockCard renders unlock prompt, accepts password, and triggers onSubmit", async () => {

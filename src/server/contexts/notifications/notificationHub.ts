@@ -1,5 +1,5 @@
-import type { NotificationAnonymousConnectionRegistry } from "./notificationAnonymousConnectionRegistry.js"
 import type { NotificationAdapter } from "./notificationAdapter.js"
+import type { NotificationAnonymousConnectionRegistry } from "./notificationAnonymousConnectionRegistry.js"
 import type { NotificationConnectionRegistry } from "./notificationConnectionRegistry.js"
 import type { NotificationWebSocketData } from "./notificationWebSocketData.js"
 import type { NotificationWebSocketServer } from "./notificationWebSocketServer.js"

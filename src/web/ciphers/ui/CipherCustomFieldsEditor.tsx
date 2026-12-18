@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -11,7 +12,6 @@ import {
   type CipherCustomFieldsEditorStateProps,
   cipherCustomFieldsEditorStateCreate,
 } from "./cipherCustomFieldsEditorStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherCustomFieldsEditor(props: CipherCustomFieldsEditorStateProps): JSX.Element {
   const state = cipherCustomFieldsEditorStateCreate(props)

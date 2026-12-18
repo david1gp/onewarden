@@ -1,8 +1,8 @@
+import type { IdentityAccessTokenClaims } from "./identityAccessTokenClaimsSchema.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
 import type { IdentityDevice } from "./identityDevice.js"
 import { identityDeviceTypeName } from "./identityDeviceTypeName.js"
 import type { IdentityUser } from "./identityUser.js"
-import type { IdentityAccessTokenClaims } from "./identityAccessTokenClaimsSchema.js"
 
 export function identityAccessTokenClaimsCreate(
   device: IdentityDevice,

@@ -1,5 +1,5 @@
-import type { OrganizationSsoConfig } from "./organizationSsoConfig.js"
 import type { OrganizationSsoConfigRow } from "../../database/schema/organizationSsoConfigs.js"
+import type { OrganizationSsoConfig } from "./organizationSsoConfig.js"
 
 export function organizationSsoConfigFromRow(row: OrganizationSsoConfigRow): OrganizationSsoConfig {
   return {

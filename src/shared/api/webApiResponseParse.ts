@@ -1,5 +1,5 @@
-import { type Result, resultTryParsingFetchErr, type ResultErr } from "#result"
 import * as v from "valibot"
+import { type Result, type ResultErr, resultTryParsingFetchErr } from "#result"
 import { resultCreate } from "../result/resultCreate.js"
 import { resultErrorCreate } from "../result/resultErrorCreate.js"
 

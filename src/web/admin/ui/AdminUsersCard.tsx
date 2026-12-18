@@ -1,12 +1,12 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
-import { Badge } from "#ui/static/badge/Badge.jsx"
+import { Input } from "#ui/input/input/Input.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
+import { Badge } from "#ui/static/badge/Badge.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AdminUsersCardProps, adminUsersCardStateCreate } from "./adminUsersCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
   const state = adminUsersCardStateCreate(props)

@@ -1,10 +1,10 @@
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
-import type { cipherDialogStateCreate } from "../../ciphers/ui/cipherDialogStateCreate.js"
 import type { CipherItem } from "../../ciphers/schemas/cipherItemSchema.js"
+import type { cipherDialogStateCreate } from "../../ciphers/ui/cipherDialogStateCreate.js"
+import type { VaultItem } from "../../demo/vaultItemSchema.js"
 import type { VaultCollection } from "../model/vaultCollectionSchema.js"
 import type { VaultFolder } from "../model/vaultFolderSchema.js"
 import type { VaultItemCategory } from "../model/vaultItemCategorySchema.js"
-import type { VaultItem } from "../../demo/vaultItemSchema.js"
 
 export interface VaultWorkspaceViewProps {
   readonly idPrefix?: string

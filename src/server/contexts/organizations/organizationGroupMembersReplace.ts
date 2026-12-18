@@ -1,13 +1,13 @@
+import { and, eq, inArray } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, eq, inArray } from "drizzle-orm"
 import { groupsUsers } from "../../database/schema/groupsUsers.js"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 import { organizationCollectionRevisionUpdate } from "./organizationCollectionRevisionUpdate.js"
-import { organizationGroupAffectedUserUuidsFind } from "./organizationGroupAffectedUserUuidsFind.js"
 import { organizationErrorCreate } from "./organizationErrorCreate.js"
+import { organizationGroupAffectedUserUuidsFind } from "./organizationGroupAffectedUserUuidsFind.js"
 
 export function organizationGroupMembersReplace(
   database: DatabaseConnection,

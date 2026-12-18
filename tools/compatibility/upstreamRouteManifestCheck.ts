@@ -1,7 +1,10 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { upstreamRouteManifestGenerateAtRevision, upstreamRouteManifestRevision } from "./upstreamRouteManifestGenerate.js"
+import {
+  upstreamRouteManifestGenerateAtRevision,
+  upstreamRouteManifestRevision,
+} from "./upstreamRouteManifestGenerate.js"
 
 const defaultReferenceRoot = "/home/david/opensource/vaultwarden"
 const defaultManifestPath = "tools/compatibility/upstream-route-manifest.json"

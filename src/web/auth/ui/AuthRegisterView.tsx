@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -9,7 +10,6 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { AuthErrorFeedback } from "./AuthErrorFeedback.jsx"
 import { type AuthRegisterViewProps, authRegisterViewStateCreate } from "./authRegisterViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AuthRegisterView(props: AuthRegisterViewProps): JSX.Element {
   const state = authRegisterViewStateCreate(props)

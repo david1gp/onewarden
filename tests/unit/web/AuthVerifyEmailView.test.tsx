@@ -1,5 +1,5 @@
-import { fireEvent, render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
+import { fireEvent, render } from "@solidjs/testing-library"
 import { AuthVerifyEmailView } from "../../../src/web/auth/ui/AuthVerifyEmailView.jsx"
 
 test("AuthVerifyEmailView renders form and handles verification token input", async () => {

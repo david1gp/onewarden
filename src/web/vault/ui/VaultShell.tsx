@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
@@ -6,7 +7,6 @@ import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { VaultEmptyState } from "./VaultEmptyState.jsx"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import type { VaultShellViewProps } from "./vaultShellViewProps.js"
-import { type JSX } from "@solidjs/web"
 
 export function VaultShell(props: VaultShellViewProps): JSX.Element {
   const { actions, state } = props

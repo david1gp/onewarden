@@ -1,14 +1,14 @@
+import { type JSX } from "@solidjs/web"
 import { Show, untrack } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
+import { CipherDialogView } from "../../ciphers/ui/CipherDialogView.jsx"
 import { VaultEntryDetail } from "../../demo/VaultEntryDetail.jsx"
 import { VaultEntryList } from "../../demo/VaultEntryList.jsx"
 import { VaultItemForm } from "../../demo/VaultItemForm.jsx"
 import { VaultNav } from "../../demo/VaultNav.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import type { VaultWorkspaceViewProps } from "./vaultWorkspaceViewProps.js"
-import { CipherDialogView } from "../../ciphers/ui/CipherDialogView.jsx"
-import { type JSX } from "@solidjs/web"
 
 export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
   // The workspace controller has the lifetime of this mounted vault surface.

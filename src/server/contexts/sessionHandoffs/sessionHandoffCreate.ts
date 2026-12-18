@@ -9,8 +9,8 @@ import type { SessionHandoffCreateRequest } from "../../../shared/sessionHandoff
 import type { SessionHandoffCreateResponse } from "../../../shared/sessionHandoff/sessionHandoffCreateResponseSchema.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import {
-  extensionSessionHandoffs,
   type ExtensionSessionHandoffInsert,
+  extensionSessionHandoffs,
 } from "../../database/schema/extensionSessionHandoffs.js"
 
 const sessionHandoffLifetimeMilliseconds = 45_000

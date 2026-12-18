@@ -1,11 +1,11 @@
 import type { MiddlewareHandler } from "hono"
 import { apiErrorResponseCreate } from "../../../shared/api/apiErrorResponseCreate.js"
 import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
-import type { AuthenticationOptions } from "../authentication/authenticationOptions.js"
 import { authenticationGuardErrorCreate } from "../authentication/authenticationGuardErrorCreate.js"
-import { organizationGuardContextResolve } from "./organizationGuardContextResolve.js"
+import type { AuthenticationOptions } from "../authentication/authenticationOptions.js"
 import { collectionIdResolve } from "./collectionIdResolve.js"
 import { organizationCollectionManageableByUser } from "./organizationCollectionManageableByUser.js"
+import { organizationGuardContextResolve } from "./organizationGuardContextResolve.js"
 import { organizationMembershipRoleCheck } from "./organizationMembershipRoleCheck.js"
 
 export function organizationManagerMiddleware(

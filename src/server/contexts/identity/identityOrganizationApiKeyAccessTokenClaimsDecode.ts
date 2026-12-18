@@ -1,13 +1,13 @@
 import type { KeyInput } from "jose"
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { jwtVerify } from "../../../shared/crypto/jwtVerify.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import {
-  identityOrganizationApiKeyAccessTokenClaimsSchema,
   type IdentityOrganizationApiKeyAccessTokenClaims,
+  identityOrganizationApiKeyAccessTokenClaimsSchema,
 } from "./identityOrganizationApiKeyAccessTokenClaimsSchema.js"
 
 export async function identityOrganizationApiKeyAccessTokenClaimsDecode(

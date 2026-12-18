@@ -166,7 +166,15 @@ test("cipher, sync, and revision contracts accept encrypted login data and custo
       policies: [],
       ciphers: [
         cipher,
-        { id: "note-id", type: 2, name: "encrypted note", notes: null, login: null, secureNote: { type: 0 }, fields: [] },
+        {
+          id: "note-id",
+          type: 2,
+          name: "encrypted note",
+          notes: null,
+          login: null,
+          secureNote: { type: 0 },
+          fields: [],
+        },
       ],
       domains: null,
       sends: [],

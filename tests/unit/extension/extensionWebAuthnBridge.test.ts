@@ -1,5 +1,5 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
+import { flush } from "solid-js"
 import { extensionWebAuthnBackgroundBridgeCreate } from "../../../src/extension/webauthn/extensionWebAuthnBackgroundBridgeCreate.js"
 import { extensionWebAuthnContentBridgeInstall } from "../../../src/extension/webauthn/extensionWebAuthnContentBridge.js"
 import { extensionWebAuthnPageBridgeInstall } from "../../../src/extension/webauthn/extensionWebAuthnPageBridge.js"

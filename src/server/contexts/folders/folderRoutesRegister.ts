@@ -9,6 +9,7 @@ import type { AuthenticationContext } from "../authentication/authenticationCont
 import { authenticationDatabaseRequestContextResolve } from "../authentication/authenticationDatabaseRequestContextResolve.js"
 import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
 import { authenticationMiddlewareCreate } from "../authentication/authenticationMiddlewareCreate.js"
+import { pushRelayFolderUpdate } from "../push/pushRelayFolderUpdate.js"
 import { folderCreate } from "./folderCreate.js"
 import { folderDataSchema } from "./folderDataSchema.js"
 import { folderDelete } from "./folderDelete.js"
@@ -21,7 +22,6 @@ import type { FolderRouteOptions } from "./folderRouteOptions.js"
 import { folderToJson } from "./folderToJson.js"
 import { folderUpdate } from "./folderUpdate.js"
 import { folderUpdateType } from "./folderUpdateType.js"
-import { pushRelayFolderUpdate } from "../push/pushRelayFolderUpdate.js"
 
 const folderPathSchema = v.object({ folder_id: v.string() })
 

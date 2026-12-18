@@ -1,6 +1,6 @@
+import { type JSX } from "@solidjs/web"
 import { WebCipherDetailView } from "../ciphers/ui/WebCipherDetailView.jsx"
 import { type VaultEntryDetailStateProps, vaultEntryDetailStateCreate } from "./vaultEntryDetailStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function VaultEntryDetail(props: VaultEntryDetailStateProps): JSX.Element {
   const state = vaultEntryDetailStateCreate(props)

@@ -1,6 +1,6 @@
+import type { CipherPresentationAdapter } from "../ui/cipherPresentationAdapter.js"
 import type { CipherApiClientOptions } from "./cipherApiClientCreate.js"
 import { cipherApiClientCreate } from "./cipherApiClientCreate.js"
-import type { CipherPresentationAdapter } from "../ui/cipherPresentationAdapter.js"
 
 export function webCipherPresentationAdapterCreate(options: CipherApiClientOptions = {}): CipherPresentationAdapter {
   const client = cipherApiClientCreate(options)

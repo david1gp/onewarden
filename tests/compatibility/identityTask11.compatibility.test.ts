@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { databaseClose } from "../../src/server/database/databaseClose.js"
 import { databaseTestCreate } from "../../src/server/database/databaseTestCreate.js"
+import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
 import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
 

@@ -1,15 +1,15 @@
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
-import { ExtensionButtonIcon } from "../../../src/extension/ui/ExtensionButtonIcon.jsx"
 import { ExtensionBadge } from "../../../src/extension/ui/ExtensionBadge.jsx"
+import { ExtensionButtonIcon } from "../../../src/extension/ui/ExtensionButtonIcon.jsx"
 import { ExtensionCardWrapper } from "../../../src/extension/ui/ExtensionCardWrapper.jsx"
 import { ExtensionCheckbox } from "../../../src/extension/ui/ExtensionCheckbox.jsx"
 import { ExtensionInputS } from "../../../src/extension/ui/ExtensionInputS.jsx"
 import { ExtensionSelectSingleNative } from "../../../src/extension/ui/ExtensionSelectSingleNative.jsx"
-import { ExtensionSwitchSingle } from "../../../src/extension/ui/ExtensionSwitchSingle.jsx"
-import { ExtensionTextareaS } from "../../../src/extension/ui/ExtensionTextareaS.jsx"
 import { ExtensionSeparator } from "../../../src/extension/ui/ExtensionSeparator.jsx"
 import { ExtensionSeparatorWithText } from "../../../src/extension/ui/ExtensionSeparatorWithText.jsx"
+import { ExtensionSwitchSingle } from "../../../src/extension/ui/ExtensionSwitchSingle.jsx"
+import { ExtensionTextareaS } from "../../../src/extension/ui/ExtensionTextareaS.jsx"
 import { createSignalObject } from "../../../ui/utils/createSignalObject.js"
 
 test("extension checkbox uses one native checked and disabled control", () => {

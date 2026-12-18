@@ -1,7 +1,7 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { mdiPlus } from "@adaptive-ds/mdi/mdiPlus.js"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import type { ExtensionLogin } from "../../../src/extension/ExtensionLogin.js"
 import type { ExtensionPopupCommands } from "../../../src/extension/popup/ExtensionPopupCommands.js"
 import { ExtensionPopupView, type ExtensionPopupViewProps } from "../../../src/extension/popup/ExtensionPopupView.jsx"

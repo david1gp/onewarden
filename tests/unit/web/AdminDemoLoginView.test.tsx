@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { AdminDemoLoginView } from "../../../src/web/admin/AdminDemoLoginView.jsx"
 
 test("AdminDemoLoginView validates and locally accepts an interactive demo token", () => {

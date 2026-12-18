@@ -1,6 +1,6 @@
+import type { KeyInput } from "jose"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
-import type { KeyInput } from "jose"
 import { jwtSign } from "../../../shared/crypto/jwtSign.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 

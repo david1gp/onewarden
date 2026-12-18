@@ -1,14 +1,14 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
-import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
-import { Button } from "#ui/interactive/button/Button.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
+import { Button } from "#ui/interactive/button/Button.jsx"
+import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import {
   type OrganizationDomainCreateDialogProps,
   organizationDomainCreateDialogStateCreate,
 } from "./organizationDomainCreateDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function OrganizationDomainCreateDialog(props: OrganizationDomainCreateDialogProps): JSX.Element {
   const state = organizationDomainCreateDialogStateCreate(props)

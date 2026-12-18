@@ -1,9 +1,9 @@
 import type { Result } from "#result"
+import { resultCreate } from "../result/resultCreate.js"
+import { resultErrorCreate } from "../result/resultErrorCreate.js"
 import { aesCbcEncrypt } from "./aesCbcEncrypt.js"
 import { base64Encode } from "./base64Encode.js"
 import { hmacSha256Digest } from "./hmacSha256Digest.js"
-import { resultCreate } from "../result/resultCreate.js"
-import { resultErrorCreate } from "../result/resultErrorCreate.js"
 import { secureRandomBytes } from "./secureRandomBytes.js"
 
 const USER_KEY_LENGTH = 64

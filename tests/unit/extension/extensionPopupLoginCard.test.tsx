@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import type { ExtensionLogin } from "../../../src/extension/ExtensionLogin.js"
 import { ExtensionPopupLoginCard } from "../../../src/extension/popup/ExtensionPopupLoginCard.jsx"

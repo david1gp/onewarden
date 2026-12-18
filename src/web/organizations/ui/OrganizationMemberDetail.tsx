@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Badge } from "#ui/static/badge/Badge.jsx"
@@ -7,7 +8,6 @@ import {
   type OrganizationMemberDetailProps,
   organizationMemberDetailStateCreate,
 } from "./organizationMemberDetailStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): JSX.Element {
   const state = organizationMemberDetailStateCreate(props)

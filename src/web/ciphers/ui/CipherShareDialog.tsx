@@ -1,5 +1,6 @@
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import Dialog from "@corvu-next/dialog"
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { CheckMultiple } from "#ui/input/check/CheckMultiple.jsx"
 import { InputS } from "#ui/input/input/InputS.jsx"
@@ -12,7 +13,6 @@ import { classesDialogContentMerge, classesDialogOverlayMerge } from "#ui/intera
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type CipherShareDialogStateProps, cipherShareDialogStateCreate } from "./cipherShareDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherShareDialog(props: CipherShareDialogStateProps): JSX.Element {
   const state = cipherShareDialogStateCreate(props)

@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
-import { fireEvent, render } from "@solidjs/testing-library"
 import { expect, test } from "bun:test"
+import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { AuthLoginView } from "../../../src/web/auth/ui/AuthLoginView.jsx"
 
 test("AuthLoginView renders accessible form, accepts inputs, and toggles password visibility", async () => {

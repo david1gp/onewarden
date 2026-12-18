@@ -1,9 +1,9 @@
-import { demoAllItemsStateCreate } from "./demoAllItemsStateCreate.js"
-import { pageNameDemo } from "./demo_url/pageNameDemo.js"
-import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
-import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
-import { VaultWorkspace } from "./VaultWorkspace.jsx"
 import { type JSX } from "@solidjs/web"
+import { pageNameDemo } from "./demo_url/pageNameDemo.js"
+import { demoAllItemsStateCreate } from "./demoAllItemsStateCreate.js"
+import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
+import { VaultWorkspace } from "./VaultWorkspace.jsx"
+import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
 
 export function DemoAllItems(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoAllItemsStateCreate()

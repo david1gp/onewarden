@@ -1,8 +1,8 @@
 import type { MiddlewareHandler } from "hono"
 import { apiErrorResponseCreate } from "../../../shared/api/apiErrorResponseCreate.js"
+import { authenticationContextResolve } from "./authenticationContextResolve.js"
 import type { AuthenticationEnvironment } from "./authenticationEnvironment.js"
 import type { AuthenticationOptions } from "./authenticationOptions.js"
-import { authenticationContextResolve } from "./authenticationContextResolve.js"
 
 export function authenticationMiddleware(
   options: AuthenticationOptions = {},

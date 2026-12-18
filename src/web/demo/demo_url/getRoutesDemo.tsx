@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
 import { lazy } from "solid-js"
 import type { webAppStateCreate } from "../../ui/webAppStateCreate.js"
 import type { PageNameDemo } from "./pageNameDemo.js"
 import { pageNameDemo } from "./pageNameDemo.js"
 import type { PageRouteDemo } from "./pageRouteDemo.js"
 import { pageRouteDemo } from "./pageRouteDemo.js"
-import { type JSX } from "@solidjs/web"
 
 const DemoAdmin = lazy(() => import("../DemoAdmin.jsx").then((module) => ({ default: module.DemoAdmin })))
 const DemoAllItems = lazy(() => import("../DemoAllItems.jsx").then((module) => ({ default: module.DemoAllItems })))

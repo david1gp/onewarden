@@ -1,11 +1,11 @@
+import { type JSX } from "@solidjs/web"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { demoTrashStateCreate } from "./demoTrashStateCreate.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
+import { demoTrashStateCreate } from "./demoTrashStateCreate.js"
 import { VaultDemoHeader } from "./VaultDemoHeader.jsx"
 import { VaultWorkspace } from "./VaultWorkspace.jsx"
-import { vaultSvgIcons } from "./vaultSvgIcons.js"
 import type { VaultDemoHeaderProps } from "./vaultDemoHeaderStateCreate.js"
-import { type JSX } from "@solidjs/web"
+import { vaultSvgIcons } from "./vaultSvgIcons.js"
 
 export function DemoTrash(props: Pick<VaultDemoHeaderProps, "navigate"> = {}): JSX.Element {
   const state = demoTrashStateCreate()

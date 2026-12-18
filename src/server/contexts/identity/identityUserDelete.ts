@@ -1,8 +1,9 @@
+import { and, eq, inArray, or } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { databaseTransaction } from "../../database/databaseTransaction.js"
 import type { DatabaseConnection } from "../../database/database.js"
+import { databaseTransaction } from "../../database/databaseTransaction.js"
 import { archives } from "../../database/schema/archives.js"
 import { ciphers } from "../../database/schema/ciphers.js"
 import { devices } from "../../database/schema/devices.js"
@@ -16,10 +17,9 @@ import { ssoUsers } from "../../database/schema/ssoUsers.js"
 import { users } from "../../database/schema/users.js"
 import { usersCollections } from "../../database/schema/usersCollections.js"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
-import type { IdentityUser } from "./identityUser.js"
-import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import { twoFactorRecordDeleteAllByUser } from "../twoFactor/twoFactorRecordDeleteAllByUser.js"
-import { and, eq, inArray, or } from "drizzle-orm"
+import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
+import type { IdentityUser } from "./identityUser.js"
 
 export function identityUserDelete(database: DatabaseConnection, user: IdentityUser): Result<void> {
   let owner: { uuid: string } | null = null

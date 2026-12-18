@@ -1,5 +1,5 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import { apiErrorCreate } from "../api/apiErrorCreate.js"
 import { resultCreate } from "../result/resultCreate.js"
 

@@ -1,9 +1,9 @@
 import { type Result } from "#result"
+import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import type { Clock } from "../../../shared/clock/clock.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { twoFactorIncomplete, type TwoFactorIncompleteInsert } from "../../database/schema/twoFactorIncomplete.js"
+import { type TwoFactorIncompleteInsert, twoFactorIncomplete } from "../../database/schema/twoFactorIncomplete.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
 
 export function twoFactorIncompleteMark(

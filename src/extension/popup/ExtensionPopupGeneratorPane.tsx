@@ -4,6 +4,7 @@ import { mdiEyeOff } from "@adaptive-ds/mdi/mdiEyeOff.js"
 import { mdiFormTextboxPassword } from "@adaptive-ds/mdi/mdiFormTextboxPassword.js"
 import { mdiKeyVariant } from "@adaptive-ds/mdi/mdiKeyVariant.js"
 import { mdiRefresh } from "@adaptive-ds/mdi/mdiRefresh.js"
+import { type JSX } from "@solidjs/web"
 import { Show, untrack } from "solid-js"
 import { Label } from "#ui/input/label/Label.jsx"
 import { NumberInputS } from "#ui/input/number/NumberInputS.jsx"
@@ -12,7 +13,6 @@ import { ExtensionButtonIcon } from "../ui/ExtensionButtonIcon.jsx"
 import { ExtensionCardWrapper } from "../ui/ExtensionCardWrapper.jsx"
 import { ExtensionCheckbox } from "../ui/ExtensionCheckbox.jsx"
 import { ExtensionInput } from "../ui/ExtensionInput.jsx"
-import { type JSX } from "@solidjs/web"
 
 /** Compact popup surface backed by the shared extension generator state. */
 export function ExtensionPopupGeneratorPane(p: {

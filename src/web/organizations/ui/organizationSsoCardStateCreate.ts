@@ -1,7 +1,7 @@
-import { createEffect, type Accessor } from "solid-js"
+import { type Accessor, createEffect } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import type { OrganizationSso } from "../schemas/organizationSsoSchema.js"
 import type { OrganizationSsoInput } from "../schemas/organizationSsoInputSchema.js"
+import type { OrganizationSso } from "../schemas/organizationSsoSchema.js"
 
 export interface OrganizationSsoCardProps {
   onSaveSso: (input: OrganizationSsoInput) => Promise<boolean>

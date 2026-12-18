@@ -1,11 +1,11 @@
 import type { KeyInput } from "jose"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
-import type { DatabaseConnection } from "../../database/database.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import type { DatabaseConnection } from "../../database/database.js"
 import type { IdentityConfig } from "../identity/identityConfigSchema.js"
-import { identityDeviceSave } from "../identity/identityDeviceSave.js"
 import type { IdentityDevice } from "../identity/identityDevice.js"
+import { identityDeviceSave } from "../identity/identityDeviceSave.js"
 import { authenticationTrustedDeviceTokenCreate } from "./authenticationTrustedDeviceTokenCreate.js"
 
 type AuthenticationTrustedDeviceCreateOptions = {

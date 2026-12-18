@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Match, Show, Switch } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -9,7 +10,6 @@ import { ExtensionInputS } from "../ui/ExtensionInputS.jsx"
 import type { ExtensionLoginChallenge } from "./extensionLoginChallengeSchema.js"
 import { extensionLoginChallengeViewStateCreate } from "./extensionLoginChallengeViewStateCreate.js"
 import { extensionLoginTwoFactorProvider } from "./extensionLoginTwoFactorProvider.js"
-import { type JSX } from "@solidjs/web"
 
 export function ExtensionLoginChallengeView(p: {
   challenge: () => ExtensionLoginChallenge

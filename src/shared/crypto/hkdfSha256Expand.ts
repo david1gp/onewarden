@@ -1,7 +1,7 @@
 import { type Result } from "#result"
-import { hmacSha256Digest } from "./hmacSha256Digest.js"
 import { resultCreate } from "../result/resultCreate.js"
 import { resultErrorCreate } from "../result/resultErrorCreate.js"
+import { hmacSha256Digest } from "./hmacSha256Digest.js"
 
 const SHA256_LENGTH = 32
 const HKDF_MAX_OUTPUT_LENGTH = 255 * SHA256_LENGTH

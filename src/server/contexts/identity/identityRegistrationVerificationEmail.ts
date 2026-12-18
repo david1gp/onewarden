@@ -5,11 +5,11 @@ import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
-import type { IdentityMailAdapter } from "./identityMailAdapter.js"
 import { identityInvitationExists } from "./identityInvitationExists.js"
+import type { IdentityMailAdapter } from "./identityMailAdapter.js"
 import { identityRegistrationVerifyTokenCreate } from "./identityRegistrationVerifyTokenCreate.js"
-import { identityVerifyEmailTokenCreate } from "./identityVerifyEmailTokenCreate.js"
 import { identityUserFindByEmail } from "./identityUserFindByEmail.js"
+import { identityVerifyEmailTokenCreate } from "./identityVerifyEmailTokenCreate.js"
 
 type IdentityRegistrationVerificationEmailOptions = {
   clock: Clock

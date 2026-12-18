@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
 import { Match, Show, Switch } from "solid-js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { CipherDetailView } from "./CipherDetailView.jsx"
 import { CipherEditForm } from "./CipherEditForm.jsx"
 import type { CipherPageViewProps } from "./cipherPageViewProps.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherPageView(props: CipherPageViewProps): JSX.Element {
   const state = props.state

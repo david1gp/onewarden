@@ -1,7 +1,7 @@
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
-import type { DatabaseConnection } from "../../database/database.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
+import type { DatabaseConnection } from "../../database/database.js"
 import type { Cipher } from "./cipher.js"
 import { cipherAccessFindByUser } from "./cipherAccessFindByUser.js"
 import { cipherArchiveDelete } from "./cipherArchiveDelete.js"

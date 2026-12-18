@@ -1,8 +1,8 @@
+import { asc, eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { asc, eq } from "drizzle-orm"
 import { usersOrganizations } from "../../database/schema/usersOrganizations.js"
 
 export function organizationMemberUserUuidsFind(

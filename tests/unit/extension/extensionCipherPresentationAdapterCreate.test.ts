@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
 import type { Result } from "#result"
 import type { ExtensionCipher } from "../../../src/extension/crypto/extensionCipherSchema.js"
-import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"
 import { extensionCipherPresentationAdapterCreate } from "../../../src/extension/fullwindow/extensionCipherPresentationAdapterCreate.js"
+import type { ExtensionRuntimeMessage } from "../../../src/extension/messaging/extensionRuntimeMessageSchema.js"
+import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 import { cipherItemFromDemo } from "../../../src/web/ciphers/model/cipherItemFromDemo.js"
 import { cipherItemFromWire } from "../../../src/web/ciphers/model/cipherItemFromWire.js"
 import type { CipherItem } from "../../../src/web/ciphers/schemas/cipherItemSchema.js"
-import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 
 const fullCipher: ExtensionCipher = {
   object: "cipherDetails",

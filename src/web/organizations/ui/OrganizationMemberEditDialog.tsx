@@ -1,7 +1,8 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
-import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
-import { Button } from "#ui/interactive/button/Button.jsx"
 import { Checkbox } from "#ui/input/check/Checkbox.jsx"
+import { Button } from "#ui/interactive/button/Button.jsx"
+import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { organizationMemberRole } from "../schemas/organizationMemberRole.js"
@@ -9,7 +10,6 @@ import {
   type OrganizationMemberEditDialogProps,
   organizationMemberEditDialogStateCreate,
 } from "./organizationMemberEditDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function OrganizationMemberEditDialog(props: OrganizationMemberEditDialogProps): JSX.Element {
   const state = organizationMemberEditDialogStateCreate(props)

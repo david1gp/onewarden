@@ -1,6 +1,6 @@
 import { type ResultErr } from "#result"
-import { apiErrorCatalog } from "./apiErrorCatalog.js"
 import { resultErrorCreate } from "../result/resultErrorCreate.js"
+import { apiErrorCatalog } from "./apiErrorCatalog.js"
 
 export function apiErrorCreate(
   op: string,

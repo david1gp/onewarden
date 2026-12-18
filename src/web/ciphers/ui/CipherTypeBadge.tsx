@@ -1,7 +1,7 @@
+import { type JSX } from "@solidjs/web"
 import { Badge } from "#ui/static/badge/Badge.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { type CipherTypeBadgeStateProps, cipherTypeBadgeStateCreate } from "./cipherTypeBadgeStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherTypeBadge(props: CipherTypeBadgeStateProps): JSX.Element {
   const state = cipherTypeBadgeStateCreate(props)

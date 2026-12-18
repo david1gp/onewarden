@@ -1,7 +1,7 @@
 import type { Result } from "#result"
-import type { BitwardenAccountEncryptedJsonEnvelope } from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
+import type { BitwardenAccountEncryptedJsonEnvelope } from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
 
 export function bitwardenAccountEncryptedJsonEnvelopeReferencesValidate(
   envelope: BitwardenAccountEncryptedJsonEnvelope,

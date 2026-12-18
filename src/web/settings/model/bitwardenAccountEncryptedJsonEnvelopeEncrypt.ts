@@ -4,13 +4,13 @@ import { extensionFido2CredentialEncrypt } from "../../../extension/crypto/exten
 import { bitwardenCipherStringEncrypt } from "../../../shared/crypto/bitwardenCipherStringEncrypt.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import type { BitwardenJsonItem } from "./bitwardenJsonItemSchema.js"
-import { bitwardenJsonPayloadSchema, type BitwardenJsonPayload } from "./bitwardenJsonPayloadSchema.js"
-import {
-  bitwardenAccountEncryptedJsonEnvelopeSchema,
-  type BitwardenAccountEncryptedJsonEnvelope,
-} from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
 import { bitwardenAccountEncryptedJsonEnvelopeReferencesValidate } from "./bitwardenAccountEncryptedJsonEnvelopeReferencesValidate.js"
+import {
+  type BitwardenAccountEncryptedJsonEnvelope,
+  bitwardenAccountEncryptedJsonEnvelopeSchema,
+} from "./bitwardenAccountEncryptedJsonEnvelopeSchema.js"
+import type { BitwardenJsonItem } from "./bitwardenJsonItemSchema.js"
+import { type BitwardenJsonPayload, bitwardenJsonPayloadSchema } from "./bitwardenJsonPayloadSchema.js"
 
 type AccountItem = BitwardenAccountEncryptedJsonEnvelope["items"][number]
 type AccountFolder = BitwardenAccountEncryptedJsonEnvelope["folders"][number]

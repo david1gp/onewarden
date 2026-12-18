@@ -1,6 +1,6 @@
-import { flush } from "solid-js"
 import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
+import { flush } from "solid-js"
 import { webAuthSessionCreate } from "../../../src/web/auth/model/webAuthSessionCreate.js"
 import { webAuthStorageCreate } from "../../../src/web/auth/model/webAuthStorageCreate.js"
 import { AccountDangerZoneCard } from "../../../src/web/settings/ui/AccountDangerZoneCard.jsx"

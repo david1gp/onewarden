@@ -2,11 +2,11 @@ import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { databaseTransaction } from "../../database/databaseTransaction.js"
-import type { OrganizationMembership } from "./organizationMembershipSchema.js"
+import { organizationErrorCreate } from "./organizationErrorCreate.js"
 import { organizationMembershipFindByUuidAndOrganization } from "./organizationMembershipFindByUuidAndOrganization.js"
 import { organizationMembershipSave } from "./organizationMembershipSave.js"
+import type { OrganizationMembership } from "./organizationMembershipSchema.js"
 import { organizationMembershipType } from "./organizationMembershipType.js"
-import { organizationErrorCreate } from "./organizationErrorCreate.js"
 
 export function organizationMembershipRestore(
   database: DatabaseConnection,

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { extensionClipboardAdapterCreate } from "../../../src/extension/clipboard/extensionClipboardAdapterCreate.js"
-import type { ExtensionFullWindowEnvironmentSettings } from "../../../src/extension/fullwindow/ExtensionFullWindowEnvironmentSettings.js"
 import type { ExtensionLogin } from "../../../src/extension/ExtensionLogin.js"
+import type { ExtensionFullWindowEnvironmentSettings } from "../../../src/extension/fullwindow/ExtensionFullWindowEnvironmentSettings.js"
 import type { ExtensionFullWindowViewModel } from "../../../src/extension/fullwindow/ExtensionFullWindowViewModel.js"
 import { extensionFullWindowCommandsCreate } from "../../../src/extension/fullwindow/extensionFullWindowCommandsCreate.js"
 import { extensionFullWindowViewModelCreate } from "../../../src/extension/fullwindow/extensionFullWindowViewModelCreate.js"

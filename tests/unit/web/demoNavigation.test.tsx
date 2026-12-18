@@ -2,10 +2,10 @@ import { expect, test } from "bun:test"
 import { fireEvent, render } from "@solidjs/testing-library"
 import { createRoot, createSignal, flush } from "solid-js"
 import { DemoDirectory } from "../../../src/web/demo/DemoDirectory.jsx"
-import { demoAdminStateCreate } from "../../../src/web/demo/demoAdminStateCreate.js"
-import { demoSettingsStateCreate } from "../../../src/web/demo/demoSettingsStateCreate.js"
 import { pageNameDemo } from "../../../src/web/demo/demo_url/pageNameDemo.js"
 import { urlDemo } from "../../../src/web/demo/demo_url/urlDemo.js"
+import { demoAdminStateCreate } from "../../../src/web/demo/demoAdminStateCreate.js"
+import { demoSettingsStateCreate } from "../../../src/web/demo/demoSettingsStateCreate.js"
 import { VaultDemoHeader } from "../../../src/web/demo/VaultDemoHeader.jsx"
 
 test("demo settings follows injected router location and preserves query and hash", async () => {

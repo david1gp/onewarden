@@ -1,12 +1,12 @@
 import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
-import { databaseTransaction } from "../../database/databaseTransaction.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import type { TwoFactorWebAuthnAuthentication } from "./twoFactorWebAuthnAuthentication.js"
+import { databaseTransaction } from "../../database/databaseTransaction.js"
 import { twoFactorProviderType } from "./twoFactorProviderType.js"
 import { twoFactorRecordFindByUserAndType } from "./twoFactorRecordFindByUserAndType.js"
 import { twoFactorRecordSave } from "./twoFactorRecordSave.js"
+import type { TwoFactorWebAuthnAuthentication } from "./twoFactorWebAuthnAuthentication.js"
 import { twoFactorWebAuthnRegistrationsRead } from "./twoFactorWebAuthnRegistrationsRead.js"
 
 export function twoFactorWebAuthnRegistrationCounterUpdate(

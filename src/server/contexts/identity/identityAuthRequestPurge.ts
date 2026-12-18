@@ -1,10 +1,10 @@
+import { lt } from "drizzle-orm"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import { authRequests } from "../../database/schema/authRequests.js"
-import { lt } from "drizzle-orm"
 
 export function identityAuthRequestPurge(database: DatabaseConnection, clock: Clock): Result<number> {
   const op = "identityAuthRequestPurge"

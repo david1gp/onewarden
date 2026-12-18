@@ -1,5 +1,6 @@
-import Dialog from "@corvu-next/dialog"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
+import Dialog from "@corvu-next/dialog"
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { buttonCvaIconOnly, buttonVariant } from "#ui/interactive/button/buttonCva.js"
@@ -8,7 +9,6 @@ import { classesDialogContentMerge, classesDialogOverlayMerge } from "#ui/intera
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type CipherDeleteDialogStateProps, cipherDeleteDialogStateCreate } from "./cipherDeleteDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherDeleteDialog(props: CipherDeleteDialogStateProps): JSX.Element {
   const state = cipherDeleteDialogStateCreate(props)

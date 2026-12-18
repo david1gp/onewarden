@@ -4,8 +4,8 @@ import { mdiLock } from "@adaptive-ds/mdi/mdiLock.js"
 import { mdiPlus } from "@adaptive-ds/mdi/mdiPlus.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
+import { Dynamic, type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
-import { Dynamic } from "@solidjs/web"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { LoaderShuffle4Dots } from "#ui/static/loaders/LoaderShuffle4Dots.jsx"
 import type { ExtensionGeneratorPreferences } from "../storage/extensionGeneratorPreferencesSchema.js"
@@ -18,7 +18,6 @@ import { ExtensionPopupGeneratorPane } from "./ExtensionPopupGeneratorPane.jsx"
 import { ExtensionPopupLoginCard } from "./ExtensionPopupLoginCard.jsx"
 import type { ExtensionPopupViewModel } from "./ExtensionPopupViewModel.js"
 import { extensionPopupViewStateCreate } from "./extensionPopupViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export interface ExtensionPopupViewProps {
   model: ExtensionPopupViewModel

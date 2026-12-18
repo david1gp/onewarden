@@ -1,14 +1,14 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
+import { Checkbox } from "#ui/input/check/Checkbox.jsx"
+import { Input } from "#ui/input/input/Input.jsx"
+import { SelectSingleNative } from "#ui/input/select/SelectSingleNative.jsx"
+import { Textarea } from "#ui/input/textarea/Textarea.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
-import { Checkbox } from "#ui/input/check/Checkbox.jsx"
-import { SelectSingleNative } from "#ui/input/select/SelectSingleNative.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
-import { Textarea } from "#ui/input/textarea/Textarea.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type SendCreateDialogProps, sendCreateDialogStateCreate } from "./sendCreateDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
   const state = sendCreateDialogStateCreate(props)

@@ -1,12 +1,12 @@
 import { createEffect, onCleanup, onSettled, untrack } from "solid-js"
 import { themeInit } from "#ui/interactive/theme/themeSignal.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import { demoNavigationClickHandleCreate } from "./demoNavigationClickHandleCreate.js"
-import { demoSettingsData } from "./demoSettingsData.js"
-import { demoSettingsSectionResolve } from "./demoSettingsSectionResolve.js"
 import { pageNameDemo } from "./demo_url/pageNameDemo.js"
 import { pageRouteDemo } from "./demo_url/pageRouteDemo.js"
 import { urlDemo } from "./demo_url/urlDemo.js"
+import { demoNavigationClickHandleCreate } from "./demoNavigationClickHandleCreate.js"
+import { demoSettingsData } from "./demoSettingsData.js"
+import { demoSettingsSectionResolve } from "./demoSettingsSectionResolve.js"
 
 type DemoSettingsSection = (typeof demoSettingsData.navigation)[number]["id"]
 type DemoDevice = { id: string; name: string; detail: string; current: boolean }

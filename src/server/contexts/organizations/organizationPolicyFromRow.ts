@@ -1,6 +1,6 @@
+import type { OrganizationPolicyRow } from "../../database/schema/organizationPolicies.js"
 import type { OrganizationPolicy } from "./organizationPolicy.js"
 import { organizationPolicyTypeResolve } from "./organizationPolicyTypeResolve.js"
-import type { OrganizationPolicyRow } from "../../database/schema/organizationPolicies.js"
 
 export function organizationPolicyFromRow(row: OrganizationPolicyRow): OrganizationPolicy | undefined {
   const type = organizationPolicyTypeResolve(row.atype)

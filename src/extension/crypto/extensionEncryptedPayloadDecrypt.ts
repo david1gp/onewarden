@@ -1,12 +1,12 @@
 import * as v from "valibot"
 import { type Result } from "#result"
 import { base64Decode } from "../../shared/crypto/base64Decode.js"
+import { resultCreate } from "../../shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../shared/result/resultErrorCreate.js"
 import {
   type ExtensionEncryptedPayload,
   extensionEncryptedPayloadSchema,
 } from "../storage/extensionEncryptedPayloadSchema.js"
-import { resultCreate } from "../../shared/result/resultCreate.js"
-import { resultErrorCreate } from "../../shared/result/resultErrorCreate.js"
 import { extensionEncryptedPayloadKeyCreate } from "./extensionEncryptedPayloadKeyCreate.js"
 
 export async function extensionEncryptedPayloadDecrypt(

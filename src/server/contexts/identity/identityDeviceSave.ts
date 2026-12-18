@@ -3,7 +3,7 @@ import type { Clock } from "../../../shared/clock/clock.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { devices, type DeviceInsert } from "../../database/schema/devices.js"
+import { type DeviceInsert, devices } from "../../database/schema/devices.js"
 import type { IdentityDevice } from "./identityDevice.js"
 
 export function identityDeviceSave(

@@ -1,5 +1,5 @@
-import { type Result } from "#result"
 import type { KeyInput } from "jose"
+import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { jwtVerify } from "../../../shared/crypto/jwtVerify.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"

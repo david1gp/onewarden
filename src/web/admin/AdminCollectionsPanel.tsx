@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { OrganizationCollectionCreateDialog } from "../organizations/ui/OrganizationCollectionCreateDialog.jsx"
@@ -6,7 +7,6 @@ import { OrganizationCollectionEditDialog } from "../organizations/ui/Organizati
 import { OrganizationCollectionList } from "../organizations/ui/OrganizationCollectionList.jsx"
 import type { AdminShellState } from "./AdminShellState.js"
 import { adminCollectionsPanelStateCreate } from "./adminCollectionsPanelStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminCollectionsPanel(p: { state: AdminShellState }): JSX.Element {
   const state = adminCollectionsPanelStateCreate(p.state)

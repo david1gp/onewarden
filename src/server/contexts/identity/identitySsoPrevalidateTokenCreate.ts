@@ -2,8 +2,8 @@ import type { KeyInput } from "jose"
 import { type Result } from "#result"
 import type { Clock } from "../../../shared/clock/clock.js"
 import { jwtSign } from "../../../shared/crypto/jwtSign.js"
-import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
+import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 
 export async function identitySsoPrevalidateTokenCreate(
   issuer: string,

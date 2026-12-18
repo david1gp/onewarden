@@ -1,7 +1,7 @@
 import { type Result } from "#result"
-import type { Send } from "./send.js"
 import { passwordHashVerify } from "../../../shared/crypto/passwordHashVerify.js"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
+import type { Send } from "./send.js"
 
 export async function sendPasswordVerify(send: Send, password: string): Promise<Result<boolean>> {
   if (send.passwordHash === null || send.passwordSalt === null || send.passwordIterations === null)

@@ -3,6 +3,7 @@ import type { Result } from "#result"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { vaultSortDefault } from "../../shared/vault/vaultSortDefault.js"
 import type { VaultSort } from "../../shared/vault/vaultSortSchema.js"
+import type { CipherPresentationAdapter } from "../../web/ciphers/ui/cipherPresentationAdapter.js"
 import type { ExtensionClipboardAdapter } from "../clipboard/extensionClipboardAdapter.js"
 import type { ExtensionRuntimeMessage } from "../messaging/extensionRuntimeMessageSchema.js"
 import { extensionRuntimeMessageSend } from "../messaging/extensionRuntimeMessageSend.js"
@@ -11,9 +12,8 @@ import type { ExtensionGeneratorPreferences } from "../storage/extensionGenerato
 import type { extensionStorageCreate } from "../storage/extensionStorageCreate.js"
 import type { ExtensionFullWindowCommands } from "./ExtensionFullWindowCommands.js"
 import type { ExtensionFullWindowViewModel } from "./ExtensionFullWindowViewModel.js"
-import { extensionFullWindowCommandsCreate } from "./extensionFullWindowCommandsCreate.js"
-import type { CipherPresentationAdapter } from "../../web/ciphers/ui/cipherPresentationAdapter.js"
 import { extensionCipherPresentationAdapterCreate } from "./extensionCipherPresentationAdapterCreate.js"
+import { extensionFullWindowCommandsCreate } from "./extensionFullWindowCommandsCreate.js"
 import { extensionFullWindowViewModelCreate } from "./extensionFullWindowViewModelCreate.js"
 
 type ExtensionGeneratorPreferencesStorage = Pick<

@@ -1,7 +1,6 @@
 import { Database } from "bun:sqlite"
 import { afterEach, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { sql } from "drizzle-orm"
 import {
   existsSync,
   mkdirSync,
@@ -14,11 +13,12 @@ import {
 } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { sql } from "drizzle-orm"
 import { backupBundleCreate } from "../../../../src/server/backup/backupBundleCreate.js"
+import type { DatabaseConnection } from "../../../../src/server/database/database.js"
 import { databaseClose } from "../../../../src/server/database/databaseClose.js"
 import { databaseMigrate } from "../../../../src/server/database/databaseMigrate.js"
 import { databaseOpen } from "../../../../src/server/database/databaseOpen.js"
-import type { DatabaseConnection } from "../../../../src/server/database/database.js"
 
 const temporaryDirectories: string[] = []
 

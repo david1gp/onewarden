@@ -1,3 +1,4 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
@@ -7,7 +8,6 @@ import {
   type EmergencyAccessEditDialogProps,
   emergencyAccessEditDialogStateCreate,
 } from "./emergencyAccessEditDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function EmergencyAccessEditDialog(props: EmergencyAccessEditDialogProps): JSX.Element {
   const state = emergencyAccessEditDialogStateCreate(props)

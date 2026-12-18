@@ -1,5 +1,5 @@
-import type { NotificationConnection } from "./notificationConnection.js"
 import { notificationAnonymousConnectionLimit } from "./notificationAnonymousConnectionLimit.js"
+import type { NotificationConnection } from "./notificationConnection.js"
 
 export type NotificationAnonymousConnectionRegistry = {
   add: (token: string, connectionId: string, connection: NotificationConnection) => () => void

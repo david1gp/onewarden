@@ -5,8 +5,8 @@ import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { IdentityConfig } from "./identityConfigSchema.js"
 import { identityDomainErrorCreate } from "./identityDomainErrorCreate.js"
 import type { IdentityMailAdapter } from "./identityMailAdapter.js"
-import { identityVerifyEmailTokenCreate } from "./identityVerifyEmailTokenCreate.js"
 import type { IdentityUser } from "./identityUser.js"
+import { identityVerifyEmailTokenCreate } from "./identityVerifyEmailTokenCreate.js"
 
 type IdentityEmailVerificationSendOptions = {
   clock: Clock

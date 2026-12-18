@@ -1,9 +1,9 @@
+import { eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { eq } from "drizzle-orm"
-import { organizationSsoConfigs, type OrganizationSsoConfigRow } from "../../database/schema/organizationSsoConfigs.js"
+import { type OrganizationSsoConfigRow, organizationSsoConfigs } from "../../database/schema/organizationSsoConfigs.js"
 import type { OrganizationSsoConfig } from "./organizationSsoConfig.js"
 import { organizationSsoConfigFromRow } from "./organizationSsoConfigFromRow.js"
 

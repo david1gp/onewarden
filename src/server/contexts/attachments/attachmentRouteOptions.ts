@@ -3,8 +3,8 @@ import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { CipherNotificationAdapter } from "../ciphers/cipherNotificationAdapter.js"
-import type { PushRelayAdapter } from "../push/pushRelayAdapter.js"
 import type { EventAdapter } from "../events/eventAdapter.js"
+import type { PushRelayAdapter } from "../push/pushRelayAdapter.js"
 import type { AttachmentFileStorageAdapter } from "./attachmentFileStorageAdapter.js"
 
 export type AttachmentRouteOptions = {

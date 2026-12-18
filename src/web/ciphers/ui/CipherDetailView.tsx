@@ -6,6 +6,7 @@ import { mdiSquareEditOutline } from "@adaptive-ds/mdi/mdiSquareEditOutline.js"
 import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
 import { mdiStarOutline } from "@adaptive-ds/mdi/mdiStarOutline.js"
 import { mdiTrashCan } from "@adaptive-ds/mdi/mdiTrashCan.js"
+import { type JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
@@ -25,7 +26,6 @@ import { CipherPasswordHistoryList } from "./CipherPasswordHistoryList.jsx"
 import { CipherShareDialog } from "./CipherShareDialog.jsx"
 import type { CipherDetailViewProps } from "./cipherDetailViewProps.js"
 import { type CipherDetailViewStateProps, cipherDetailViewStateCreate } from "./cipherDetailViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 type LegacyCipherDetailViewProps = Omit<CipherDetailViewStateProps, "actions"> & {
   onToggleFavorite?: (id: string) => Promise<void> | void

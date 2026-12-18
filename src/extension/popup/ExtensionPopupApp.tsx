@@ -1,6 +1,6 @@
+import { type JSX } from "@solidjs/web"
 import { ExtensionPopupView } from "./ExtensionPopupView.jsx"
 import { type ExtensionPopupAppOptions, extensionPopupAppStateCreate } from "./extensionPopupAppStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export interface ExtensionPopupAppProps {
   options?: ExtensionPopupAppOptions

@@ -1,7 +1,7 @@
-import { createMemo, type Accessor } from "solid-js"
+import { type Accessor, createMemo } from "solid-js"
+import type { OrganizationCollection } from "../schemas/organizationCollectionSchema.js"
 import type { OrganizationGroup } from "../schemas/organizationGroupSchema.js"
 import type { OrganizationMember } from "../schemas/organizationMemberSchema.js"
-import type { OrganizationCollection } from "../schemas/organizationCollectionSchema.js"
 
 export interface OrganizationGroupDetailProps {
   collections: Accessor<OrganizationCollection[]>

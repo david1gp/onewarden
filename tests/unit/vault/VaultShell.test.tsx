@@ -38,7 +38,12 @@ const workspace = vaultWorkspaceStateCreate({
 test("VaultShell renders semantic landmarks and search input", () => {
   const screen = render(() => (
     <VaultShell
-      workspace={{ state: workspace, actions: workspace, profile: state.profile, copyToClipboard: workspace.copyToClipboard }}
+      workspace={{
+        state: workspace,
+        actions: workspace,
+        profile: state.profile,
+        copyToClipboard: workspace.copyToClipboard,
+      }}
       state={state}
       actions={actions}
     />

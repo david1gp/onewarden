@@ -1,9 +1,9 @@
+import { and, eq } from "drizzle-orm"
 import type { Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { and, eq } from "drizzle-orm"
-import { groups, type GroupRow } from "../../database/schema/groups.js"
+import { type GroupRow, groups } from "../../database/schema/groups.js"
 import type { OrganizationGroup } from "./organizationGroup.js"
 import { organizationGroupFromRow } from "./organizationGroupFromRow.js"
 

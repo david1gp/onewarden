@@ -2,7 +2,7 @@ import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
-import { ssoAuth, type SsoAuthInsert } from "../../database/schema/ssoAuth.js"
+import { type SsoAuthInsert, ssoAuth } from "../../database/schema/ssoAuth.js"
 import type { IdentitySsoAuth } from "./identitySsoAuth.js"
 
 export function identitySsoAuthSave(database: DatabaseConnection, auth: IdentitySsoAuth): Result<void> {

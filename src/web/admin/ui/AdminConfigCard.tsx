@@ -1,10 +1,10 @@
+import { type JSX } from "@solidjs/web"
+import { Textarea } from "#ui/input/textarea/Textarea.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Textarea } from "#ui/input/textarea/Textarea.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import { type AdminConfigCardProps, adminConfigCardStateCreate } from "./adminConfigCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminConfigCard(props: AdminConfigCardProps): JSX.Element {
   const state = adminConfigCardStateCreate(props)

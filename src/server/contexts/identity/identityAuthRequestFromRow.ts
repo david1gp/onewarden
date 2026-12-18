@@ -1,5 +1,5 @@
-import type { IdentityAuthRequest } from "./identityAuthRequest.js"
 import type { AuthRequestRow } from "../../database/schema/authRequests.js"
+import type { IdentityAuthRequest } from "./identityAuthRequest.js"
 
 export function identityAuthRequestFromRow(row: AuthRequestRow): IdentityAuthRequest {
   return {

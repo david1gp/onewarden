@@ -1,14 +1,14 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
+import { Input } from "#ui/input/input/Input.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import {
   type EmergencyAccessInviteDialogProps,
   emergencyAccessInviteDialogStateCreate,
 } from "./emergencyAccessInviteDialogStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function EmergencyAccessInviteDialog(props: EmergencyAccessInviteDialogProps): JSX.Element {
   const state = emergencyAccessInviteDialogStateCreate(props)

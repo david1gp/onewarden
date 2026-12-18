@@ -1,8 +1,8 @@
-import { createMemo, type Accessor } from "solid-js"
+import { type Accessor, createMemo } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import type { OrganizationPolicy } from "../schemas/organizationPolicySchema.js"
-import { organizationPolicyNameResolve } from "../api/organizationPolicyNameResolve.js"
 import { organizationPolicyDescriptionResolve } from "../api/organizationPolicyDescriptionResolve.js"
+import { organizationPolicyNameResolve } from "../api/organizationPolicyNameResolve.js"
+import type { OrganizationPolicy } from "../schemas/organizationPolicySchema.js"
 
 export interface OrganizationPolicyListProps {
   onEditPolicy: (policy: OrganizationPolicy) => void

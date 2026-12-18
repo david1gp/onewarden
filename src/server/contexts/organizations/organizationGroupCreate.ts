@@ -1,7 +1,7 @@
 import type { Result } from "#result"
-import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { Clock } from "../../../shared/clock/clock.js"
 import type { Identifier } from "../../../shared/identifier/identifier.js"
+import { resultCreate } from "../../../shared/result/resultCreate.js"
 import type { DatabaseConnection } from "../../database/database.js"
 import type { OrganizationGroup } from "./organizationGroup.js"
 import { organizationGroupExternalIdNormalize } from "./organizationGroupExternalIdNormalize.js"

@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
-import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
+import { notificationPingFrameCreate } from "../../src/server/contexts/notifications/notificationPingFrameCreate.js"
 import { serverAppCreate } from "../../src/server/serverAppCreate.js"
 import { serverRouteRegistrationIntrospect } from "../../src/server/serverRouteRegistrationIntrospect.js"
-import { notificationPingFrameCreate } from "../../src/server/contexts/notifications/notificationPingFrameCreate.js"
+import upstreamRouteManifest from "../../tools/compatibility/upstream-route-manifest.json"
 
 test("notification hub routes preserve upstream paths and websocket aliases", () => {
   const routes = serverRouteRegistrationIntrospect(serverAppCreate()).filter((route) =>

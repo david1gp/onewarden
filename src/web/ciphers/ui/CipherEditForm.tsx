@@ -1,4 +1,5 @@
-import { Show, Switch, Match } from "solid-js"
+import { type JSX } from "@solidjs/web"
+import { Match, Show, Switch } from "solid-js"
 import { CheckBooleanSingle } from "#ui/input/check/CheckBooleanSingle.jsx"
 import { InputS } from "#ui/input/input/InputS.jsx"
 import { Label } from "#ui/input/label/Label.jsx"
@@ -17,7 +18,6 @@ import { CipherLoginFormSection } from "./CipherLoginFormSection.jsx"
 import { CipherSecureNoteFormSection } from "./CipherSecureNoteFormSection.jsx"
 import { CipherSshKeyFormSection } from "./CipherSshKeyFormSection.jsx"
 import { type CipherEditFormStateProps, cipherEditFormStateCreate } from "./cipherEditFormStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
   const state = cipherEditFormStateCreate(props)

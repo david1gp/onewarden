@@ -1,9 +1,10 @@
+import { and, count, eq, isNotNull, sql } from "drizzle-orm"
 import type { Context, Hono } from "hono"
 import * as v from "valibot"
-import { and, count, eq, isNotNull, sql } from "drizzle-orm"
 import { apiErrorResponseCreate } from "../../../shared/api/apiErrorResponseCreate.js"
 import { requestBodyParse } from "../../../shared/validation/requestBodyParse.js"
 import { requestPathParse } from "../../../shared/validation/requestPathParse.js"
+import { organizationDomains } from "../../database/schema/organizationDomains.js"
 import type { AuthenticationEnvironment } from "../authentication/authenticationEnvironment.js"
 import { authenticationMiddleware } from "../authentication/authenticationMiddleware.js"
 import { organizationAdminMiddleware } from "./organizationAdminMiddleware.js"
@@ -20,7 +21,6 @@ import { organizationDomainToJson } from "./organizationDomainToJson.js"
 import { organizationDomainVerify } from "./organizationDomainVerify.js"
 import { organizationErrorCreate } from "./organizationErrorCreate.js"
 import type { OrganizationRouteOptions } from "./organizationRouteOptions.js"
-import { organizationDomains } from "../../database/schema/organizationDomains.js"
 
 const organizationDomainPathSchema = v.object({ id: v.string() })
 

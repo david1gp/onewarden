@@ -1,8 +1,8 @@
+import { type JSX } from "@solidjs/web"
 import { For } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { adminShellViewStateCreate } from "./adminShellViewStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AdminShell<TSection extends string>(p: {
   title: string

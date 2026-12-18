@@ -1,15 +1,15 @@
+import { type JSX } from "@solidjs/web"
 import { Show } from "solid-js"
+import { Input } from "#ui/input/input/Input.jsx"
+import { Label } from "#ui/input/label/Label.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
-import { Label } from "#ui/input/label/Label.jsx"
 import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import {
   type AccountEmailChangeCardProps,
   accountEmailChangeCardStateCreate,
 } from "./accountEmailChangeCardStateCreate.js"
-import { type JSX } from "@solidjs/web"
 
 export function AccountEmailChangeCard(props: AccountEmailChangeCardProps): JSX.Element {
   const state = accountEmailChangeCardStateCreate(props)

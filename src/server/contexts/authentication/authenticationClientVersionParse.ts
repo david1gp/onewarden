@@ -1,11 +1,11 @@
-import { type Result } from "#result"
 import * as v from "valibot"
+import { type Result } from "#result"
 import { resultCreate } from "../../../shared/result/resultCreate.js"
-import { authenticationGuardErrorCreate } from "./authenticationGuardErrorCreate.js"
 import {
-  authenticationClientVersionSchema,
   type AuthenticationClientVersion,
+  authenticationClientVersionSchema,
 } from "./authenticationClientVersionSchema.js"
+import { authenticationGuardErrorCreate } from "./authenticationGuardErrorCreate.js"
 
 export function authenticationClientVersionParse(value: string | undefined): Result<AuthenticationClientVersion> {
   const op = "authenticationClientVersionParse"
