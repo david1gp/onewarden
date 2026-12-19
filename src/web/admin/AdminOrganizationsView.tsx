@@ -46,7 +46,7 @@ export function AdminOrganizationsView(p: { state: AdminShellState }) {
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex size-12 shrink-0 items-center justify-center rounded bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
+                    class="flex size-12 shrink-0 items-center justify-center rounded-sm bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
                     role="img"
                     aria-label={`${organization.name} organization icon`}
                   >

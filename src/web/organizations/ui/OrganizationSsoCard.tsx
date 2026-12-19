@@ -188,19 +188,19 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
                     <span class="text-slate-500 font-sans font-semibold dark:text-slate-400">
                       Callback / Redirect URI:
                     </span>
-                    <p class="mt-0.5 rounded bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
+                    <p class="mt-0.5 rounded-sm bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
                       {urls().CallbackPath}
                     </p>
                   </div>
                   <div>
                     <span class="text-slate-500 font-sans font-semibold dark:text-slate-400">SAML SP Entity ID:</span>
-                    <p class="mt-0.5 rounded bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
+                    <p class="mt-0.5 rounded-sm bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
                       {urls().SpEntityId}
                     </p>
                   </div>
                   <div>
                     <span class="text-slate-500 font-sans font-semibold dark:text-slate-400">SAML ACS URL:</span>
-                    <p class="mt-0.5 rounded bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
+                    <p class="mt-0.5 rounded-sm bg-slate-50 p-2 text-slate-800 break-all dark:bg-slate-800 dark:text-slate-200">
                       {urls().SpAcsUrl}
                     </p>
                   </div>

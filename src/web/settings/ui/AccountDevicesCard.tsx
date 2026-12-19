@@ -90,7 +90,7 @@ export function AccountDevicesCard(props: AccountDevicesCardProps): JSX.Element 
               {(dev) => (
                 <div class="flex items-center justify-between py-3">
                   <div class="flex items-center gap-3">
-                    <div class="flex size-8 items-center justify-center rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <div class="flex size-8 items-center justify-center rounded-sm bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       <Icon path={vaultSvgIcons.server} class="size-4" />
                     </div>
                     <div>
