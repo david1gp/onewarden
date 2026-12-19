@@ -8,7 +8,7 @@ Type=simple
 WorkingDirectory=%h/current/dist
 EnvironmentFile=%h/.config/onewarden/prodctl-ports.env
 EnvironmentFile=%h/.config/onewarden/.env.production
-Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=NODE_ENV=production
 Environment=HOST=127.0.0.1
 ExecStart=/usr/bin/env bash %h/current/ops/prod/start.bash

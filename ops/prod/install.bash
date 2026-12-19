@@ -7,17 +7,16 @@ bun_path="$HOME/.bun/bin/bun"
 
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 
-if [[ ! -x "$bun_path" ]]; then
-	command -v curl >/dev/null 2>&1 || {
-		printf 'onewarden install: bun is required and curl is unavailable\n' >&2
-		exit 1
-	}
-	curl -fsSL https://bun.sh/install | bash -s -- bun-v1.4.0
-fi
+# The host updater owns Bun; never replace the shared link with a private install.
 [[ -x "$bun_path" ]] || {
-	printf 'onewarden install: Bun installation did not provide %s\n' "$bun_path" >&2
+	printf 'onewarden install: shared Bun missing at %s; provision it with ops/prod/provision-bun-aot.sh\n' "$bun_path" >&2
 	exit 1
 }
+bun_version=$("$bun_path" --version)
+if [[ ! "$bun_version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+) ]] || ((10#${BASH_REMATCH[1]} < 1 || (10#${BASH_REMATCH[1]} == 1 && 10#${BASH_REMATCH[2]} < 5))); then
+	printf 'onewarden install: Bun 1.5 or later required (found %s); update the shared toolchain\n' "$bun_version" >&2
+	exit 1
+fi
 command -v stat >/dev/null 2>&1 || {
 	printf 'onewarden install: stat is required\n' >&2
 	exit 1
