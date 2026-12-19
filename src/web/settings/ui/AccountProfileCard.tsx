@@ -93,7 +93,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
                 type="color"
                 value={state.avatarColorInput()}
                 onInput={(e) => state.setAvatarColorInput(e.currentTarget.value)}
-                class="h-9 w-14 cursor-pointer rounded border border-slate-200 bg-transparent p-0.5 dark:border-slate-700"
+                class="h-9 w-14 cursor-pointer rounded-sm border border-slate-200 bg-transparent p-0.5 dark:border-slate-700"
               />
               <span class="font-mono text-sm text-slate-600 dark:text-slate-400">{state.avatarColorInput()}</span>
             </div>
@@ -142,7 +142,7 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
               {(err) => (
                 <div
                   role="alert"
-                  class="mb-3 rounded border border-red-200 bg-red-50 p-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                  class="mb-3 rounded-sm border border-red-200 bg-red-50 p-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                 >
                   {err()}
                 </div>

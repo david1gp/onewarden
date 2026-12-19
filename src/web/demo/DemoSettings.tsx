@@ -236,7 +236,7 @@ function ProfileSection(props: { state: DemoSettingsState }): JSX.Element {
                 type="color"
                 value={props.state.avatarColor.get()}
                 onInput={(event) => props.state.avatarColor.set(event.currentTarget.value)}
-                class="h-10 w-16 cursor-pointer rounded border border-slate-300 bg-transparent p-1 dark:border-slate-700"
+                class="h-10 w-16 cursor-pointer rounded-sm border border-slate-300 bg-transparent p-1 dark:border-slate-700"
               />
               <span class="font-mono text-sm">{props.state.avatarColor.get()}</span>
             </div>

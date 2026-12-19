@@ -79,7 +79,7 @@ export function EmergencyAccessVaultViewDialog(props: EmergencyAccessVaultViewDi
                       {(item) => (
                         <div class="flex items-center justify-between py-3 text-sm">
                           <div class="flex items-center gap-3">
-                            <div class="flex size-8 items-center justify-center rounded bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                            <div class="flex size-8 items-center justify-center rounded-sm bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
                               <Icon path={vaultSvgIcons.login} class="size-4" />
                             </div>
                             <div>
