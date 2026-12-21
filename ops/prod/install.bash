@@ -46,3 +46,8 @@ install -d -m 700 "$HOME/.local/share/onewarden"
 "$bun_path" install --ignore-scripts --os=linux --cpu=x64
 "$bun_path" ./node_modules/vite/bin/vite.js build --config vite.web.config.ts
 "$bun_path" run backend:package
+
+# Bun AOT: prodctl compiles <release>/.bun-aot/onewarden.aot before the switch. The server runs from dist/
+# (its migrations resolve from the cwd), so dist/.bun-aot links back to the release's .bun-aot.
+mkdir -p .bun-aot
+ln -sfn ../.bun-aot dist/.bun-aot

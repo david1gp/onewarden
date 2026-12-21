@@ -5,13 +5,22 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+# The server resolves migrations/ from the cwd, so it runs in the release's dist/.
+# dist/.bun-aot links to the release's .bun-aot, where prodctl compiles the AOT binary before the switch.
 WorkingDirectory=%h/current/dist
 EnvironmentFile=%h/.config/onewarden/prodctl-ports.env
 EnvironmentFile=%h/.config/onewarden/.env.production
+EnvironmentFile=-%h/current/.prodctl-runtime.env
 Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=NODE_ENV=production
 Environment=HOST=127.0.0.1
-ExecStart=/usr/bin/env bash %h/current/ops/prod/start.bash
+Environment=DATABASE_PATH=%h/.local/share/onewarden/onewarden.sqlite3
+Environment=SENDS_FOLDER=%h/.local/share/onewarden/sends
+Environment=ATTACHMENTS_FOLDER=%h/.local/share/onewarden/attachments
+Environment=BACKUP_FOLDER=%h/.local/share/onewarden/backups
+Environment=ICON_CACHE_FOLDER=%h/.local/share/onewarden/icon_cache
+Environment=WEB_VAULT_FOLDER=%h/current/dist/build/web
+ExecStart=/usr/local/bin/bun --aot-program-file .bun-aot/onewarden.aot
 Restart=on-failure
 RestartSec=5s
 TimeoutStopSec=30s
