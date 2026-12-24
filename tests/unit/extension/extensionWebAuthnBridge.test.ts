@@ -54,8 +54,8 @@ function senderCreate(url = `${origin}/register`, frameId = 0) {
 
 function backgroundCreate(options: Partial<Parameters<typeof extensionWebAuthnBackgroundBridgeCreate>[0]> = {}) {
   let listener:
-    | ((message: unknown, sender: unknown, sendResponse: (response: unknown) => void) => boolean | undefined)
-    | null = null
+    ((message: unknown, sender: unknown, sendResponse: (response: unknown) => void) => boolean | undefined) | null =
+    null
   const service = {
     passkeyConsentContextCreate: (request: unknown) =>
       resultCreate({

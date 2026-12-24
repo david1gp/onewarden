@@ -8,7 +8,7 @@ import { resultCreate } from "../../../src/shared/result/resultCreate.js"
 
 test("passkey consent view requests fresh verification before confirmation", async () => {
   const messages: ExtensionRuntimeMessage[] = []
-  const messageSend = async <T = unknown>(message: ExtensionRuntimeMessage): Promise<Result<T>> => {
+  const messageSend = async <T = unknown,>(message: ExtensionRuntimeMessage): Promise<Result<T>> => {
     messages.push(message)
     if (message.type === "passkeyConsentUiLoad") {
       return resultCreate({

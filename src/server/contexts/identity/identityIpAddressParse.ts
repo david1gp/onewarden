@@ -67,7 +67,7 @@ function identityIpv6AddressFormat(bytes: Uint8Array): string {
   const hextets = Array.from({ length: 8 }, (_, index) => ((bytes[index * 2] ?? 0) << 8) | (bytes[index * 2 + 1] ?? 0))
   let bestStart = -1
   let bestLength = 1
-  for (let index = 0; index < hextets.length; ) {
+  for (let index = 0; index < hextets.length;) {
     if (hextets[index] !== 0) {
       index += 1
       continue

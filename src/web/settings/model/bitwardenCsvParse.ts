@@ -27,7 +27,7 @@ function csvRowsParse(text: string): Result<string[][]> {
   const invalid = (message: string): Result<string[][]> =>
     resultErrorCreate(op, message, { code: "platform.invalid-request", statusCode: 400 })
 
-  for (let index = 0; index < text.length; ) {
+  for (let index = 0; index < text.length;) {
     const char = text[index]
     const nextChar = text[index + 1]
 

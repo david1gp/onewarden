@@ -19,7 +19,8 @@ import type { MayHaveInnerClass } from "#ui/utils/MayHaveInnerClass.js"
 import { isLoading, type MayHaveIsLoading } from "#ui/utils/MayHaveIsLoading.js"
 
 export interface CorvuDialogIconProps
-  extends Omit<ComponentProps<"button">, "title" | "class" | "ref" | "type">,
+  extends
+    Omit<ComponentProps<"button">, "title" | "class" | "ref" | "type">,
     ButtonCvaProps,
     HasIcon,
     HasTitle,
