@@ -10,7 +10,7 @@ export interface IconProps extends MayHaveClass {
 /** Renders an SVG icon from an MDI path string. */
 export function Icon(p: IconProps) {
   return (
-    // biome-ignore lint/a11y/noSvgWithoutTitle: aria-hidden is set when no title is given
+    // aria-hidden is set when no title is given
     <svg
       viewBox={"0 0 24 24"}
       aria-hidden={!p.title ? "true" : "false"}

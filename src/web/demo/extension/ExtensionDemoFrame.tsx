@@ -48,7 +48,7 @@ export function ExtensionDemoFrame(p: {
       </div>
       <section
         aria-label={`${p.label} preview`}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrollable preview region must be keyboard-focusable
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the scrollable preview region must be keyboard-focusable
         tabindex="0"
         data-extension-demo-preview={p.label}
         data-extension-theme={state.theme()}

@@ -18,7 +18,7 @@ export function toastAdd(addToast: AddToastProps, log: boolean = false): string 
   const toastId = addToast.id ?? generateToastId()
 
   // add icon if variant
-  // biome-ignore lint/suspicious/noDoubleEquals: == also matches null, keeping existing icon-null behaviour
+  // eslint-disable-next-line eqeqeq -- == also matches null, keeping existing icon-null behaviour
   if (addToast.variant && addToast.icon == undefined) {
     const variantIcon = toastVariantIcon[addToast.variant]
     if (variantIcon) addToast.icon = variantIcon

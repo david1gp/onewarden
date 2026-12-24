@@ -12,7 +12,7 @@ export function DemoDirectory(props: { readonly navigate?: (path: string) => voi
 
   return (
     <div class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* biome-ignore lint/a11y/useValidAnchor: skip link shifts programmatic focus to main content */}
+      {/* skip link shifts programmatic focus to main content */}
       <a
         href="#main-content"
         onClick={() => document.getElementById("main-content")?.focus()}
