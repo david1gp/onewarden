@@ -17,3 +17,4 @@ bun.lock
 /onewarden.sqlite*
 .wrangler/
 bun.lockb
+*.tsbuildinfo

@@ -9,6 +9,8 @@
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
     "types": ["bun", "chrome"],
     "verbatimModuleSyntax": true,
     "strict": true,
