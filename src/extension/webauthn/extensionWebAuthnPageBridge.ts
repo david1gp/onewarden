@@ -151,6 +151,7 @@ export function extensionWebAuthnPageBridgeInstall(
         extensionWebAuthnRequestAbort(requestId)
         const pending = pendingRequests.get(requestId)
         pendingRequests.delete(requestId)
+        // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
         if (pending !== undefined && pending.signal !== null && pending.abortListener !== null) {
           pending.signal.removeEventListener("abort", pending.abortListener)
         }
@@ -240,6 +241,7 @@ function extensionWebAuthnDocumentEligible(context: ExtensionWebAuthnPageContext
 }
 
 function extensionWebAuthnCreateSupported(options: CredentialCreationOptions | undefined): boolean {
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (options == null || options.publicKey == null) return false
   const publicKey = options.publicKey
   if (typeof publicKey !== "object") return false
@@ -261,6 +263,7 @@ function extensionWebAuthnCreateSupported(options: CredentialCreationOptions | u
 }
 
 function extensionWebAuthnGetSupported(options: CredentialRequestOptions | undefined): boolean {
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (options == null || options.publicKey == null) return false
   if (typeof options.publicKey !== "object") return false
   if (options.mediation === "conditional") return false

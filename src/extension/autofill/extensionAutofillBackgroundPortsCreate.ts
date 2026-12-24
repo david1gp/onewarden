@@ -274,6 +274,7 @@ async function extensionCredentialDecisionHandle(
 ): Promise<void> {
   const pending = connection.credentialPrompts.get(message.requestId)
   if (
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     pending === undefined ||
     pending.promptId !== message.promptId ||
     pending.revision !== message.revision ||

@@ -184,6 +184,7 @@ export function ExtensionAccountAuthView(p: {
       </Show>
 
       <Show when={state.busy()}>
+        {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics */}
         <div role="status" aria-label="Processing account request" class="flex items-center gap-2 text-sm">
           <LoaderShuffle4Dots /> Processing…
         </div>
@@ -200,6 +201,7 @@ export function ExtensionAccountAuthView(p: {
       </Show>
       <Show when={state.successMessage()}>
         {(message) => (
+          // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics
           <p role="status" aria-live="polite" class="extension-success-text text-sm">
             {message()}
           </p>

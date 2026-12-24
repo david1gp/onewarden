@@ -17,7 +17,9 @@ export function extensionCredentialCapturePlanCreate(
 ): CapturePlan {
   const activeUrl = urlParse(request.url)
   const actionUrl = urlParse(request.actionUrl)
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (activeUrl === null || activeUrl.protocol !== "https:") return { kind: "atRisk", risk: "insecure" }
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (actionUrl === null || actionUrl.origin !== activeUrl.origin) return { kind: "atRisk", risk: "crossOrigin" }
 
   const matching = ciphers.filter((cipher) => extensionPersonalLoginSiteMatch(cipher, request.url))

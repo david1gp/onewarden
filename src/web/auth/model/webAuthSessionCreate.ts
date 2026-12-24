@@ -195,6 +195,7 @@ export function webAuthSessionCreate(
     if (!sessionIdentityMatches(session.get(), currentSession)) return resultCreate(session.get())
     const storedSessionResult = storage.sessionLoad()
     if (!storedSessionResult.success) return storedSessionResult
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (storedSessionResult.data === null || storedSessionResult.data.refreshToken !== currentSession.refreshToken) {
       return resultCreate(session.get())
     }

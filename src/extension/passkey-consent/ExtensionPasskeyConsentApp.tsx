@@ -19,6 +19,7 @@ export function ExtensionPasskeyConsentApp(props: ExtensionPasskeyConsentAppProp
   return (
     <Dynamic component={props.root ?? "main"} class="extension-page-surface flex min-h-dvh flex-col gap-4 p-2">
       <Show when={state.busy() && state.model() === null}>
+        {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics */}
         <div role="status" aria-label="Loading passkey request" class="flex justify-center py-10">
           <LoaderShuffle4Dots />
         </div>
@@ -60,6 +61,7 @@ export function ExtensionPasskeyConsentApp(props: ExtensionPasskeyConsentAppProp
                 when={model().candidates.length > 0}
                 fallback={<p class="text-sm">No matching login or passkey is available.</p>}
               >
+                {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: custom ARIA listbox kept as written; not a native select */}
                 <div role="listbox" aria-label="Passkey credentials" aria-busy={state.busy() ? "true" : "false"}>
                   <CheckSingle
                     valueSignal={state.selectedKeySignal}

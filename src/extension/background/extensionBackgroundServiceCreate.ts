@@ -454,6 +454,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
   const authSessionInvalidate = async (refreshToken: string): Promise<Result<void>> => {
     const authResult = await options.storage.authSessionLoad()
     if (!authResult.success) return authResult
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (authResult.data === null || authResult.data.refreshToken !== refreshToken) return resultCreate(undefined)
     const logoutResult = await options.vaultSession.logout()
     if (!logoutResult.success) return logoutResult
@@ -746,6 +747,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
     if (!stateResult.success) return stateResult
     const state = stateResult.data
     const policy = policyResult.data
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (state === null || policy === null || policy.timeoutMinutes === null) {
       if (state !== null && !options.vaultSession.isUnlocked()) {
         const clearStateResult = await options.storage.sessionStateClear()
@@ -816,6 +818,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
   ): Promise<Result<v.InferOutput<typeof extensionSyncCacheSnapshotSchema> | null>> => {
     const cacheResult = await options.storage.syncCacheLoad()
     if (!cacheResult.success) return cacheResult
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (cacheResult.data === null || cacheResult.data.snapshot === null) return resultCreate(null)
     const snapshotBytesResult = await options.vaultSession.encryptedPayloadDecrypt(cacheResult.data.snapshot)
     if (!snapshotBytesResult.success) return snapshotBytesResult
@@ -1039,6 +1042,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
 
     const cacheResult = await options.storage.syncCacheLoad()
     if (!cacheResult.success) return cacheResult
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (cacheResult.data === null || cacheResult.data.snapshot === null) {
       return resultErrorCreate(op, "Organization access is unavailable.", {
         code: "platform.forbidden",
@@ -1689,6 +1693,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
       const targetResult = await cipherMutationTargetRead(op, parsed.output.cipherId)
       if (!targetResult.success) return targetResult
       const attachment = targetResult.data.plain.attachments?.find((entry) => entry.id === parsed.output.attachmentId)
+      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
       if (attachment === undefined || attachment.key === undefined || attachment.key === null) {
         return invalidRequest(op, "Attachment could not be found.")
       }
@@ -1948,6 +1953,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
       const parsed = v.safeParse(extensionLoginChallengeSubmitRequestSchema, input)
       if (!parsed.success) return invalidRequest(op, "Login challenge response is invalid.", v.summarize(parsed.issues))
       const pending = pendingLoginChallenge
+      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
       if (pending === null || pending.id !== parsed.output.challengeId) {
         return invalidRequest(op, "Login challenge is no longer available.")
       }
@@ -2007,6 +2013,7 @@ export function extensionBackgroundServiceCreate(options: ExtensionBackgroundSer
       const parsed = v.safeParse(extensionLoginChallengeIdRequestSchema, input)
       if (!parsed.success) return invalidRequest(op, "Email challenge request is invalid.", v.summarize(parsed.issues))
       const pending = pendingLoginChallenge
+      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
       if (pending === null || pending.id !== parsed.output.challengeId || pending.expiresAt <= now()) {
         pendingLoginChallenge = null
         return resultErrorCreate(op, "Login challenge expired. Start again.", {

@@ -16,6 +16,7 @@ export function identityAccessTokenRevocationCheck(
   if (deviceResult.data === null) return resultErrorCreate(op, "Access token has been revoked.")
   const userResult = identityUserFindByUuid(database, claims.sub)
   if (!userResult.success) return userResult
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (userResult.data === null || userResult.data.securityStamp !== claims.sstamp) {
     return resultErrorCreate(op, "Access token has been revoked.")
   }

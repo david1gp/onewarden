@@ -9,6 +9,7 @@ export function extensionAutofillControlsFill(
   values: readonly ExtensionAutofillFillValue[],
 ): number {
   const focused = fields.get(focusedFieldId)
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (focused === undefined || !focused.isConnected) return 0
   const form = focused.closest("form")
   const root = focused.getRootNode()

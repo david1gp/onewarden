@@ -13,6 +13,7 @@ export function cipherEventAccessCheck(
 ): Result<boolean> {
   const cipherResult = cipherFindByUuid(database, cipherUuid)
   if (!cipherResult.success) return cipherResult
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (cipherResult.data === null || cipherResult.data.organizationUuid === null) return resultCreate(false)
   const membershipResult = organizationMembershipFindByUserAndOrganization(
     database,

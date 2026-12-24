@@ -110,6 +110,7 @@ function credentialRecordRead(value: unknown, op: string): Result<BiometricCrede
 
 function credentialRawIdMatches(credential: BiometricCredentialRecord, expected: Uint8Array, op: string): Result<void> {
   const rawId = bytesCopy(credential.rawId)
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (rawId === null || rawId.byteLength !== expected.byteLength)
     return invalid(op, "Biometric credential id is invalid.")
   const matches = rawId.every((byte, index) => byte === expected[index])
@@ -140,6 +141,7 @@ function credentialExtensionResultsRead(
     return invalid(op, "WebAuthn PRF output is unavailable.")
   const first = (prfRecord.results as { first?: unknown }).first
   const bytes = bytesCopy(first)
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (bytes === null || bytes.byteLength !== 32) return invalid(op, "WebAuthn PRF output is invalid.")
   return resultCreate(bytes)
 }

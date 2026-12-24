@@ -66,6 +66,7 @@ export function cipherShare(
     const membershipResult = organizationMembershipFindByUserAndOrganization(database, userUuid, organizationUuid)
     if (!membershipResult.success) return membershipResult
     const membership = membershipResult.data
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (membership === null || membership.status !== organizationMembershipStatus.confirmed)
       return cipherErrorCreate("cipherShare", "You don't have permission to add item to organization")
     for (const collectionUuid of targetCollectionIds) {

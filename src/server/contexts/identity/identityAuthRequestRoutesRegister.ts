@@ -65,6 +65,7 @@ export function identityAuthRequestRoutesRegister(
       userResult.data.uuid,
     )
     if (!deviceResult.success) return apiErrorResponseCreate(deviceResult)
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (deviceResult.data === null || deviceResult.data.type !== clientHeaders.deviceType)
       return apiErrorResponseCreate(identityAuthRequestDoesNotExistError("identityAuthRequestCreate"))
 

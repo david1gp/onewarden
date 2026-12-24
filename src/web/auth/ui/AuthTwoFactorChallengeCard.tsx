@@ -55,6 +55,7 @@ export function AuthTwoFactorChallengeCard(props: AuthTwoFactorChallengeCardProp
       <Show when={state.emailSentMessage()}>
         {(msg) => (
           <div
+            // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics
             role="status"
             class="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300"
           >

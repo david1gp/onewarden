@@ -39,6 +39,7 @@ export function ExtensionLoginChallengeView(p: {
       </Show>
       <Show when={p.statusMessage()}>
         {(message) => (
+          // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics
           <p role="status" class="extension-info-text text-sm">
             {message()}
           </p>
@@ -112,6 +113,7 @@ export function ExtensionLoginChallengeView(p: {
               </Button>
               <Show when={state.webAuthnStatus()}>
                 {(message) => (
+                  // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a11y: role=status kept as a live region; <output> would change the element semantics
                   <p role="status" class="text-sm">
                     {message()}
                   </p>

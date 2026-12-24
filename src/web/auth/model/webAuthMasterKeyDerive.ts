@@ -4,6 +4,7 @@ import { passwordHashCreate } from "../../../shared/crypto/passwordHashCreate.js
 import { resultCreate } from "../../../shared/result/resultCreate.js"
 import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- not dead code: the schema is used through typeof for WebAuthKdfMetadata; key derivation unchanged
 const webAuthKdfMetadataSchema = v.object({
   kdfType: v.number(),
   iterations: v.number(),

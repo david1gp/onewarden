@@ -94,6 +94,7 @@ export function authTwoFactorChallengeCardStateCreate(props: AuthTwoFactorChalle
     errorMessage.set(null)
     webAuthnStatus.set("Waiting for security key interaction...")
     try {
+      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
       if (typeof navigator === "undefined" || !navigator.credentials || !navigator.credentials.get) {
         webAuthnStatus.set("WebAuthn is not supported by this browser. Enter credential assertion JSON manually.")
         return

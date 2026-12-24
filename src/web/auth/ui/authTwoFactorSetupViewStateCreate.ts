@@ -305,6 +305,7 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     webAuthnStatus.set("Waiting for security key interaction...")
 
     try {
+      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
       if (typeof navigator === "undefined" || !navigator.credentials || !navigator.credentials.create) {
         webAuthnStatus.set(
           "WebAuthn is not supported by this browser. Enter credential registration response JSON below.",

@@ -23,6 +23,7 @@ export function cipherCollectionsBulkUpdate(
   const op = "cipherCollectionsBulkUpdate"
   const membershipResult = organizationMembershipFindByUserAndOrganization(database, userUuid, organizationUuid)
   if (!membershipResult.success) return membershipResult
+  // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
   if (membershipResult.data === null || membershipResult.data.status !== organizationMembershipStatus.confirmed)
     return organizationErrorCreate(op, "You need to be a Member of the Organization to call this endpoint")
 
@@ -50,6 +51,7 @@ export function cipherCollectionsBulkUpdate(
   for (const cipherUuid of cipherUuids) {
     const cipherResult = cipherFindByUuid(database, cipherUuid)
     if (!cipherResult.success) return cipherResult
+    // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- not a bug: `?.` would be equivalent; security-path null check kept as written
     if (cipherResult.data === null || cipherResult.data.organizationUuid !== organizationUuid) continue
     const accessResult = cipherAccessFindByUser(database, cipherResult.data, userUuid, groupsEnabled)
     if (!accessResult.success) return accessResult
