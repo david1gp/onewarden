@@ -1,4 +1,3 @@
-/** Top-level panes the full-window vault can show. */
 export const extensionFullWindowPane = {
   vault: "vault",
   generator: "generator",

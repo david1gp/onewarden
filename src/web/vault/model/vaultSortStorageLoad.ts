@@ -3,7 +3,6 @@ import { vaultSortDefault } from "../../../shared/vault/vaultSortDefault.js"
 import { type VaultSort, vaultSortSchema } from "../../../shared/vault/vaultSortSchema.js"
 import { vaultSortStorageKey } from "./vaultSortStorageKey.js"
 
-/** Reads the persisted vault sort, falling back to the default when absent or invalid. */
 export function vaultSortStorageLoad(): VaultSort {
   if (typeof window === "undefined") return vaultSortDefault
 

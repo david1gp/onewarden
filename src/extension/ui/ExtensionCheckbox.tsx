@@ -11,7 +11,6 @@ interface ExtensionCheckboxProps {
   onChange: (checked: boolean) => void
 }
 
-/** Extension checkbox backed by one visible, natively disabled input. */
 export function ExtensionCheckbox(p: ExtensionCheckboxProps) {
   return (
     <Label

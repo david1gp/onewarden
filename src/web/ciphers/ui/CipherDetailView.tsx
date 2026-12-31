@@ -77,7 +77,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
       >
         {(item) => (
           <div class={`@container min-h-0 min-w-0 flex-1 overflow-y-auto ${classesScrollbar} p-4 sm:p-6`}>
-            {/* Trash Banner if soft-deleted */}
             <Show when={state.isDeleted()}>
               <div class="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/50 dark:text-amber-200">
                 <div class="flex items-center gap-2">
@@ -106,7 +105,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               </div>
             </Show>
 
-            {/* Error Banner */}
             <Show when={state.actionErrorMessage()}>
               {(err) => (
                 <div class="mb-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
@@ -115,7 +113,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               )}
             </Show>
 
-            {/* Header / Title Banner */}
             <div class="mb-4">
               <div class="flex min-w-0 items-start gap-3.5">
                 <div
@@ -153,7 +150,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </div>
               </div>
 
-              {/* Action Toolbar */}
               <div class="mt-3 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
                 <Show when={!state.isDeleted() && item().edit !== false && item().permissions?.delete !== false}>
                   <Button variant="contrast" class="w-full" onClick={() => state.editItem()}>
@@ -234,9 +230,7 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               </div>
             </div>
 
-            {/* Content Sections Grid */}
             <div class="grid min-w-0 grid-cols-1 gap-4 @3xl:grid-cols-2">
-              {/* Type 1: Login Details */}
               <Show
                 when={
                   item().type === 1 &&
@@ -248,7 +242,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               >
                 <div class="space-y-4">
                   <CardWrapper class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-                    {/* Username Field */}
                     <Show when={item().login?.username}>
                       <LabeledValueRow
                         class="group gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/80"
@@ -284,7 +277,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                       />
                     </Show>
 
-                    {/* Password Field */}
                     <Show when={item().login?.password}>
                       <LabeledValueRow
                         class="group gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/80"
@@ -333,7 +325,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                       />
                     </Show>
 
-                    {/* TOTP Field */}
                     <Show when={item().login?.totp}>
                       <LabeledValueRow
                         class="group gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/80"
@@ -372,7 +363,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                       />
                     </Show>
 
-                    {/* URI / Website Field */}
                     <Show when={item().login?.uris && item().login!.uris!.length > 0}>
                       <div class="group flex items-center justify-between gap-2">
                         <div class="min-w-0 flex-1">
@@ -419,7 +409,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </div>
               </Show>
 
-              {/* Type 3: Payment Card Details */}
               <Show when={item().type === 3 && item().card}>
                 <CardWrapper class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
                   <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800/80">
@@ -429,7 +418,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     </Badge>
                   </div>
 
-                  {/* Cardholder Name */}
                   <Show when={item().card?.cardholderName}>
                     <LabeledValueRow
                       class="gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800/80"
@@ -454,7 +442,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     />
                   </Show>
 
-                  {/* Card Number */}
                   <Show when={item().card?.number}>
                     <LabeledValueRow
                       class="gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800/80"
@@ -492,7 +479,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     />
                   </Show>
 
-                  {/* Expiration & Security Code */}
                   <div class="grid grid-cols-1 gap-4 @3xl:grid-cols-2">
                     <Show when={item().card?.expMonth || item().card?.expYear}>
                       <div>
@@ -543,12 +529,10 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </CardWrapper>
               </Show>
 
-              {/* Type 4: Identity Details */}
               <Show when={item().type === 4 && item().identity}>
                 <CardWrapper class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
                   <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">Personal & Identity Profile</p>
 
-                  {/* Full Name */}
                   <Show when={state.formattedIdentityFullName()}>
                     <LabeledValueRow
                       class="gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800/80"
@@ -573,7 +557,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     />
                   </Show>
 
-                  {/* Email & Phone */}
                   <Show when={item().identity?.username}>
                     <LabeledValueRow
                       class="gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800/80"
@@ -653,7 +636,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     </Show>
                   </div>
 
-                  {/* Address */}
                   <Show when={state.formattedIdentityAddress()}>
                     <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800/80">
                       <div class="min-w-0 flex-1">
@@ -676,7 +658,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                     </div>
                   </Show>
 
-                  {/* Official Identification (SSN, Passport, License) */}
                   <Show
                     when={item().identity?.ssn || item().identity?.passportNumber || item().identity?.licenseNumber}
                   >
@@ -778,7 +759,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </CardWrapper>
               </Show>
 
-              {/* Type 5: SSH Key Details */}
               <Show when={item().type === 5 && item().sshKey}>
                 <CardWrapper class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
                   <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">SSH Key Details</p>
@@ -867,14 +847,12 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </CardWrapper>
               </Show>
 
-              {/* Custom Fields Section */}
               <CipherCustomFieldsView
                 fields={state.customFields}
                 itemId={state.itemId}
                 copyToClipboard={state.copyValueToClipboard}
               />
 
-              {/* Secure Notes Section */}
               <Show when={item().notes}>
                 <CardWrapper class="space-y-2 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
                   <div class="flex items-center justify-between">
@@ -894,7 +872,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 </CardWrapper>
               </Show>
 
-              {/* Attachments Section */}
               <CipherAttachmentsSection
                 item={state.item}
                 onUploadAttachment={state.handleUploadAttachment}
@@ -903,7 +880,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
                 canDelete={() => item().permissions?.delete !== false}
               />
 
-              {/* Folder & Metadata Footer */}
               <CardWrapper class="space-y-2 rounded-lg border border-slate-200 bg-white p-4 shadow-xs @3xl:col-span-2 dark:border-slate-800 dark:bg-slate-900">
                 <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">Metadata & Organization</p>
                 <div class="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -939,7 +915,6 @@ export function CipherDetailView(props: CipherDetailViewProps | LegacyCipherDeta
               </CardWrapper>
             </div>
 
-            {/* Sibling Dialogs */}
             <CipherShareDialog
               openSignal={state.isShareDialogOpen}
               finalFocusEl={state.shareOpener()}

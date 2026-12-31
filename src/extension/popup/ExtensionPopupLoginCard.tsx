@@ -18,7 +18,6 @@ export interface ExtensionPopupLoginCardProps {
   onTotpCopy: (login: ExtensionLogin) => void
 }
 
-/** One matched login with its explicit fill and per-field copy controls. */
 export function ExtensionPopupLoginCard(p: ExtensionPopupLoginCardProps) {
   return (
     <article class="grid min-w-0 grid-cols-2" aria-label={p.login.name}>

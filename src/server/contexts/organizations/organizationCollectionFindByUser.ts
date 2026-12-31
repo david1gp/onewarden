@@ -39,10 +39,8 @@ export function organizationCollectionFindByUser(
           and(
             eq(usersOrganizations.status, 2),
             or(
-              // A non-null user collection assignment is enough for access.
               eq(usersCollections.userUuid, userUuid),
               eq(usersOrganizations.accessAll, true),
-              // Owners and admins have unrestricted collection access.
               eq(usersOrganizations.atype, 0),
               eq(usersOrganizations.atype, 1),
             ),

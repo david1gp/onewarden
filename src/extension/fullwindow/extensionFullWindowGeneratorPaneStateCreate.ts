@@ -12,7 +12,6 @@ type PasswordCopyStatus = "idle" | "copying" | "copied" | "error"
 const PASSPHRASE_WORDS_MIN = 3
 const PASSPHRASE_WORDS_MAX = 20
 
-/** Local controls and secure generation state for the full-window passphrase and password generator. */
 export function extensionFullWindowGeneratorPaneStateCreate(
   options: {
     initialMode?: keyof typeof extensionFullWindowGeneratorMode

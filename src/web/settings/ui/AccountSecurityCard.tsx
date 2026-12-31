@@ -14,7 +14,6 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
   return (
     <div class="space-y-6">
       <h2 class="font-semibold text-lg text-slate-900 dark:text-slate-100">Security &amp; KDF</h2>
-      {/* Change Master Password */}
       <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div class="flex size-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
@@ -102,7 +101,6 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
         </form>
       </CardWrapper>
 
-      {/* KDF Settings */}
       <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div class="flex size-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
@@ -218,7 +216,6 @@ export function AccountSecurityCard(props: AccountSecurityCardProps): JSX.Elemen
         </form>
       </CardWrapper>
 
-      {/* Rotate Account Keys & Deauthorize Sessions */}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex items-center gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">

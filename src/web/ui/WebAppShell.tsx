@@ -3,7 +3,6 @@ import { type JSX } from "@solidjs/web"
 export function WebAppShell(props: { children: JSX.Element; headerAction?: JSX.Element }): JSX.Element {
   return (
     <div class="flex min-h-dvh flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* skip link shifts programmatic focus to main content */}
       <a
         href="#main-content"
         onClick={() => document.getElementById("main-content")?.focus()}

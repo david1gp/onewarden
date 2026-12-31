@@ -10,7 +10,6 @@ type ExtensionRuntimeGlobal = {
   }
 }
 
-/** Sends a typed runtime message to the background worker and returns the Result response. */
 export async function extensionRuntimeMessageSend<T = unknown>(message: ExtensionRuntimeMessage): Promise<Result<T>> {
   const op = "extensionRuntimeMessageSend"
   const extensionChrome = (globalThis as typeof globalThis & { chrome?: ExtensionRuntimeGlobal }).chrome

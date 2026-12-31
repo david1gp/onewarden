@@ -34,10 +34,8 @@ export function organizationGroupEditDialogStateCreate(props: OrganizationGroupE
   const isSubmittingSignal = createSignalObject(false)
   const errorMessageSignal = createSignalObject<string | null>(null)
 
-  // Selected members (member UUIDs)
   const selectedMemberIdsSignal = createSignalObject<string[]>(initialGroup?.users ?? [])
 
-  // Collection permissions map: colId -> { readOnly: boolean, hidePasswords: boolean, manage: boolean }
   const collectionPermissionsSignal =
     createSignalObject<Record<string, { hidePasswords: boolean; manage: boolean; readOnly: boolean }>>(initialColPerms)
 

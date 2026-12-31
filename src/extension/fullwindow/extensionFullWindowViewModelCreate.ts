@@ -4,7 +4,6 @@ import { extensionFullWindowStatus } from "./ExtensionFullWindowStatus.js"
 import type { ExtensionFullWindowViewModel } from "./ExtensionFullWindowViewModel.js"
 import { extensionFullWindowEnvironmentSettingsCreate } from "./extensionFullWindowEnvironmentSettingsCreate.js"
 
-/** Initial full-window read model used before background messaging is wired up. */
 export function extensionFullWindowViewModelCreate(
   overrides: Partial<ExtensionFullWindowViewModel> = {},
 ): ExtensionFullWindowViewModel {

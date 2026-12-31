@@ -4,7 +4,6 @@ type CredentialBridgeWindow = Window & {
   HTMLFormElement: typeof HTMLFormElement
 }
 
-/** Reports only request method/URL metadata from the page world; request bodies are never inspected. */
 export function extensionCredentialNetworkBridgeStart(
   windowValue: CredentialBridgeWindow = window as unknown as CredentialBridgeWindow,
 ): () => void {

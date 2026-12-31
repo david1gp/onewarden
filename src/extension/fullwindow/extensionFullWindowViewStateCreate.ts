@@ -63,7 +63,6 @@ type ExtensionFullWindowViewOptions = {
   cipherAdapter?: CipherPresentationAdapter
 }
 
-/** Component-local view state and command glue for the full-window vault. */
 export function extensionFullWindowViewStateCreate(
   model: () => ExtensionFullWindowViewModel,
   commands: () => ExtensionFullWindowCommands,

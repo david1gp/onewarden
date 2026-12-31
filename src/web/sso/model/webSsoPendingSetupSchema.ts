@@ -1,14 +1,6 @@
 import * as v from "valibot"
 import { webSsoPendingSetupTtlMs } from "./webSsoPendingSetupTtlMs.js"
 
-/**
- * A pending SSO first-login master-password setup.
- *
- * Holds the freshly issued access/refresh token and the account identity returned by the token
- * endpoint while the user chooses a master password. It is deliberately tab-scoped, bound to the
- * already validated SSO transaction `state`, and TTL-bounded, so a stale or cross-tab value can
- * never be replayed into a vault session.
- */
 export const webSsoPendingSetupSchema = v.pipe(
   v.strictObject({
     state: v.pipe(v.string(), v.minLength(43), v.maxLength(128), v.regex(/^[A-Za-z0-9_-]+$/u)),

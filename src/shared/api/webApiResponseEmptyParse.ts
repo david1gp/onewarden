@@ -7,8 +7,6 @@ export async function webApiResponseEmptyParse(op: string, response: Response): 
   let text = ""
   try {
     text = await response.text()
-  } catch {
-    // Ignore response read failures while preserving the HTTP error contract.
-  }
+  } catch {}
   return resultTryParsingFetchErr(op, text, response.status, response.statusText)
 }

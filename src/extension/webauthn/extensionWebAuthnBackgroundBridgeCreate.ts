@@ -57,7 +57,6 @@ type ExtensionWebAuthnActiveRequest = {
   context: ExtensionWebAuthnRequestContext
 }
 
-/** Registers the trusted MessageSender WebAuthn bridge in the MV3 background worker. */
 export function extensionWebAuthnBackgroundBridgeCreate(options: ExtensionWebAuthnBackgroundBridgeOptions) {
   const requestTimeoutMs = options.requestTimeoutMs ?? extensionWebAuthnDefaultTimeout
   const activeRequests = new Map<string, ExtensionWebAuthnActiveRequest>()
@@ -348,9 +347,6 @@ function extensionWebAuthnDefaultOriginsRead(): Promise<readonly string[]> {
 }
 
 function extensionWebAuthnFramePolicyAllows(): Promise<boolean> {
-  // The isolated content script performs the document policy check. The background
-  // still enforces the trusted top-frame requirement, and callers may provide a
-  // stricter policy resolver when header/ancestor state is available.
   return Promise.resolve(true)
 }
 

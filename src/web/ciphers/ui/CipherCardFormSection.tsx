@@ -23,7 +23,6 @@ export function CipherCardFormSection(props: CipherCardFormSectionStateProps): J
         </Badge>
       </div>
 
-      {/* Cardholder Name */}
       <div class="space-y-1">
         <Label for="cipher-cardholder-name" class="text-sm">
           Cardholder Name
@@ -37,7 +36,6 @@ export function CipherCardFormSection(props: CipherCardFormSectionStateProps): J
         />
       </div>
 
-      {/* Brand & Number */}
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div class="space-y-1 sm:col-span-1">
           <Label for="cipher-card-brand" class="text-sm">
@@ -64,7 +62,6 @@ export function CipherCardFormSection(props: CipherCardFormSectionStateProps): J
         </div>
       </div>
 
-      {/* Expiration & Security Code */}
       <div class="grid grid-cols-3 gap-3">
         <div class="space-y-1">
           <Label for="cipher-card-exp-month" class="text-sm">

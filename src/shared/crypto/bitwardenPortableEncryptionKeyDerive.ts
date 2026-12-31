@@ -98,7 +98,6 @@ async function kdfMaterialDerive(
   salt: string,
   options: PortableKdfOptions,
 ): Promise<Result<Uint8Array>> {
-  // Bitwarden stores the random salt as Base64 and derives from the encoded field value.
   if (options.kdfType === PBKDF2_KDF_TYPE) {
     return passwordHashCreate(password, new TextEncoder().encode(salt), options.iterations)
   }

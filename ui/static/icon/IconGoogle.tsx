@@ -1,7 +1,6 @@
 import { classMerge } from "#ui/utils/classMerge.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
-/** Google "G" multicolor brand logo icon. */
 export function SvgIconGoogle(p: MayHaveClass) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" class={classMerge("w-5 h-5 mr-2", p.class)}>

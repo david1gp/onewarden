@@ -14,10 +14,8 @@ import type { ExtensionFullWindowEnvironmentSettings } from "./ExtensionFullWind
 import type { ExtensionFullWindowSecuritySaveStatus } from "./ExtensionFullWindowSecuritySaveStatus.js"
 import type { ExtensionFullWindowStatus } from "./ExtensionFullWindowStatus.js"
 
-/** Read-only rendering model of the full-window vault; the view never touches browser APIs. */
 export interface ExtensionFullWindowViewModel {
   status: ExtensionFullWindowStatus
-  /** Hostname of the active tab, or null when no fillable tab exists. */
   hostname: string | null
   logins: ExtensionLogin[]
   selectedLoginCipher: ExtensionPersonalLoginCipher | null
@@ -49,21 +47,14 @@ export interface ExtensionFullWindowViewModel {
   copiedFieldKey: string | null
   attachmentOperationId: string | null
   attachmentProgress: number | null
-  /** True when an active tab can receive an explicit fill. */
   fillAvailable: boolean
   environment: ExtensionFullWindowEnvironmentSettings
-  /** Lifecycle of the environment settings submission. */
   environmentSaveStatus: ExtensionFullWindowEnvironmentSaveStatus
-  /** Persisted inactivity timeout policy, or null when no policy has been saved. */
   lockPolicy: ExtensionLockPolicy | null
-  /** Lifecycle of the security settings submission. */
   securitySaveStatus: ExtensionFullWindowSecuritySaveStatus
   autofillPolicy: ExtensionAutofillPolicy | null
   autofillSaveStatus: ExtensionFullWindowSecuritySaveStatus
-  /** Biometric capability and enrollment status. */
   biometricStatus: ExtensionBiometricStatus | null
-  /** Lifecycle of biometric enrollment or revocation actions. */
   biometricSaveStatus: ExtensionFullWindowSecuritySaveStatus
-  /** Error message specific to biometric operations. */
   biometricErrorMessage: string | null
 }

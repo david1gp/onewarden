@@ -46,7 +46,6 @@ export function cipherDetailViewStateCreate(props: CipherDetailViewStateProps) {
   const isSshPrivateKeyRevealed = createSignalObject(false)
   const copiedField = createSignalObject<string | null>(null)
 
-  // Dialog open signals
   const isShareDialogOpen = createSignalObject(false)
   const isDeleteDialogOpen = createSignalObject(false)
   const deleteHardMode = createSignalObject(false)

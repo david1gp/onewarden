@@ -18,7 +18,6 @@ export function organizationSsoCardStateCreate(props: OrganizationSsoCardProps) 
     initialRaw?.SsoType === 2 || initialRaw?.ssoType === 2 ? "saml" : "oidc",
   )
 
-  // OIDC Fields
   const authoritySignal = createSignalObject(typeof initialRaw?.Authority === "string" ? initialRaw.Authority : "")
   const clientIdSignal = createSignalObject(typeof initialRaw?.ClientId === "string" ? initialRaw.ClientId : "")
   const clientSecretSignal = createSignalObject(
@@ -28,7 +27,6 @@ export function organizationSsoCardStateCreate(props: OrganizationSsoCardProps) 
     typeof initialRaw?.MetadataAddress === "string" ? initialRaw.MetadataAddress : "",
   )
 
-  // SAML Fields
   const samlEntityIdSignal = createSignalObject(typeof initialRaw?.EntityId === "string" ? initialRaw.EntityId : "")
   const samlBindingSignal = createSignalObject("Redirect")
   const samlSigningBehaviorSignal = createSignalObject("IfIdpWantAuthnRequestsSigned")

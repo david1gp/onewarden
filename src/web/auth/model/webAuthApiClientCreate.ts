@@ -386,8 +386,6 @@ export function webAuthApiClientCreate(options: { baseUrl?: string; fetch?: Fetc
     }
   }
 
-  // --- Two-Factor Authentication Endpoints ---
-
   const twoFactorProvidersGet = async (accessToken: string): Promise<Result<TwoFactorProviderList>> => {
     const op = "webAuthApiClient.twoFactorProvidersGet"
     try {

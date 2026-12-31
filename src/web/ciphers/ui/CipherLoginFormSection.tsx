@@ -21,7 +21,6 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
     <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
       <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">Login Credentials</p>
 
-      {/* Username */}
       <div class="space-y-1">
         <Label for="cipher-username" class="text-sm">
           Username / Email
@@ -35,7 +34,6 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
         />
       </div>
 
-      {/* Password */}
       <div class="space-y-1">
         <div class="flex items-center justify-between">
           <Label for="cipher-password" class="text-sm">
@@ -90,7 +88,6 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
         </div>
       </div>
 
-      {/* Authenticator Key (TOTP) */}
       <div class="space-y-1">
         <Label for="cipher-totp" class="text-sm">
           Authenticator Key (TOTP Seed)
@@ -104,7 +101,6 @@ export function CipherLoginFormSection(props: CipherLoginFormSectionStateProps):
         />
       </div>
 
-      {/* Website URIs */}
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <Label class="text-sm">Website URLs</Label>

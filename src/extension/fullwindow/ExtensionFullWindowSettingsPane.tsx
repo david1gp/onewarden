@@ -51,7 +51,6 @@ export interface ExtensionFullWindowSettingsPaneProps {
   onBiometricRevoke?: () => void
 }
 
-/** Security and server controls for the full-window settings pane. */
 export function ExtensionFullWindowSettingsPane(p: ExtensionFullWindowSettingsPaneProps) {
   return (
     <div class="grid w-full min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2 2xl:grid-cols-3">

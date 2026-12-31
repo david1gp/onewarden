@@ -180,7 +180,6 @@ async function backupDatabaseSnapshotRead(databasePath: string): Promise<Result<
   const op = "backupDatabaseSnapshotRead"
   let database: Database | undefined
   try {
-    // Bun SQLite is retained here for read-only connection lifecycle and serialize (SQLite backup API).
     database = new Database(databasePath, { readonly: true })
   } catch {
     return resultErrorCreate(op, "Live database snapshot could not be opened.")
@@ -201,7 +200,6 @@ async function backupDatabaseSnapshotRead(databasePath: string): Promise<Result<
     ) {
       snapshotResult = resultErrorCreate(op, "Database schema version could not be determined.")
     } else {
-      // SQLite serializes the logical database, so pages committed in the live WAL are included.
       snapshotResult = resultCreate({
         bytes: Uint8Array.from(database.serialize()),
         schemaVersion: schemaVersionRow.version,

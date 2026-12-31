@@ -1,4 +1,3 @@
-// EFF's Long Wordlist from https://www.eff.org/dice
 export const effLongWordList = [
   "abacus",
   "abdomen",

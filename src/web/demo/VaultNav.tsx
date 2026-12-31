@@ -18,7 +18,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
       aria-label="Vault Navigation"
       class="flex h-full min-h-0 w-full flex-col bg-slate-50 text-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
     >
-      {/* Account / Workspace Switcher Header */}
       <div class="p-3">
         <CardWrapper class="flex items-center gap-2.5 rounded-lg border-0 bg-white p-2 shadow-xs ring-1 ring-slate-200/60 lg:p-2 dark:border-0 dark:bg-slate-800 dark:ring-slate-700/60">
           <div class="flex size-7 shrink-0 items-center justify-center rounded-md bg-blue-600 font-semibold text-sm text-white">
@@ -32,9 +31,7 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
         </CardWrapper>
       </div>
 
-      {/* Navigation Scrollable Body */}
       <div class={`min-h-0 flex-1 space-y-5 overflow-y-auto ${classesScrollbar} p-3 text-sm`}>
-        {/* Quick Access */}
         <div>
           <p class="px-2 pb-1 font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
             Navigation
@@ -94,7 +91,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
           </ul>
         </div>
 
-        {/* Vault ownership */}
         <div>
           <p class="px-2 pb-1 font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
             Vaults
@@ -141,7 +137,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
           </ul>
         </div>
 
-        {/* Categories */}
         <div>
           <p class="px-2 pb-1 font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
             Categories
@@ -246,7 +241,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
           </ul>
         </div>
 
-        {/* Collections */}
         <Show when={state.collections().length > 0}>
           <div>
             <p class="px-2 pb-1 font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
@@ -277,7 +271,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
           </div>
         </Show>
 
-        {/* Folders */}
         <Show when={state.folders().length > 0}>
           <div>
             <p class="px-2 pb-1.5 font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
@@ -314,7 +307,6 @@ export function VaultNav(props: VaultNavStateProps): JSX.Element {
         </Show>
       </div>
 
-      {/* Footer / appearance */}
       <div class="flex items-center justify-between p-3">
         <p class="font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">Appearance</p>
         <ThemeButton showText class="h-8 text-sm text-slate-700 dark:text-slate-300" />

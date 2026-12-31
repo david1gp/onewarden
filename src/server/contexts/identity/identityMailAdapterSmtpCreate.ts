@@ -93,9 +93,7 @@ export function identityMailAdapterSmtpCreate(options: IdentityMailAdapterSmtpCr
       if (timedOut) {
         try {
           transport.close()
-        } catch {
-          // The original delivery failure is the safe error returned to the caller.
-        }
+        } catch {}
       }
       return resultErrorCreate(op, "SMTP mail delivery failed.")
     } finally {

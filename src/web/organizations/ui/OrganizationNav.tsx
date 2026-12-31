@@ -14,7 +14,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
       aria-label="Organization navigation"
       class="flex flex-col gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900"
     >
-      {/* Left: Organization Switcher / Selector */}
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-2">
           <div class="flex size-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs">
@@ -50,7 +49,6 @@ export function OrganizationNav(props: OrganizationNavProps): JSX.Element {
         </ButtonIcon>
       </div>
 
-      {/* Right: Tab Navigation */}
       <Show when={state.currentOrg() !== null}>
         <div class="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-0.5 text-sm dark:bg-slate-800">
           <Button

@@ -42,7 +42,6 @@ export function SendCreateDialog(props: SendCreateDialogProps): JSX.Element {
           </div>
 
           <form onSubmit={state.handleSubmit} class="mt-4 space-y-4 text-sm">
-            {/* Type selector */}
             <div class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
               <Button
                 type="button"

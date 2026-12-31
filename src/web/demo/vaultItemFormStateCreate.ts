@@ -35,14 +35,12 @@ export function vaultItemFormStateCreate(props: VaultItemFormProps) {
   const folder = createSignalObject<string>(initial?.folder ?? "")
   const favorite = createSignalObject<boolean>(initial?.ownership === "personal" ? Boolean(initial?.favorite) : false)
 
-  // Login & common fields
   const username = createSignalObject(initial?.username ?? "")
   const password = createSignalObject(initial?.password ?? "")
   const url = createSignalObject(initial?.url ?? "")
   const totp = createSignalObject(initial?.totp ?? "")
   const notes = createSignalObject(initial?.notes ?? "")
 
-  // Card specific fields
   const cardholderName = createSignalObject(customFieldValueFind(initial?.customFields, "Cardholder Name"))
   const cardNumber = createSignalObject(customFieldValueFind(initial?.customFields, "Card Number"))
   const cardExpiration = createSignalObject(customFieldValueFind(initial?.customFields, "Expiration"))
@@ -51,7 +49,6 @@ export function vaultItemFormStateCreate(props: VaultItemFormProps) {
       customFieldValueFind(initial?.customFields, "CVV"),
   )
 
-  // Identity specific fields
   const identityFullName = createSignalObject(customFieldValueFind(initial?.customFields, "Full Name"))
   const identityTitle = createSignalObject(customFieldValueFind(initial?.customFields, "Title"))
   const identityEmployeeId = createSignalObject(
@@ -70,13 +67,11 @@ export function vaultItemFormStateCreate(props: VaultItemFormProps) {
       customFieldValueFind(initial?.customFields, "Nationality"),
   )
 
-  // SSH Key specific fields
   const sshKeyType = createSignalObject(customFieldValueFind(initial?.customFields, "Key Type") || "Ed25519")
   const sshFingerprint = createSignalObject(customFieldValueFind(initial?.customFields, "Fingerprint"))
   const sshPublicKey = createSignalObject(customFieldValueFind(initial?.customFields, "Public Key"))
   const sshPassphrase = createSignalObject(customFieldValueFind(initial?.customFields, "Passphrase"))
 
-  // Additional generic custom fields
   const standardFieldLabels = new Set([
     "cardholder name",
     "card number",
@@ -172,7 +167,6 @@ export function vaultItemFormStateCreate(props: VaultItemFormProps) {
       return
     }
 
-    // Build customFields array according to category
     const builtCustomFields: VaultItemCustomField[] = []
 
     if (currentCategory === "creditCard") {
@@ -267,7 +261,6 @@ export function vaultItemFormStateCreate(props: VaultItemFormProps) {
       }
     }
 
-    // Append extra custom fields
     for (const extra of extraCustomFields.get()) {
       if (extra.label.trim() && extra.value.trim()) {
         builtCustomFields.push({

@@ -14,7 +14,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
   return (
     <div class="mx-auto max-w-xl px-4 py-12">
       <CardWrapper class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-8">
-        {/* Header */}
         <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
           <div class="flex items-center gap-2.5">
             <div class="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
@@ -33,7 +32,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
           </Show>
         </div>
 
-        {/* Error / Alert */}
         <Show when={state.errorMessage()}>
           {(msg) => (
             <div
@@ -45,12 +43,10 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
           )}
         </Show>
 
-        {/* Loading state */}
         <Show when={state.isLoading()}>
           <div class="py-16 text-center text-sm text-slate-500 dark:text-slate-400">Accessing Send...</div>
         </Show>
 
-        {/* Password Required form */}
         <Show when={!state.isLoading() && state.isPasswordRequired()}>
           <div class="mt-6 text-center">
             <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-400">
@@ -143,7 +139,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
           </div>
         </Show>
 
-        {/* Content Display */}
         <Show when={!state.isLoading() && state.sendData()}>
           {(send) => (
             <div class="mt-6 space-y-6">
@@ -160,7 +155,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                 </div>
               </div>
 
-              {/* Text send */}
               <Show when={send().type === 0 && send().text}>
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
@@ -182,7 +176,6 @@ export function SendAccessView(props: SendAccessViewProps): JSX.Element {
                 </div>
               </Show>
 
-              {/* File send */}
               <Show when={send().type === 1 && send().file}>
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
                   <div class="flex items-center justify-between">

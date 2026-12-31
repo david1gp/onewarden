@@ -4,7 +4,6 @@ import { vaultSortStorageKey } from "./vaultSortStorageKey.js"
 let pendingSaveTimer: ReturnType<typeof setTimeout> | null = null
 let pendingSaveRevision = 0
 
-/** Persists the vault sort locally, debounced and scheduled on an idle frame. */
 export function vaultSortStorageSave(sort: VaultSort): void {
   if (typeof window === "undefined") return
   const saveRevision = ++pendingSaveRevision

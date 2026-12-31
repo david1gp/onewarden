@@ -71,8 +71,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
     return headers
   }
 
-  // --- Organization CRUD ---
-
   const organizationList = async (): Promise<Result<Organization[]>> => {
     const op = "organizationList"
     try {
@@ -223,8 +221,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
       return createResultError(op, error instanceof Error ? error.message : "Network error updating organization")
     }
   }
-
-  // --- Member Management ---
 
   const organizationMemberList = async (organizationId: string): Promise<Result<OrganizationMember[]>> => {
     const op = "organizationMemberList"
@@ -431,8 +427,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
     }
   }
 
-  // --- Collection Management ---
-
   const organizationCollectionList = async (organizationId: string): Promise<Result<OrganizationCollection[]>> => {
     const op = "organizationCollectionList"
     try {
@@ -543,8 +537,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
       return createResultError(op, error instanceof Error ? error.message : "Network error deleting collection")
     }
   }
-
-  // --- Group Management ---
 
   const organizationGroupList = async (organizationId: string): Promise<Result<OrganizationGroup[]>> => {
     const op = "organizationGroupList"
@@ -759,8 +751,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
     }
   }
 
-  // --- Policy Management ---
-
   const organizationPolicyList = async (organizationId: string): Promise<Result<OrganizationPolicy[]>> => {
     const op = "organizationPolicyList"
     try {
@@ -834,8 +824,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
       return createResultError(op, error instanceof Error ? error.message : "Network error updating policy")
     }
   }
-
-  // --- Event Viewer ---
 
   const organizationEventList = async (
     organizationId: string,
@@ -915,8 +903,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
       return createResultError(op, error instanceof Error ? error.message : "Network error loading member events")
     }
   }
-
-  // --- Domain Verification ---
 
   const organizationDomainList = async (organizationId: string): Promise<Result<OrganizationDomain[]>> => {
     const op = "organizationDomainList"
@@ -1029,8 +1015,6 @@ export function organizationApiClientCreate(options: OrganizationApiClientOption
       return createResultError(op, error instanceof Error ? error.message : "Network error deleting domain")
     }
   }
-
-  // --- SSO Configuration ---
 
   const organizationSsoGet = async (organizationId: string): Promise<Result<OrganizationSso>> => {
     const op = "organizationSsoGet"

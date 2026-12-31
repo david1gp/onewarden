@@ -5,7 +5,6 @@ type CaptureControls = {
   formId: string
 }
 
-/** Reads one bounded login credential snapshot for immediate validated port transfer. */
 export function extensionCredentialCaptureRead(
   controls: CaptureControls,
 ): { username: string | null; password: string } | null {

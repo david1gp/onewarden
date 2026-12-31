@@ -12,7 +12,6 @@ import { extensionPopupStatus } from "./ExtensionPopupStatus.js"
 import type { ExtensionPopupViewModel } from "./ExtensionPopupViewModel.js"
 import { extensionPopupLoginSearchMatch } from "./extensionPopupLoginSearchMatch.js"
 
-/** Component-local view state and command glue for the popup vault view. */
 export function extensionPopupViewStateCreate(
   model: () => ExtensionPopupViewModel,
   commands: () => ExtensionPopupCommands,

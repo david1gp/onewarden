@@ -1,7 +1,6 @@
 import type { ExtensionCipher } from "../crypto/extensionCipherSchema.js"
 import type { ExtensionAutofillFillValue } from "./extensionAutofillFillValueSchema.js"
 
-/** Projects one explicitly selected cipher to the minimum ephemeral values needed by page insertion. */
 export function extensionAutofillFillValuesCreate(cipher: ExtensionCipher): ExtensionAutofillFillValue[] {
   if (cipher.type === 1) {
     return extensionAutofillValuesCompact([

@@ -9,7 +9,6 @@ export const cipherFormDataSchema = v.object({
   notes: v.optional(v.string()),
   favorite: v.boolean(),
   folderId: v.optional(v.nullable(v.string())),
-  // Login fields
   username: v.optional(v.string()),
   password: v.optional(v.string()),
   totp: v.optional(v.string()),
@@ -23,14 +22,12 @@ export const cipherFormDataSchema = v.object({
     ),
   ),
   fido2Credentials: v.optional(v.nullable(v.array(bitwardenFido2CredentialSchema))),
-  // Card fields
   cardholderName: v.optional(v.string()),
   brand: v.optional(v.string()),
   number: v.optional(v.string()),
   expMonth: v.optional(v.string()),
   expYear: v.optional(v.string()),
   code: v.optional(v.string()),
-  // Identity fields
   title: v.optional(v.string()),
   firstName: v.optional(v.string()),
   middleName: v.optional(v.string()),
@@ -48,11 +45,9 @@ export const cipherFormDataSchema = v.object({
   ssn: v.optional(v.string()),
   passportNumber: v.optional(v.string()),
   licenseNumber: v.optional(v.string()),
-  // SSH key fields
   privateKey: v.optional(v.string()),
   publicKey: v.optional(v.string()),
   keyFingerprint: v.optional(v.string()),
-  // Custom fields
   fields: v.array(cipherCustomFieldSchema),
 })
 

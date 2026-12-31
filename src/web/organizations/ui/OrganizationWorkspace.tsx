@@ -34,7 +34,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
 
   return (
     <div class="flex h-full w-full flex-col overflow-hidden bg-slate-100 font-sans antialiased text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* Top Organization Navigation Bar */}
       <OrganizationNav
         activeOrg={state.activeOrg}
         activeTab={state.activeTab}
@@ -49,7 +48,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
         policyCount={state.policyCount}
       />
 
-      {/* Global Notification Banner */}
       <Show when={state.notification()}>
         {(notif) => (
           <div
@@ -63,7 +61,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
         )}
       </Show>
 
-      {/* Main Workspace Body */}
       <main class="flex flex-1 overflow-hidden">
         <h1 class="sr-only">Organization Management</h1>
         <Show
@@ -88,10 +85,8 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           }
         >
-          {/* Tab 1: Members (2-Column Master-Detail Layout) */}
           <Show when={state.activeTab() === "members"}>
             <div class="flex flex-1 overflow-hidden">
-              {/* Left: Member List */}
               <div
                 class={`h-full md:flex md:w-80 lg:w-96 ${
                   state.activeMobilePane() === "list" ? "flex w-full" : "hidden"
@@ -105,7 +100,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
                 />
               </div>
 
-              {/* Right: Member Detail */}
               <div
                 class={`h-full flex-1 min-w-0 md:flex ${
                   state.activeMobilePane() === "detail" ? "flex w-full" : "hidden"
@@ -124,10 +118,8 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 2: Collections (2-Column Master-Detail Layout) */}
           <Show when={state.activeTab() === "collections"}>
             <div class="flex flex-1 overflow-hidden">
-              {/* Left: Collection List */}
               <div
                 class={`h-full md:flex md:w-80 lg:w-96 ${
                   state.activeMobilePane() === "list" ? "flex w-full" : "hidden"
@@ -141,7 +133,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
                 />
               </div>
 
-              {/* Right: Collection Detail */}
               <div
                 class={`h-full flex-1 min-w-0 md:flex ${
                   state.activeMobilePane() === "detail" ? "flex w-full" : "hidden"
@@ -157,10 +148,8 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 3: Groups (2-Column Master-Detail Layout) */}
           <Show when={state.activeTab() === "groups"}>
             <div class="flex flex-1 overflow-hidden">
-              {/* Left: Group List */}
               <div
                 class={`h-full md:flex md:w-80 lg:w-96 ${
                   state.activeMobilePane() === "list" ? "flex w-full" : "hidden"
@@ -174,7 +163,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
                 />
               </div>
 
-              {/* Right: Group Detail */}
               <div
                 class={`h-full flex-1 min-w-0 md:flex ${
                   state.activeMobilePane() === "detail" ? "flex w-full" : "hidden"
@@ -193,7 +181,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 4: Policies */}
           <Show when={state.activeTab() === "policies"}>
             <div class="h-full flex-1 overflow-y-auto">
               <OrganizationPolicyList
@@ -204,7 +191,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 5: Events */}
           <Show when={state.activeTab() === "events"}>
             <div class="h-full flex-1 overflow-y-auto">
               <OrganizationEventViewer
@@ -219,7 +205,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 6: Domains */}
           <Show when={state.activeTab() === "domains"}>
             <div class="h-full flex-1 overflow-y-auto">
               <OrganizationDomainList
@@ -231,14 +216,12 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
             </div>
           </Show>
 
-          {/* Tab 7: SSO */}
           <Show when={state.activeTab() === "sso"}>
             <div class="h-full flex-1 overflow-y-auto">
               <OrganizationSsoCard onSaveSso={state.handleSaveSso} sso={state.sso} />
             </div>
           </Show>
 
-          {/* Tab 8: Settings */}
           <Show when={state.activeTab() === "settings"}>
             <div class="h-full flex-1 overflow-y-auto">
               <OrganizationSettingsCard organization={state.activeOrg} onUpdateOrg={state.handleUpdateOrg} />
@@ -247,7 +230,6 @@ export function OrganizationWorkspace(props: OrganizationWorkspaceProps): JSX.El
         </Show>
       </main>
 
-      {/* Dialog Modals */}
       <OrganizationCreateDialog
         isOpen={state.isCreateOrgOpen}
         onClose={state.handleCloseCreateOrg}

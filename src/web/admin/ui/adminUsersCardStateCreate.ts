@@ -18,7 +18,6 @@ export function adminUsersCardStateCreate(props: AdminUsersCardProps) {
   const actionTargetId = createSignalObject<string | null>(null)
   const searchQuery = createSignalObject("")
 
-  // Invite modal
   const isInviteOpen = createSignalObject(false)
   const inviteEmail = createSignalObject("")
   const isInviting = createSignalObject(false)

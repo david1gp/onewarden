@@ -2,7 +2,6 @@ import type { ExtensionAutofillPolicy } from "../storage/extensionAutofillPolicy
 import type { ExtensionAutofillCandidate } from "./extensionAutofillCandidateSchema.js"
 import type { ExtensionAutofillFieldDescriptor } from "./extensionAutofillFieldDescriptorSchema.js"
 
-/** Selects only an unambiguous login for a complete login form under an explicit enabled policy. */
 export function extensionAutofillPageLoadCandidateSelect(
   policy: ExtensionAutofillPolicy,
   url: string,

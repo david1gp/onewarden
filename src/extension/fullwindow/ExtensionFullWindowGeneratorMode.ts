@@ -1,4 +1,3 @@
-/** Secret kinds the full-window generator pane can produce. */
 export const extensionFullWindowGeneratorMode = {
   passphrase: "passphrase",
   password: "password",

@@ -1,6 +1,5 @@
 import type { ExtensionPersonalLoginCipher } from "../crypto/extensionPersonalLoginCipherSchema.js"
 
-/** True when a decrypted personal login is applicable to an HTTP(S) active tab. */
 export function extensionPersonalLoginSiteMatch(
   cipher: ExtensionPersonalLoginCipher,
   activeUrl: string | null,

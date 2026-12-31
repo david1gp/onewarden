@@ -13,7 +13,6 @@ import { ExtensionCheckbox } from "../ui/ExtensionCheckbox.jsx"
 import { ExtensionInput } from "../ui/ExtensionInput.jsx"
 import { extensionFullWindowGeneratorPaneStateCreate } from "./extensionFullWindowGeneratorPaneStateCreate.js"
 
-/** Compact, full-window passphrase and password generator with secure local generation and copy controls. */
 export function ExtensionFullWindowGeneratorPane(p: {
   options?: Parameters<typeof extensionFullWindowGeneratorPaneStateCreate>[0]
   idPrefix?: string

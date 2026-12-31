@@ -4,7 +4,6 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classMerge } from "#ui/utils/classMerge.js"
 import { type VaultEntryFaviconStateProps, vaultEntryFaviconStateCreate } from "./vaultEntryFaviconStateCreate.js"
 
-/** Fixed-size vault list favicon that keeps the category icon as loading and error fallback. */
 export function VaultEntryFavicon(props: VaultEntryFaviconStateProps): JSX.Element {
   const state = vaultEntryFaviconStateCreate(props)
 

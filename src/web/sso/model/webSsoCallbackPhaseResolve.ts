@@ -77,7 +77,6 @@ function callbackQueryRead(op: string, url: URL): Result<Record<string, string>>
   return resultCreate(values)
 }
 
-/** Validates the browser connector callback and resolves its backend-restored authorization code. */
 export function webSsoCallbackPhaseResolve(options: {
   callbackUrl: string | URL
   origin: string

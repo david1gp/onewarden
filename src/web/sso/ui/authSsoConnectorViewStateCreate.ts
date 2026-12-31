@@ -215,7 +215,6 @@ export function authSsoConnectorViewStateCreate(props: AuthSsoConnectorViewProps
     const transactionResult = transactionStorage.load(now)
 
     if (!transactionResult.success || transactionResult.data === null) {
-      // No in-flight SSO transaction: a still-valid first-login setup from this tab can be resumed.
       const resumedSetupResult = pendingSetupStorage.load(now)
       if (resumedSetupResult.success && resumedSetupResult.data !== null) {
         pendingSetup = resumedSetupResult.data
@@ -260,7 +259,6 @@ export function authSsoConnectorViewStateCreate(props: AuthSsoConnectorViewProps
     }
 
     if (isProviderHop) {
-      // First Hop: Provider callback -> Validate standard-base64 state -> Forward to /identity/connect/oidc-signin
       if (!searchParams.has("code") && !searchParams.has("error")) {
         transactionStorage.clear()
         status.set("error")
@@ -292,7 +290,6 @@ export function authSsoConnectorViewStateCreate(props: AuthSsoConnectorViewProps
       return
     }
 
-    // Second Hop: Returned from /identity/connect/oidc-signin -> Scrub query -> Exchange code -> Accept session
     props.navigateReplace?.(currentUrl.pathname)
 
     const callbackResult = webSsoCallbackPhaseResolve({

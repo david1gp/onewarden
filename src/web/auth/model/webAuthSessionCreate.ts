@@ -413,7 +413,6 @@ export function webAuthSessionCreate(
     const rememberTokenResult = storage.rememberTokenLoad(email)
     const remembered2faToken = rememberTokenResult.success ? rememberTokenResult.data : null
 
-    // If a remembered device token exists, try logging in with provider 5 (remembered device)
     if (remembered2faToken !== null) {
       const rememberedTokenResult = await apiClient.login({
         username: email,
@@ -486,9 +485,7 @@ export function webAuthSessionCreate(
             rememberEmail: loginOptions.rememberEmail,
             challenge: challengeResult.output,
           })
-        } catch {
-          // Ignore invalid challenge data and preserve the original login error.
-        }
+        } catch {}
       }
       return tokenResult
     }
@@ -670,13 +667,6 @@ export function webAuthSessionCreate(
     return resultCreate(undefined)
   }
 
-  /**
-   * Completes the SSO first-login master-password setup.
-   *
-   * Generates the user keys exactly as registration does, submits them to `/api/accounts/set-password`
-   * with the pending SSO access token, and on success persists a standard session while keeping the
-   * decrypted user key in memory only.
-   */
   const ssoMasterPasswordSetup = async (
     setupOptions: WebAuthSsoMasterPasswordSetupOptions,
   ): Promise<Result<WebAuthSession>> => {
@@ -757,8 +747,6 @@ export function webAuthSessionCreate(
     status.set("unlocked")
     return resultCreate(newSession)
   }
-
-  // --- Authenticated Two-Factor Setup Helpers ---
 
   const currentAccessToken = (): string | null => session.get()?.accessToken ?? null
 

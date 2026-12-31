@@ -51,7 +51,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     return id.success ? id.output : undefined
   }
 
-  // Signals
   const organizationsSignal = createSignalObject<Organization[]>(
     useDemoFallback ? organizationDemoData.organizations : [],
   )
@@ -75,30 +74,23 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     initialId("collectionId") ?? (useDemoFallback ? (organizationDemoData.collections[0]?.id ?? null) : null),
   )
 
-  // Groups
   const groupsSignal = createSignalObject<OrganizationGroup[]>(useDemoFallback ? organizationDemoData.groups : [])
   const selectedGroupIdSignal = createSignalObject<string | null>(
     initialId("groupId") ?? (useDemoFallback ? (organizationDemoData.groups[0]?.id ?? null) : null),
   )
 
-  // Policies
   const policiesSignal = createSignalObject<OrganizationPolicy[]>(useDemoFallback ? organizationDemoData.policies : [])
 
-  // Events
   const eventsSignal = createSignalObject<OrganizationEvent[]>(useDemoFallback ? organizationDemoData.events : [])
   const eventContinuationTokenSignal = createSignalObject<string | null>(null)
   const eventFiltersSignal = createSignalObject<{ memberId?: string; type?: number }>({})
 
-  // Domains
   const domainsSignal = createSignalObject<OrganizationDomain[]>(useDemoFallback ? organizationDemoData.domains : [])
 
-  // SSO
   const ssoSignal = createSignalObject<OrganizationSso | null>(useDemoFallback ? organizationDemoData.sso : null)
 
-  // Mobile View Switcher
   const activeMobilePaneSignal = createSignalObject<"list" | "detail">("list")
 
-  // Dialogs
   const isCreateOrgOpenSignal = createSignalObject(initialDialog === "create-org")
   const isInviteMemberOpenSignal = createSignalObject(initialDialog === "invite-member")
   const isEditMemberOpenSignal = createSignalObject(false)
@@ -116,7 +108,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
 
   const isCreateDomainOpenSignal = createSignalObject(initialDialog === "create-domain")
 
-  // Loading & error
   const isLoadingSignal = createSignalObject(false)
   const notificationSignal = createSignalObject<{ error: boolean; message: string } | null>(null)
 
@@ -158,7 +149,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     ssoSignal.set(null)
   }
 
-  // URL Sync
   const syncFromUrl = (query: string) => {
     const params = new URLSearchParams(query)
     const tabResult = v.safeParse(organizationWorkspaceTabSchema, params.get("tab"))
@@ -223,7 +213,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     props.navigateReplace?.(newUrl)
   }
 
-  // Data Refresh
   const refreshData = async (orgId = activeOrg()?.id) => {
     if (!orgId) return
     isLoadingSignal.set(true)
@@ -359,7 +348,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     void loadOrganizations()
   })
 
-  // Tab & Org Handlers
   const handleSelectTab = (tab: OrganizationWorkspaceTab) => {
     activeTabSignal.set(tab)
     activeMobilePaneSignal.set("list")
@@ -378,7 +366,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     activeMobilePaneSignal.set("list")
   }
 
-  // Member Handlers
   const handleSelectMember = (memberId: string) => {
     selectedMemberIdSignal.set(memberId)
     activeMobilePaneSignal.set("detail")
@@ -478,7 +465,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     }
   }
 
-  // Collection Handlers
   const handleSelectCollection = (collectionId: string) => {
     selectedCollectionIdSignal.set(collectionId)
     activeMobilePaneSignal.set("detail")
@@ -544,7 +530,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     }
   }
 
-  // Group Handlers
   const handleSelectGroup = (groupId: string) => {
     selectedGroupIdSignal.set(groupId)
     activeMobilePaneSignal.set("detail")
@@ -622,7 +607,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     }
   }
 
-  // Policy Handlers
   const handleOpenEditPolicy = (policy: OrganizationPolicy) => {
     editingPolicySignal.set(policy)
     isEditPolicyOpenSignal.set(true)
@@ -665,7 +649,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     return false
   }
 
-  // Event Handlers
   const handleRefreshEvents = async () => {
     const org = activeOrg()
     if (org) {
@@ -704,7 +687,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     }
   }
 
-  // Domain Handlers
   const handleOpenCreateDomain = () => {
     isCreateDomainOpenSignal.set(true)
     queueMicrotask(updateUrl)
@@ -761,7 +743,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     return false
   }
 
-  // SSO Handler
   const handleSaveSso = async (input: OrganizationSsoInput): Promise<boolean> => {
     const org = activeOrg()
     if (!org) return false
@@ -775,7 +756,6 @@ export function organizationWorkspaceStateCreate(props: OrganizationWorkspacePro
     return false
   }
 
-  // Org Create & Update Handlers
   const handleOpenCreateOrg = () => {
     isCreateOrgOpenSignal.set(true)
     queueMicrotask(updateUrl)

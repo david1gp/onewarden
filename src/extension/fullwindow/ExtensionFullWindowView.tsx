@@ -46,7 +46,6 @@ export interface ExtensionFullWindowViewProps {
   navigationLabel?: string
 }
 
-/** Full-window vault with navigation, list, detail, and server settings panes. */
 export function ExtensionFullWindowView(p: ExtensionFullWindowViewProps): JSX.Element {
   const state = extensionFullWindowViewStateCreate(p.model, () => p.commands, p.initialState, {
     vaultSort: p.vaultSort,

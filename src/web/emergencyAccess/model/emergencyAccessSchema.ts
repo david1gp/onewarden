@@ -2,8 +2,8 @@ import * as v from "valibot"
 
 export const emergencyAccessContactSchema = v.object({
   id: v.string(),
-  status: v.number(), // 0: invited, 1: accepted, 2: confirmed, 3: recoveryInitiated, 4: recoveryApproved
-  type: v.union([v.literal(0), v.literal(1)]), // 0: View, 1: Takeover
+  status: v.number(),
+  type: v.union([v.literal(0), v.literal(1)]),
   waitTimeDays: v.number(),
   granteeId: v.optional(v.nullable(v.string())),
   grantorId: v.optional(v.nullable(v.string())),

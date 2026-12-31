@@ -40,7 +40,6 @@ export function OrganizationCollectionDetail(props: OrganizationCollectionDetail
       >
         {(col) => (
           <div class="space-y-6">
-            {/* Header */}
             <div class="flex items-start justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
               <div class="flex items-center gap-4">
                 <div class="flex size-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
@@ -60,7 +59,6 @@ export function OrganizationCollectionDetail(props: OrganizationCollectionDetail
               </div>
             </div>
 
-            {/* Collection Metadata Card */}
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
               <div class="grid grid-cols-2 gap-4 text-sm">
                 <div>
@@ -76,7 +74,6 @@ export function OrganizationCollectionDetail(props: OrganizationCollectionDetail
               </div>
             </div>
 
-            {/* Assigned Users List */}
             <div>
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100">Assigned Members</h3>
               <Show
@@ -112,7 +109,6 @@ export function OrganizationCollectionDetail(props: OrganizationCollectionDetail
               </Show>
             </div>
 
-            {/* Action Buttons */}
             <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
               <Button variant="filled" onClick={state.handleEditClick}>
                 <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />

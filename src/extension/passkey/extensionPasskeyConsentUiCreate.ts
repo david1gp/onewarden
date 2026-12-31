@@ -27,7 +27,6 @@ type PendingConsent = {
   verified: boolean
 }
 
-/** Owns passkey consent windows and keeps decrypted credential selection in the extension. */
 export function extensionPasskeyConsentUiCreate(options: {
   service: ConsentService
   windows: ConsentWindows

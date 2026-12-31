@@ -86,7 +86,6 @@ async function cipherTrashPurgeOne(
     }
     if (current === null || current.deletedAt === null || current.deletedAt >= cutoff) return resultCreate(false)
 
-    // Maintenance must invalidate every organization member, including group access.
     const revisionResult = cipherRevisionUpdate(database, current, revisionDate, true)
     if (!revisionResult.success) return revisionResult
     const dependencyResult = cipherDeleteDependencies(database, cipher.uuid)

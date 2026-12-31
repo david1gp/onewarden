@@ -43,7 +43,6 @@ const autocompleteKinds: Readonly<Record<string, ExtensionAutofillFieldKind>> = 
   "country-name": "identityCountry",
 }
 
-/** Classifies a control from semantic attributes and labels without reading its value. */
 export function extensionAutofillFieldClassify(control: AutofillControl): ExtensionAutofillFieldKind {
   const autocomplete = control.getAttribute("autocomplete")?.toLowerCase().trim().split(/\s+/).at(-1) ?? ""
   const autocompleteKind = autocompleteKinds[autocomplete]

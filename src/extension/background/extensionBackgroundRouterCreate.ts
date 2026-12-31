@@ -421,9 +421,7 @@ export function extensionBackgroundRouterCreate(options: ExtensionBackgroundRout
     let activeTabs: Awaited<ReturnType<ExtensionTabsAdapter["query"]>> = []
     try {
       activeTabs = await options.tabs.query({ active: true, lastFocusedWindow: true })
-    } catch {
-      // Continue with the broader query so an existing normal window can still be reused.
-    }
+    } catch {}
     if (!activeTabs.some((tab) => Number.isSafeInteger(tab.windowId))) {
       try {
         activeTabs = await options.tabs.query({ active: true })

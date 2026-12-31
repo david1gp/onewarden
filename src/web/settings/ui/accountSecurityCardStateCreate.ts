@@ -16,27 +16,23 @@ export interface AccountSecurityCardProps {
 export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) {
   const apiClient = props.apiClient ?? webSettingsApiClientCreate()
 
-  // Master password change state
   const currentPassword = createSignalObject("")
   const newPassword = createSignalObject("")
   const confirmPassword = createSignalObject("")
   const passwordHint = createSignalObject("")
   const isChangingPassword = createSignalObject(false)
 
-  // KDF settings state
-  const kdfType = createSignalObject(0) // 0 = PBKDF2, 1 = Argon2id
+  const kdfType = createSignalObject(0)
   const kdfIterations = createSignalObject(600_000)
   const kdfMemory = createSignalObject(64)
   const kdfParallelism = createSignalObject(4)
   const kdfMasterPassword = createSignalObject("")
   const isChangingKdf = createSignalObject(false)
 
-  // Key rotation state
   const isRotateDialogOpen = createSignalObject(false)
   const rotateMasterPassword = createSignalObject("")
   const isRotatingKeys = createSignalObject(false)
 
-  // Deauthorize sessions state
   const isDeauthorizeDialogOpen = createSignalObject(false)
   const deauthorizePassword = createSignalObject("")
   const isDeauthorizing = createSignalObject(false)
@@ -198,7 +194,6 @@ export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) 
   }
 
   return {
-    // Password change
     currentPassword: currentPassword.get,
     setCurrentPassword: currentPassword.set,
     newPassword: newPassword.get,
@@ -210,7 +205,6 @@ export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) 
     isChangingPassword: isChangingPassword.get,
     handleChangePassword,
 
-    // KDF settings
     kdfType: kdfType.get,
     setKdfType: (val: number) => {
       kdfType.set(val)
@@ -231,7 +225,6 @@ export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) 
     isChangingKdf: isChangingKdf.get,
     handleChangeKdf,
 
-    // Rotate keys
     isRotateDialogOpen: isRotateDialogOpen.get,
     openRotateDialog,
     closeRotateDialog,
@@ -240,7 +233,6 @@ export function accountSecurityCardStateCreate(props: AccountSecurityCardProps) 
     isRotatingKeys: isRotatingKeys.get,
     handleRotateKeys,
 
-    // Deauthorize sessions
     isDeauthorizeDialogOpen: isDeauthorizeDialogOpen.get,
     openDeauthorizeDialog,
     closeDeauthorizeDialog,

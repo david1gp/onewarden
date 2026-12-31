@@ -22,7 +22,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
   return (
     <article class="flex h-full min-w-0 flex-col bg-slate-50/50 text-slate-800 dark:bg-slate-950/40 dark:text-slate-200">
       <div class={`flex-1 overflow-y-auto ${classesScrollbar} p-4 sm:p-6`}>
-        {/* Form Header */}
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div>
             <h2 class="font-bold text-lg text-slate-900 tracking-tight dark:text-slate-50">
@@ -47,7 +46,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
           </div>
         </div>
 
-        {/* Validation Error Banner */}
         <Show when={state.validationError()}>
           <div class="mb-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
             <Icon path={vaultSvgIcons.shieldAlert} class="size-4 shrink-0 text-red-600" />
@@ -56,14 +54,12 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
         </Show>
 
         <div class="max-w-3xl space-y-5">
-          {/* Section: Item Type & Ownership */}
           <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">
               Type &amp; Ownership
             </h3>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {/* Category / Type Selector */}
               <div>
                 <Label for="item-category" class="mb-1 block font-medium text-sm">
                   Type <LabelAsterix />
@@ -86,7 +82,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
                 </select>
               </div>
 
-              {/* Ownership Selector */}
               <div>
                 <Label for="item-ownership" class="mb-1 block font-medium text-sm">
                   Ownership <LabelAsterix />
@@ -103,7 +98,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
               </div>
             </div>
 
-            {/* Organization Collections (Required when Ownership is Organization) */}
             <Show when={state.ownership() === "organization"}>
               <div class="rounded-md border border-indigo-100 bg-indigo-50/50 p-3 dark:border-indigo-950/60 dark:bg-indigo-950/20">
                 <Label class="mb-1.5 block font-medium text-sm text-indigo-950 dark:text-indigo-200">
@@ -130,13 +124,11 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
             </Show>
           </CardWrapper>
 
-          {/* Section: Primary Metadata */}
           <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">
               Item Information
             </h3>
 
-            {/* Name / Title */}
             <div>
               <Label for="item-title" class="mb-1 block font-medium text-sm">
                 Name <LabelAsterix />
@@ -151,7 +143,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
               />
             </div>
 
-            {/* Folder & Favorite (Favorite only when Personal) */}
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <Label for="item-folder" class="mb-1 block font-medium text-sm">
@@ -188,7 +179,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
             </div>
           </CardWrapper>
 
-          {/* Section: Category Specific Details */}
           <Show when={state.category() === "login"}>
             <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">
@@ -518,7 +508,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
             </CardWrapper>
           </Show>
 
-          {/* Section: Secure Notes */}
           <CardWrapper class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">Notes</h3>
             <Textarea
@@ -531,7 +520,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
             />
           </CardWrapper>
 
-          {/* Section: Custom Fields */}
           <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center justify-between">
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100 uppercase tracking-wider">
@@ -602,7 +590,6 @@ export function VaultItemForm(props: VaultItemFormProps): JSX.Element {
             </Show>
           </CardWrapper>
 
-          {/* Form Bottom Actions */}
           <div class="flex items-center justify-end gap-2 pt-2 pb-6">
             <Button variant="ghost" onClick={state.cancel}>
               <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />

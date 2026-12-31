@@ -35,7 +35,6 @@ type ExtensionCommonCommands<Login extends ExtensionCommonLogin, Field extends E
   biometricUnlock: () => void
 }
 
-/** Creates the commands shared by extension surfaces without owning their surface-specific commands. */
 export function extensionCommonCommandsCreate<
   Login extends ExtensionCommonLogin,
   Field extends ExtensionCommonCopyableField,

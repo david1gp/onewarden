@@ -40,7 +40,6 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
       >
         {(grp) => (
           <div class="space-y-6">
-            {/* Header */}
             <div class="flex items-start justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
               <div class="flex items-center gap-4">
                 <div class="flex size-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
@@ -63,7 +62,6 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
               </div>
             </div>
 
-            {/* Group Summary Card */}
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
               <div class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
                 <div>
@@ -87,7 +85,6 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
               </div>
             </div>
 
-            {/* Assigned Members Section */}
             <div>
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100">Assigned Members</h3>
               <Show
@@ -116,7 +113,6 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
               </Show>
             </div>
 
-            {/* Assigned Collections Section */}
             <div>
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100">Collection Access</h3>
               <Show
@@ -160,7 +156,6 @@ export function OrganizationGroupDetail(props: OrganizationGroupDetailProps): JS
               </Show>
             </div>
 
-            {/* Actions */}
             <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
               <Button variant="filled" onClick={state.handleEditClick}>
                 <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />

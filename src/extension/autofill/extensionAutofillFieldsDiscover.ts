@@ -3,7 +3,6 @@ import type { ExtensionAutofillFieldDescriptor } from "./extensionAutofillFieldD
 
 type AutofillControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLElement
 
-/** Discovers safe ordinary-autofill controls through the document and every reachable open shadow root. */
 export function extensionAutofillFieldsDiscover(
   documentValue: Document,
   fieldIdResolve: (control: HTMLElement) => string,

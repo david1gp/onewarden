@@ -9,7 +9,6 @@ import type { ExtensionPasskeyConsentUiModel } from "../passkey/extensionPasskey
 
 type Candidate = ExtensionPasskeyConsentUiModel["candidates"][number]
 
-/** Creates local state and commands for the extension-owned passkey confirmation view. */
 export function extensionPasskeyConsentStateCreate(
   options: {
     requestId?: string

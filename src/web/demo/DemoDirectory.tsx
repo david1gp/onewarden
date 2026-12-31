@@ -12,7 +12,6 @@ export function DemoDirectory(props: { readonly navigate?: (path: string) => voi
 
   return (
     <div class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* skip link shifts programmatic focus to main content */}
       <a
         href="#main-content"
         onClick={() => document.getElementById("main-content")?.focus()}
@@ -20,7 +19,6 @@ export function DemoDirectory(props: { readonly navigate?: (path: string) => voi
       >
         Skip to main content
       </a>
-      {/* Top Banner Header */}
       <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -45,7 +43,6 @@ export function DemoDirectory(props: { readonly navigate?: (path: string) => voi
         </div>
       </header>
 
-      {/* Directory Grid */}
       <main id="main-content" tabindex="-1" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 focus:outline-none">
         <div class="mb-6 flex items-center justify-between">
           <h2 class="font-semibold text-lg text-slate-900 dark:text-slate-100">Representative Vault Views</h2>

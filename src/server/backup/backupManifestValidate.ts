@@ -216,12 +216,10 @@ async function backupManifestDatabaseValidate(databasePath: string, schemaVersio
     await writeFile(temporaryDatabasePath, bytes, { mode: 0o600 })
     database = new Database(temporaryDatabasePath, { readonly: true })
     const databaseDrizzle = drizzle({ client: database, schema: databaseSchema })
-    // Bun SQLite is retained here for integrity and sqlite_master/schema inspection only.
     const integrityRow = database.query<{ integrity_check: string }, []>("PRAGMA integrity_check").get()
     if (integrityRow?.integrity_check !== "ok") {
       validationResult = resultErrorCreate(op, "Backup database failed SQLite integrity validation.")
     } else {
-      // sqlite_master inspection is retained for schema compatibility validation.
       const schemaTable = database
         .query<{ name: string }, []>("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_version'")
         .get()

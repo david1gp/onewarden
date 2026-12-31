@@ -2,7 +2,6 @@ import type { Result } from "#result"
 import type { ExtensionAutofillFillValue } from "../autofill/extensionAutofillFillValueSchema.js"
 import type { ExtensionCipherFillData } from "./extensionCipherFillDataSchema.js"
 
-/** One-shot manual card/identity fill serialized into the active page. */
 export function extensionCipherFillInjected(values: ExtensionAutofillFillValue[]): Result<ExtensionCipherFillData> {
   function error(message: string): Result<ExtensionCipherFillData> {
     return { success: false, op: "extensionCipherFillInjected", errorMessage: message }

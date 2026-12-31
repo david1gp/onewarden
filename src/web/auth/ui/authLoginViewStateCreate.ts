@@ -85,7 +85,6 @@ export function authLoginViewStateCreate(props: AuthLoginViewProps = {}) {
 
     if (!result.success) {
       if (result.code === "auth.two-factor-required") {
-        // Two-factor challenge is now active in session.pendingTwoFactor
         return
       }
       errorMessage.set(result.errorMessage || "Login failed. Check your email and master password.")

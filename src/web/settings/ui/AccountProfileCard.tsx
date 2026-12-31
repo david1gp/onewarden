@@ -108,7 +108,6 @@ export function AccountProfileCard(props: AccountProfileCardProps): JSX.Element 
         </form>
       </CardWrapper>
 
-      {/* Account API Key Card */}
       <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
           <div class="flex items-center gap-3">

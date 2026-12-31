@@ -113,9 +113,7 @@ function iconPageCreate(html: string, referer: string): IconPage {
       if (href !== undefined) {
         try {
           baseUrl = new URL(iconHtmlEntityDecode(href), baseUrl).toString()
-        } catch {
-          // Keep the previous base when a page publishes an invalid base URL.
-        }
+        } catch {}
       }
       continue
     }

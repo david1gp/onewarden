@@ -23,9 +23,7 @@ export interface CorvuPopoverProps
   onOpenChange?: (open: boolean) => void
 }
 
-/** Popover anchored to a labeled trigger button. */
 export function CorvuPopover(p: CorvuPopoverProps) {
-  // const [a, buttonProps] = splitProps(p.buttonProps, ["onClick"])
   return (
     <Popover
       floatingOptions={{

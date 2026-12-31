@@ -89,7 +89,6 @@ export async function accountEmailChangeComplete(options: AccountEmailChangeComp
     parallelism: currentSession.kdfParallelism,
   }
 
-  // Derive current master password hash
   const currentMasterKeyResult = await webAuthMasterKeyDerive(
     options.currentPassword,
     currentSession.email,
@@ -103,7 +102,6 @@ export async function accountEmailChangeComplete(options: AccountEmailChangeComp
   currentMasterKeyResult.data.fill(0)
   if (!currentMasterHashResult.success) return currentMasterHashResult
 
-  // Unlock user key
   let userKey = options.session.getUserKey()
   if (userKey === null) {
     const unlockResult = await webAuthUserKeyUnlock(
@@ -121,11 +119,9 @@ export async function accountEmailChangeComplete(options: AccountEmailChangeComp
     userKey = unlockResult.data
   }
 
-  // Derive new master key using new email as salt
   const newMasterKeyResult = await webAuthMasterKeyDerive(options.currentPassword, normalizedNewEmail, kdfMetadata)
   if (!newMasterKeyResult.success) return newMasterKeyResult
 
-  // Stretch new master key and wrap user key
   const encResult = await hkdfSha256Expand(newMasterKeyResult.data, new TextEncoder().encode("enc"), 32)
   const macResult = await hkdfSha256Expand(newMasterKeyResult.data, new TextEncoder().encode("mac"), 32)
   newMasterKeyResult.data.fill(0)

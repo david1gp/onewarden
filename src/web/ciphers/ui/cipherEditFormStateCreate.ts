@@ -25,7 +25,6 @@ export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
   const favorite = createSignalObject(initial?.favorite ?? false)
   const folderId = createSignalObject(initial?.folderId ?? "")
 
-  // Login signals
   const username = createSignalObject(initial?.login?.username ?? "")
   const password = createSignalObject(initial?.login?.password ?? "")
   const totp = createSignalObject(initial?.login?.totp ?? "")
@@ -37,7 +36,6 @@ export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
   )
   const fido2Credentials = createSignalObject<CipherFormData["fido2Credentials"]>(initial?.login?.fido2Credentials)
 
-  // Card signals
   const cardholderName = createSignalObject(initial?.card?.cardholderName ?? "")
   const brand = createSignalObject(initial?.card?.brand ?? "Visa")
   const number = createSignalObject(initial?.card?.number ?? "")
@@ -45,7 +43,6 @@ export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
   const expYear = createSignalObject(initial?.card?.expYear ?? "")
   const code = createSignalObject(initial?.card?.code ?? "")
 
-  // Identity signals
   const title = createSignalObject(initial?.identity?.title ?? "")
   const firstName = createSignalObject(initial?.identity?.firstName ?? "")
   const middleName = createSignalObject(initial?.identity?.middleName ?? "")
@@ -65,18 +62,14 @@ export function cipherEditFormStateCreate(props: CipherEditFormStateProps) {
   const licenseNumber = createSignalObject(initial?.identity?.licenseNumber ?? "")
   const identityUsername = createSignalObject(initial?.identity?.username ?? "")
 
-  // SSH key signals
   const privateKey = createSignalObject(initial?.sshKey?.privateKey ?? "")
   const publicKey = createSignalObject(initial?.sshKey?.publicKey ?? "")
   const keyFingerprint = createSignalObject(initial?.sshKey?.keyFingerprint ?? "")
 
-  // Custom fields
   const fields = createSignalObject<CipherCustomField[]>(initial?.fields ? [...initial.fields] : [])
 
-  // Validation error
   const localError = createSignalObject<string | null>(null)
 
-  // Re-populate if initial item changes
   createEffect(
     () => props.initialItem?.(),
     (item) => {

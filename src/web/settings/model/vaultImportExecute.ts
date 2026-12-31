@@ -308,7 +308,6 @@ export async function vaultImportExecute(
     parsedFoldersForCleanup = parsedFolders
     parsedItemsForCleanup = parsedItems
 
-    // Encrypt folders
     const encryptedFolders: Array<{ id: null; name: string }> = []
     const folderIndexMap = new Map<string, number>()
     folderIndexMapForCleanup = folderIndexMap
@@ -323,7 +322,6 @@ export async function vaultImportExecute(
       if (f.id) folderIndexMap.set(f.id, i)
     }
 
-    // Encrypt ciphers & map folder relations
     const encryptedCiphers: unknown[] = []
     const folderRelationships: Array<{ key: number; value: number }> = []
 

@@ -19,7 +19,6 @@ import type { ExtensionWindowsAdapter } from "./extensionWindowsAdapter.js"
 
 const extensionWebAuthnDefaultOrigin = new URL(extensionEnvironmentDefaultSource.base).origin
 
-/** Entry point of the MV3 service worker. Listener registration stays synchronous. */
 export function extensionBackgroundStart(): void {
   const storage = extensionStorageCreate(extensionStorageAdapterCreate(chrome.storage))
   const vaultSession = extensionVaultSessionCreate(storage)

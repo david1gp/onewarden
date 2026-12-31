@@ -5,7 +5,6 @@ import { classMerge } from "#ui/utils/classMerge.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface LogoImageTextProps extends MayHaveClass {
-  /** URL to navigate to; defaults to `"/"`. */
   href?: string
   logoUrl?: string
   imageClass?: string
@@ -14,7 +13,6 @@ export interface LogoImageTextProps extends MayHaveClass {
   variant?: ButtonVariant
 }
 
-/** Clickable logo image link with accompanying text. */
 export function LogoImageText(p: LogoImageTextProps) {
   return (
     <LinkButtonExternal

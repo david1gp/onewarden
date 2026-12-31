@@ -23,7 +23,6 @@ export function SendListView(props: SendListViewProps): JSX.Element {
 
   return (
     <div class="mx-auto max-w-5xl px-4 py-8">
-      {/* Header */}
       <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 class="font-bold text-2xl text-slate-900 tracking-tight dark:text-slate-50">Bitwarden Send</h1>
@@ -45,7 +44,6 @@ export function SendListView(props: SendListViewProps): JSX.Element {
         </div>
       </div>
 
-      {/* Alerts */}
       <Show when={state.errorMessage()}>
         {(msg) => (
           <div
@@ -68,9 +66,7 @@ export function SendListView(props: SendListViewProps): JSX.Element {
         )}
       </Show>
 
-      {/* Main card */}
       <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        {/* Search and Tabs */}
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex flex-wrap gap-1">
             <For each={filterTabs}>
@@ -101,7 +97,6 @@ export function SendListView(props: SendListViewProps): JSX.Element {
           </div>
         </div>
 
-        {/* Sends list */}
         <div class="mt-6">
           <Show
             when={state.sends().length > 0}
@@ -203,7 +198,6 @@ export function SendListView(props: SendListViewProps): JSX.Element {
         </div>
       </CardWrapper>
 
-      {/* Dialogs */}
       <SendCreateDialog
         session={props.session}
         isOpen={state.isCreateOpen}

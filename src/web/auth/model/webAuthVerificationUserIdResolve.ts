@@ -4,7 +4,6 @@ import { webAuthTokenClaimsSchema } from "./webAuthTokenClaimsSchema.js"
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
-/** Reads the user id from an email-verification JWT for form convenience; the server remains authoritative. */
 export function webAuthVerificationUserIdResolve(token: string): string | null {
   const payload = token.split(".")[1]
   if (payload === undefined) return null

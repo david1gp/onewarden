@@ -10,7 +10,6 @@ type InlineMenuMountOptions = {
 
 type InlineMenuDismissReason = Parameters<InlineMenuMountOptions["onDismiss"]>[0]
 
-/** Mounts an isolated, field-adjacent summary menu; selected secrets are never rendered. */
 export function extensionAutofillInlineMenuMount(options: InlineMenuMountOptions): {
   dismiss: (reason: InlineMenuDismissReason) => void
   hostConnected: () => boolean

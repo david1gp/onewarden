@@ -29,7 +29,6 @@ type AutofillContentContext = {
   timeoutClear: (timer: number) => void
 }
 
-/** Starts the frame-local isolated-world autofill lifecycle and reconnects across MV3 worker suspension. */
 export function extensionAutofillContentStart(
   context: AutofillContentContext = extensionAutofillContentContextCreate(),
 ): () => void {
@@ -67,9 +66,7 @@ export function extensionAutofillContentStart(
   const messagePost = (message: ExtensionAutofillContentMessage): void => {
     try {
       port?.postMessage(message)
-    } catch {
-      // A suspended MV3 worker is recovered by the disconnect/reconnect path.
-    }
+    } catch {}
   }
   const fieldIdResolve = (control: HTMLElement): string => {
     const existing = fieldIds.get(control)
@@ -634,7 +631,6 @@ async function credentialCaptureFingerprintCreate(
   username: string | null,
   password: string,
 ): Promise<string> {
-  // Keep only the digest in the bounded dedupe map; raw values are not persisted or added to bridge metadata.
   const value = `${salt}\u0000${username ?? "<null>"}\u0000${password}`
   const digestResult = await sha256Digest(value)
   if (digestResult.success) {

@@ -23,7 +23,6 @@ export function accountProfileCardStateCreate(props: AccountProfileCardProps) {
   const nameInput = createSignalObject("")
   const avatarColorInput = createSignalObject("#1d4ed8")
 
-  // API Key dialog state
   const isApiKeyDialogOpen = createSignalObject(false)
   const apiKeyPasswordInput = createSignalObject("")
   const apiKeyData = createSignalObject<AccountApiKey | null>(null)
@@ -153,7 +152,6 @@ export function accountProfileCardStateCreate(props: AccountProfileCardProps) {
     setAvatarColorInput: avatarColorInput.set,
     handleSaveProfile,
     handleSendVerificationEmail,
-    // API key dialog
     isApiKeyDialogOpen: isApiKeyDialogOpen.get,
     openApiKeyDialog,
     closeApiKeyDialog,

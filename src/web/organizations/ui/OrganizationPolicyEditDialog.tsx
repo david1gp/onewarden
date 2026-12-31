@@ -33,7 +33,6 @@ export function OrganizationPolicyEditDialog(props: OrganizationPolicyEditDialog
           )}
         </Show>
 
-        {/* Enabled Toggle */}
         <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
           <div class="flex items-center justify-between">
             <div>
@@ -48,7 +47,6 @@ export function OrganizationPolicyEditDialog(props: OrganizationPolicyEditDialog
           </div>
         </div>
 
-        {/* Master Password Requirements Settings (Type 1) */}
         <Show when={state.policy()?.type === 1}>
           <div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
             <p class="font-semibold text-sm text-slate-800 dark:text-slate-200">Password Complexity Options</p>
@@ -87,7 +85,6 @@ export function OrganizationPolicyEditDialog(props: OrganizationPolicyEditDialog
           </div>
         </Show>
 
-        {/* Password Generator Settings (Type 2) */}
         <Show when={state.policy()?.type === 2}>
           <div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
             <p class="font-semibold text-sm text-slate-800 dark:text-slate-200">Default Generator Configuration</p>
@@ -108,7 +105,6 @@ export function OrganizationPolicyEditDialog(props: OrganizationPolicyEditDialog
           </div>
         </Show>
 
-        {/* Send Options Settings (Type 7) */}
         <Show when={state.policy()?.type === 7}>
           <div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
             <p class="font-semibold text-sm text-slate-800 dark:text-slate-200">Send Expiration Policy</p>

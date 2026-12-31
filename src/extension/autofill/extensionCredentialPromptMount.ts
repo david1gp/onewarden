@@ -3,7 +3,6 @@ import type { ExtensionCredentialCapturePrompt } from "./extensionCredentialCapt
 type PromptDecision = "accept" | "dismiss" | "neverSite"
 type PromptStatus = "saving" | "saved" | "updated" | "expired" | "stale" | "locked" | "unavailable"
 
-/** Mounts a closed, secret-free and keyboard-accessible capture notification. */
 export function extensionCredentialPromptMount(options: {
   document: Document
   prompt: ExtensionCredentialCapturePrompt

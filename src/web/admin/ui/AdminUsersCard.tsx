@@ -37,7 +37,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
         </div>
       </div>
 
-      {/* Invite Modal / Box */}
       <Show when={state.isInviteOpen()}>
         <div class="my-4 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/60 dark:bg-blue-950/40">
           <h3 class="font-semibold text-sm text-blue-900 dark:text-blue-200">Invite New User</h3>
@@ -66,7 +65,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
         </div>
       </Show>
 
-      {/* Filter */}
       <div class="mt-4 flex items-center justify-between">
         <div class="relative w-full max-w-xs">
           <label for="admin-user-search" class="sr-only">
@@ -86,7 +84,6 @@ export function AdminUsersCard(props: AdminUsersCardProps): JSX.Element {
         </span>
       </div>
 
-      {/* Users table */}
       <div class="mt-4">
         <Show
           when={state.users().length > 0}

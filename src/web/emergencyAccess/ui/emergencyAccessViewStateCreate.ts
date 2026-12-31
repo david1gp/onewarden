@@ -25,7 +25,6 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
   const successMessage = createSignalObject<string | null>(null)
   const errorMessage = createSignalObject<string | null>(null)
 
-  // Dialogs
   const isInviteOpen = createSignalObject(false)
   const isEditOpen = createSignalObject(false)
   const selectedContactForEdit = createSignalObject<EmergencyAccessContact | null>(null)
@@ -90,13 +89,11 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
     return "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
   }
 
-  // Grantor actions
   const handleConfirmContact = async (contact: EmergencyAccessContact) => {
     const sessionData = props.session.session()
     if (sessionData === null) return
     isActionRunning.set(true)
     actionTargetId.set(contact.id)
-    // Send a placeholder or derived key confirmation
     const key = sessionData.encryptedUserKey ?? "confirmed-emergency-key"
     const result = await apiClient.confirm(sessionData.accessToken, contact.id, key)
     isActionRunning.set(false)
@@ -173,7 +170,6 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
     }
   }
 
-  // Grantee actions
   const handleAcceptInvite = async (vault: EmergencyAccessContact) => {
     const sessionData = props.session.session()
     if (sessionData === null) return
@@ -241,7 +237,6 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
     notifyError,
     statusLabel,
     statusBadgeClass,
-    // Dialog state
     isInviteOpen: isInviteOpen.get,
     openInvite: () => isInviteOpen.set(true),
     closeInvite: () => isInviteOpen.set(false),
@@ -263,14 +258,12 @@ export function emergencyAccessViewStateCreate(props: EmergencyAccessViewProps) 
       isTakeoverOpen.set(false)
       selectedContactForTakeover.set(null)
     },
-    // Grantor handlers
     handleConfirmContact,
     handleReinviteContact,
     handleApproveRecovery,
     handleRejectRecovery,
     handleDeleteContact,
     handleOpenEdit,
-    // Grantee handlers
     handleAcceptInvite,
     handleInitiateAccess,
     handleOpenVaultView,

@@ -37,10 +37,6 @@ export type ExtensionFullWindowCommandsOptions = {
   onRefresh?: () => Promise<void>
 }
 
-/**
- * Full-window commands dispatch typed runtime messages to the background worker
- * and manage copy feedback, busy states, create workflows, and view model refresh.
- */
 export function extensionFullWindowCommandsCreate(
   overrides: Partial<ExtensionFullWindowCommands> = {},
   options: ExtensionFullWindowCommandsOptions = {},

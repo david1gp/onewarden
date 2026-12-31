@@ -17,12 +17,6 @@ function webSsoRedirectUriIsValid(value: string): boolean {
   }
 }
 
-/**
- * A single in-flight browser SSO authorization attempt.
- *
- * `state` and `codeVerifier` are independently generated random values, never derived from each
- * other. Only the S256 challenge derived from `codeVerifier` ever leaves the browser tab.
- */
 export const webSsoTransactionSchema = v.pipe(
   v.strictObject({
     state: v.pipe(v.string(), v.minLength(43), v.maxLength(128), v.regex(/^[A-Za-z0-9_-]+$/u)),

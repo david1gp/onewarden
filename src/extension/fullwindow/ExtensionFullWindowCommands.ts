@@ -16,15 +16,11 @@ import type { ExtensionAutofillPolicy } from "../storage/extensionAutofillPolicy
 import type { ExtensionLockPolicy } from "../storage/extensionLockPolicySchema.js"
 import type { ExtensionFullWindowEnvironmentSettings } from "./ExtensionFullWindowEnvironmentSettings.js"
 
-/** Every side effect the full-window vault may request; the background owns the implementations. */
 export interface ExtensionFullWindowCommands {
   loginFill: (login: ExtensionLogin) => void
   fieldCopy: (login: ExtensionLogin, field: ExtensionCopyableField) => void
-  /** Generate and copy the current TOTP code without exposing its seed. */
   totpCopy: (login: ExtensionLogin) => void
-  /** Open the normal web create page through a secure session handoff. */
   loginAdd: () => void
-  /** Open the normal web edit page through a secure session handoff. */
   loginEdit: (login: ExtensionLogin) => void
   loginRead: (cipherId: string) => void
   attachmentUpload: (cipher: ExtensionCipher, file: File) => void

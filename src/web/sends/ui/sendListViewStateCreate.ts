@@ -26,7 +26,6 @@ export function sendListViewStateCreate(props: SendListViewProps) {
   const successMessage = createSignalObject<string | null>(null)
   const errorMessage = createSignalObject<string | null>(null)
 
-  // Dialog states
   const isCreateOpen = createSignalObject(false)
   const isEditOpen = createSignalObject(false)
   const selectedSendForEdit = createSignalObject<SendItem | null>(null)
@@ -66,14 +65,12 @@ export function sendListViewStateCreate(props: SendListViewProps) {
     const now = Date.now()
 
     return sends.get().filter((item) => {
-      // Search check
       if (query) {
         const matchesName = item.name.toLowerCase().includes(query)
         const matchesNotes = item.notes?.toLowerCase().includes(query) ?? false
         if (!matchesName && !matchesNotes) return false
       }
 
-      // Tab check
       if (tab === "text") return item.type === 0
       if (tab === "file") return item.type === 1
       if (tab === "active") {

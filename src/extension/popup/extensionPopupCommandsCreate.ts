@@ -16,10 +16,6 @@ export type ExtensionPopupCommandsOptions = {
   onRefresh?: () => Promise<void>
 }
 
-/**
- * Popup commands dispatch typed runtime messages to the background worker
- * and manage copy feedback, busy states, and view model refresh.
- */
 export function extensionPopupCommandsCreate(
   overrides: Partial<ExtensionPopupCommands> = {},
   options: ExtensionPopupCommandsOptions = {},

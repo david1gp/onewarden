@@ -1,9 +1,5 @@
 import * as v from "valibot"
 
-/**
- * Request body for `POST /api/accounts/set-password`, used for the SSO first-login master-password
- * setup. `orgIdentifier` is intentionally omitted: the browser flow never enrolls an organization.
- */
 export const webAuthSetPasswordRequestSchema = v.object({
   accessToken: v.pipe(v.string(), v.minLength(1)),
   masterPasswordHash: v.pipe(v.string(), v.minLength(1)),

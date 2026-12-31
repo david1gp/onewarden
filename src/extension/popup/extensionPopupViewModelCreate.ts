@@ -1,7 +1,6 @@
 import { extensionPopupStatus } from "./ExtensionPopupStatus.js"
 import type { ExtensionPopupViewModel } from "./ExtensionPopupViewModel.js"
 
-/** Initial popup read model used before background messaging is wired up. */
 export function extensionPopupViewModelCreate(
   overrides: Partial<ExtensionPopupViewModel> = {},
 ): ExtensionPopupViewModel {

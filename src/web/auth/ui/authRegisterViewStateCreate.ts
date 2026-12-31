@@ -63,7 +63,6 @@ export function authRegisterViewStateCreate(props: AuthRegisterViewProps = {}) {
       return
     }
 
-    // After registration, attempt to log the user in immediately
     const loginResult = await session.login({
       email: trimmedEmail,
       masterPassword: password,

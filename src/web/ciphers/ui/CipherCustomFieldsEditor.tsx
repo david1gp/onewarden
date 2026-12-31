@@ -108,7 +108,6 @@ export function CipherCustomFieldsEditor(props: CipherCustomFieldsEditorStatePro
         </For>
       </div>
 
-      {/* Add new field row */}
       <div class="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center">
         <div class="flex-1">
           <Input

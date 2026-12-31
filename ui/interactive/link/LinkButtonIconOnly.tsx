@@ -6,7 +6,6 @@ import type { ButtonAnchorProps } from "#ui/interactive/link/LinkButtonProps.jsx
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { isLoading } from "#ui/utils/MayHaveIsLoading.js"
 
-/** Shared styled icon-only button-anchor; base for both link variants. */
 function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
   const rest = omit(
     p,
@@ -28,7 +27,7 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
         isLoading({ isLoading: p.isLoading }),
         false,
         classesButtonClickAnimation,
-        "break-all", // line breaks for long links
+        "break-all",
         p.class,
       )}
       target={p.newTab ? "_blank" : p.target}
@@ -42,7 +41,6 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
   )
 }
 
-/** External icon-only button link — plain `<a>` for external/runtime URLs. */
 export function LinkButtonIconOnlyExternal(p: ButtonAnchorProps & { href: string }) {
   return <ButtonIconOnlyAnchor {...p} />
 }

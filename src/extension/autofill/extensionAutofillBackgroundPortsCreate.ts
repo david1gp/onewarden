@@ -52,7 +52,6 @@ type ExtensionAutofillConnection = {
   credentialCaptureGeneration: number
 }
 
-/** Owns per-frame matching and releases only selected, authorized values for immediate insertion. */
 export function extensionAutofillBackgroundPortsCreate(
   runtime: BackgroundRuntime,
   options?: { service: ExtensionAutofillService; storage?: ExtensionAutofillPolicyStorage },
@@ -613,9 +612,7 @@ function extensionAutofillBackgroundMessagePost(
 ): void {
   try {
     port.postMessage(message)
-  } catch {
-    // A disconnected frame is removed by its onDisconnect callback.
-  }
+  } catch {}
 }
 
 function extensionAutofillSenderUrlCheck(url: string | undefined): boolean {

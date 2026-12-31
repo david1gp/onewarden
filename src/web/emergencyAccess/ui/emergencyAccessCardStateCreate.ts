@@ -19,7 +19,6 @@ export function emergencyAccessCardStateCreate(props: EmergencyAccessCardProps) 
   const isLoading = createSignalObject(false)
   const isActionRunning = createSignalObject(false)
 
-  // Dialog states
   const isInviteOpen = createSignalObject(false)
   const isEditOpen = createSignalObject(false)
   const selectedContactForEdit = createSignalObject<EmergencyAccessContact | null>(null)

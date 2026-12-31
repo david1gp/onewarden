@@ -229,9 +229,7 @@ async function passwordTokenRequest(
             },
           )
         }
-      } catch {
-        // Preserve the normal API error when the response is not a challenge contract.
-      }
+      } catch {}
     }
     return resultTryParsingFetchErr(op, text, response.status, response.statusText)
   }

@@ -23,7 +23,6 @@ type ExtensionWebAuthnContentContext = {
   excludedOriginsRead: () => Promise<readonly string[] | null>
 }
 
-/** Installs the isolated-world half of the WebAuthn bridge after checking the configured vault origin. */
 export async function extensionWebAuthnContentBridgeInstall(
   context: ExtensionWebAuthnContentContext = extensionWebAuthnContentContextCreate(),
 ): Promise<() => void> {
@@ -112,9 +111,7 @@ export async function extensionWebAuthnContentBridgeInstall(
     context.window.removeEventListener("message", messageListener)
     try {
       context.window.postMessage({ source: extensionWebAuthnSource, kind: "disable" }, originResult.data.origin)
-    } catch {
-      // The document is already going away.
-    }
+    } catch {}
   }
 }
 
@@ -245,9 +242,7 @@ function extensionWebAuthnPageResponsePost(
       },
       origin,
     )
-  } catch {
-    // The page may have navigated away.
-  }
+  } catch {}
 }
 
 if (typeof window !== "undefined") void extensionWebAuthnContentBridgeInstall().catch(() => {})

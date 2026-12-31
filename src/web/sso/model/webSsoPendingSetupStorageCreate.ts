@@ -5,20 +5,12 @@ import { resultErrorCreate } from "../../../shared/result/resultErrorCreate.js"
 import { type WebSsoPendingSetup, webSsoPendingSetupSchema } from "./webSsoPendingSetupSchema.js"
 import type { WebSsoStorageAdapter } from "./webSsoStorageAdapter.js"
 
-/**
- * Tab-scoped storage for the pending SSO first-login master-password setup.
- *
- * `sessionStorage` is used deliberately: the held access/refresh token must not be visible to other
- * tabs and must not survive the tab that started the flow.
- */
 const WEB_SSO_PENDING_SETUP_STORAGE_KEY = "onewarden_web_sso_pending_setup"
 
 function defaultStorageResolve(): WebSsoStorageAdapter | null {
   try {
     if (typeof window !== "undefined" && window.sessionStorage !== undefined) return window.sessionStorage
-  } catch {
-    // Session storage can be unavailable in privacy-restricted browser contexts.
-  }
+  } catch {}
   return null
 }
 
@@ -59,7 +51,6 @@ export function webSsoPendingSetupStorageCreate(storageAdapter?: WebSsoStorageAd
     }
   }
 
-  /** Returns the pending setup, or `null` when absent, malformed, or expired. */
   const load = (nowMs: number): Result<WebSsoPendingSetup | null> => {
     const op = "webSsoPendingSetupStorage.load"
     if (storage === null) return storageUnavailableResult(op)

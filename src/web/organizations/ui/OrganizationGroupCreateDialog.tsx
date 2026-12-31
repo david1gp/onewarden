@@ -62,7 +62,6 @@ export function OrganizationGroupCreateDialog(props: OrganizationGroupCreateDial
           />
         </div>
 
-        {/* Access All Collections Option */}
         <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/50">
           <div class="flex items-start gap-2.5">
             <Checkbox checked={state.accessAll()} onChange={state.handleAccessAllToggle} />
@@ -77,7 +76,6 @@ export function OrganizationGroupCreateDialog(props: OrganizationGroupCreateDial
           </div>
         </div>
 
-        {/* Collection Permissions (when not accessAll) */}
         <Show when={!state.accessAll()}>
           <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/50">
             <p class="font-semibold text-sm text-slate-700 uppercase tracking-wider dark:text-slate-300">
@@ -130,7 +128,6 @@ export function OrganizationGroupCreateDialog(props: OrganizationGroupCreateDial
           </div>
         </Show>
 
-        {/* Member Assignments */}
         <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/50">
           <p class="font-semibold text-sm text-slate-700 uppercase tracking-wider dark:text-slate-300">
             Add Members to Group:

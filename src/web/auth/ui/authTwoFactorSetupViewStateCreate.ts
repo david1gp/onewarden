@@ -25,44 +25,36 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
   const errorMessage = createSignalObject<string | null>(null)
   const successMessage = createSignalObject<string | null>(null)
 
-  // Provider states
   const enabledProviders = createSignalObject<number[]>([])
 
-  // Authenticator state
   const authenticatorKey = createSignalObject("")
   const authenticatorToken = createSignalObject("")
   const authenticatorEnabled = createSignalObject(false)
 
-  // Email state
   const emailAddress = createSignalObject(session.session()?.email ?? "")
   const emailToken = createSignalObject("")
   const emailEnabled = createSignalObject(false)
   const emailSent = createSignalObject(false)
 
-  // WebAuthn state
   const webAuthnKeys = createSignalObject<TwoFactorWebAuthnKey[]>([])
   const webAuthnKeyName = createSignalObject("")
   const webAuthnDeviceResponse = createSignalObject("")
   const webAuthnEnabled = createSignalObject(false)
   const webAuthnStatus = createSignalObject<string | null>(null)
 
-  // Duo state
   const duoHost = createSignalObject("")
   const duoClientId = createSignalObject("")
   const duoClientSecret = createSignalObject("")
   const duoEnabled = createSignalObject(false)
 
-  // YubiKey state
   const yubikeyKey1 = createSignalObject("")
   const yubikeyKey2 = createSignalObject("")
   const yubikeyNfc = createSignalObject(false)
   const yubikeyEnabled = createSignalObject(false)
 
-  // Recovery code state
   const recoveryCode = createSignalObject<string | null>(null)
   const recoveryCopied = createSignalObject(false)
 
-  // Remembered devices state
   const rememberedDevicesStatus = createSignalObject<string | null>(null)
 
   const clearMessages = () => {
@@ -162,7 +154,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     recoveryCopied.set(false)
   }
 
-  // --- Authenticator Actions ---
   const handleActivateAuthenticator = async () => {
     clearMessages()
     const token = authenticatorToken.get().trim()
@@ -203,7 +194,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     await loadProviders()
   }
 
-  // --- Email Actions ---
   const handleSendEmailVerification = async () => {
     clearMessages()
     const email = emailAddress.get().trim()
@@ -262,7 +252,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     await loadProviders()
   }
 
-  // --- WebAuthn Actions ---
   const handleWebAuthnRegisterPrompt = async () => {
     clearMessages()
     webAuthnStatus.set("Requesting registration challenge from server...")
@@ -444,7 +433,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     await loadProviders()
   }
 
-  // --- Duo Actions ---
   const handleActivateDuo = async () => {
     clearMessages()
     const host = duoHost.get().trim()
@@ -488,7 +476,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     await loadProviders()
   }
 
-  // --- YubiKey Actions ---
   const handleActivateYubikey = async () => {
     clearMessages()
     const key1 = yubikeyKey1.get().trim() || null
@@ -531,7 +518,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     await loadProviders()
   }
 
-  // --- Recovery Code Actions ---
   const handleGetRecoveryCode = async () => {
     clearMessages()
     const pwd = masterPasswordPrompt.get().trim()
@@ -557,13 +543,10 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
         await navigator.clipboard.writeText(code)
         recoveryCopied.set(true)
         setTimeout(() => recoveryCopied.set(false), 2000)
-      } catch {
-        // Ignore clipboard failure
-      }
+      } catch {}
     }
   }
 
-  // --- Remembered Devices Actions ---
   const handleClearRememberedDevices = () => {
     session.rememberedDevicesClear()
     rememberedDevicesStatus.set("Local remembered device tokens have been cleared.")
@@ -582,7 +565,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     errorMessage: errorMessage.get,
     successMessage: successMessage.get,
 
-    // Provider status
     enabledProviders: enabledProviders.get,
     authenticatorEnabled: authenticatorEnabled.get,
     emailEnabled: emailEnabled.get,
@@ -590,14 +572,12 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     duoEnabled: duoEnabled.get,
     yubikeyEnabled: yubikeyEnabled.get,
 
-    // Authenticator
     authenticatorKey: authenticatorKey.get,
     authenticatorToken: authenticatorToken.get,
     setAuthenticatorToken: authenticatorToken.set,
     handleActivateAuthenticator,
     handleDisableAuthenticator,
 
-    // Email
     emailAddress: emailAddress.get,
     setEmailAddress: emailAddress.set,
     emailToken: emailToken.get,
@@ -607,7 +587,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     handleActivateEmail,
     handleDisableEmail,
 
-    // WebAuthn
     webAuthnKeys: webAuthnKeys.get,
     webAuthnKeyName: webAuthnKeyName.get,
     setWebAuthnKeyName: webAuthnKeyName.set,
@@ -619,7 +598,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     handleDeleteWebAuthnKey,
     handleDisableWebAuthnAll,
 
-    // Duo
     duoHost: duoHost.get,
     setDuoHost: duoHost.set,
     duoClientId: duoClientId.get,
@@ -629,7 +607,6 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     handleActivateDuo,
     handleDisableDuo,
 
-    // YubiKey
     yubikeyKey1: yubikeyKey1.get,
     setYubikeyKey1: yubikeyKey1.set,
     yubikeyKey2: yubikeyKey2.get,
@@ -639,17 +616,14 @@ export function authTwoFactorSetupViewStateCreate(props: AuthTwoFactorSetupViewP
     handleActivateYubikey,
     handleDisableYubikey,
 
-    // Recovery
     recoveryCode: recoveryCode.get,
     recoveryCopied: recoveryCopied.get,
     handleGetRecoveryCode,
     handleCopyRecoveryCode,
 
-    // Remembered devices
     rememberedDevicesStatus: rememberedDevicesStatus.get,
     handleClearRememberedDevices,
 
-    // Navigation
     back: () => props.onBack?.(),
   }
 }

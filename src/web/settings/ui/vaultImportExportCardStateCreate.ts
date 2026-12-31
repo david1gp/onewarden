@@ -60,12 +60,10 @@ export function vaultImportExportCardStateCreate(props: VaultImportExportCardPro
 
   const subTab = createSignalObject<"import" | "export">("import")
 
-  // Organization selection state
   const organizations = createSignalObject<VaultImportExportOrganizationOption[]>([])
   const organizationId = createSignalObject<string | null>(null)
   const isLoadingOrganizations = createSignalObject(false)
 
-  // Import state
   const importScope = createSignalObject<VaultImportExportScope>("personal")
   const importFormat = createSignalObject<"json" | "csv">("json")
   const importContent = createSignalObject("")
@@ -76,7 +74,6 @@ export function vaultImportExportCardStateCreate(props: VaultImportExportCardPro
   const importValidationMessage = createSignalObject<string | null>(null)
   const importSummary = createSignalObject<VaultImportSummary | null>(null)
 
-  // Export state
   const exportScope = createSignalObject<VaultImportExportScope>("personal")
   const exportFormat = createSignalObject<VaultExportFormat>("json-decrypted")
   const exportFilePassword = createSignalObject("")
@@ -481,14 +478,12 @@ export function vaultImportExportCardStateCreate(props: VaultImportExportCardPro
     subTab: subTab.get,
     setSubTab: subTab.set,
 
-    // Organizations
     organizations: organizations.get,
     organizationId: organizationId.get,
     setOrganizationId,
     isLoadingOrganizations: isLoadingOrganizations.get,
     organizationsLoad,
 
-    // Import
     importScope: importScope.get,
     setImportScope,
     importFormat: importFormat.get,
@@ -507,7 +502,6 @@ export function vaultImportExportCardStateCreate(props: VaultImportExportCardPro
     handleFileUpload,
     handleImport,
 
-    // Export
     exportScope: exportScope.get,
     setExportScope,
     exportFormat: exportFormat.get,

@@ -1,7 +1,6 @@
 import type { ExtensionAutofillFieldKind } from "./extensionAutofillFieldKindSchema.js"
 import type { ExtensionAutofillFillValue } from "./extensionAutofillFillValueSchema.js"
 
-/** Fills classified controls in the focused form/root with native setters and page-observable events. */
 export function extensionAutofillControlsFill(
   fields: ReadonlyMap<string, HTMLElement>,
   fieldKinds: ReadonlyMap<string, ExtensionAutofillFieldKind>,

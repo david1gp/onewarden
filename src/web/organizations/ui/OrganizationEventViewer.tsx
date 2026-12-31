@@ -15,7 +15,6 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
 
   return (
     <div class="flex h-full flex-col overflow-y-auto bg-slate-50 p-6 dark:bg-slate-900">
-      {/* Header */}
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 class="font-bold text-slate-900 text-xl dark:text-slate-100">Event & Audit Logs</h2>
@@ -31,7 +30,6 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
         </Show>
       </div>
 
-      {/* Filters Bar */}
       <div class="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900/90">
         <div class="relative flex-1 min-w-[200px]">
           <Icon
@@ -47,7 +45,6 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
           />
         </div>
 
-        {/* Member Selector Filter */}
         <div class="flex items-center gap-1.5 text-sm">
           <span class="text-slate-500 dark:text-slate-400">Member:</span>
           <select
@@ -62,7 +59,6 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
         </div>
       </div>
 
-      {/* Events Table / List */}
       <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the scrollable event table must be keyboard-focusable */}
         <section class="overflow-x-auto" tabindex="0" aria-label="Scrollable event log table">
@@ -112,7 +108,6 @@ export function OrganizationEventViewer(props: OrganizationEventViewerProps): JS
           </table>
         </section>
 
-        {/* Pagination / Continuation */}
         <Show when={state.continuationToken() && state.onLoadMore}>
           <div class="border-t border-slate-100 p-3 text-center dark:border-slate-800">
             <Button variant="ghost" onClick={state.onLoadMore} disabled={state.isLoading()}>

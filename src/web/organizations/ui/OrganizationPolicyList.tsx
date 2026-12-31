@@ -15,7 +15,6 @@ export function OrganizationPolicyList(props: OrganizationPolicyListProps): JSX.
 
   return (
     <div class="flex h-full flex-col overflow-y-auto bg-slate-50 p-6 dark:bg-slate-900">
-      {/* Header & Search */}
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 class="font-bold text-slate-900 text-xl dark:text-slate-100">Enterprise Security Policies</h2>
@@ -38,7 +37,6 @@ export function OrganizationPolicyList(props: OrganizationPolicyListProps): JSX.
         </div>
       </div>
 
-      {/* Policy Grid */}
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <For
           each={state.filteredPolicies()}

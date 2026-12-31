@@ -28,7 +28,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
       class={`flex h-full flex-col overflow-y-auto ${classesScrollbar} bg-slate-50 p-4 sm:p-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100`}
     >
       <div class="mx-auto w-full max-w-3xl space-y-5">
-        {/* Header */}
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div>
             <h2 class="font-bold text-lg text-slate-900 dark:text-slate-50">
@@ -53,7 +52,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           </div>
         </div>
 
-        {/* Error Banner */}
         <Show when={state.effectiveError()}>
           {(error) => (
             <div class="flex items-center gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
@@ -63,12 +61,10 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           )}
         </Show>
 
-        {/* Type & General Details */}
         <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">Item Information</p>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {/* Type selector */}
             <div class="space-y-1 sm:col-span-1">
               <Label for="cipher-form-type" class="text-sm">
                 Type
@@ -83,7 +79,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
               />
             </div>
 
-            {/* Name / Title */}
             <div class="space-y-1 sm:col-span-2">
               <Label for="cipher-form-name" class="text-sm">
                 Name <LabelAsterix />
@@ -99,7 +94,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
             </div>
           </div>
 
-          {/* Folder & Favorite */}
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="space-y-1">
               <Label for="cipher-form-folder" class="text-sm">
@@ -124,7 +118,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           </div>
         </CardWrapper>
 
-        {/* Dynamic Type-specific Form Section */}
         <Switch>
           <Match when={state.numericType() === 1}>
             <CipherLoginFormSection
@@ -179,10 +172,8 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           </Match>
         </Switch>
 
-        {/* Custom Fields Editor */}
         <CipherCustomFieldsEditor fieldsSignal={state.fields} />
 
-        {/* Notes (for types other than secure note, which renders notes as main content) */}
         <Show when={state.numericType() !== 2}>
           <CardWrapper class="space-y-2 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <Label for="cipher-form-notes" class="text-sm font-semibold">
@@ -198,7 +189,6 @@ export function CipherEditForm(props: CipherEditFormStateProps): JSX.Element {
           </CardWrapper>
         </Show>
 
-        {/* Bottom Save / Cancel Bar */}
         <div class="flex items-center justify-end gap-2 border-t border-slate-200 pt-4 pb-8 dark:border-slate-800">
           <Button type="button" variant="outline" onClick={state.handleCancel} disabled={state.isSaving()}>
             <Icon path={vaultSvgIcons.close} class="mr-1.5 size-3.5" />

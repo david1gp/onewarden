@@ -2,7 +2,6 @@ import * as v from "valibot"
 import { base64UrlDecode } from "../../../shared/crypto/base64UrlDecode.js"
 import { webAuthTokenClaimsSchema } from "./webAuthTokenClaimsSchema.js"
 
-/** Resolves and normalizes the email claim from an access token payload. */
 export function webAuthTokenEmailResolve(token: string): string | null {
   const parts = token.split(".")
   if (parts.length < 2 || parts[1] === undefined) return null

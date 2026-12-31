@@ -25,7 +25,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
 
   return (
     <div class="mx-auto max-w-5xl px-4 py-8">
-      {/* Header */}
       <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 class="font-bold text-2xl text-slate-900 tracking-tight dark:text-slate-50">Emergency Access</h1>
@@ -47,7 +46,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
         </div>
       </div>
 
-      {/* Alerts */}
       <Show when={state.errorMessage()}>
         {(msg) => (
           <div
@@ -70,9 +68,7 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
         )}
       </Show>
 
-      {/* Main card */}
       <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        {/* Navigation Tabs */}
         <div class="flex border-b border-slate-200 dark:border-slate-800">
           <For each={tabs}>
             {(tab) => (
@@ -93,7 +89,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
           </For>
         </div>
 
-        {/* Tab 1: Trusted Contacts (Grantor) */}
         <Show when={state.currentTab() === "trusted"}>
           <div class="mt-6">
             <Show
@@ -137,7 +132,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                         </div>
                       </div>
 
-                      {/* Actions */}
                       <div class="flex items-center gap-2 self-end sm:self-center">
                         <Show when={contact.status === 0}>
                           <Button
@@ -222,7 +216,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
           </div>
         </Show>
 
-        {/* Tab 2: Granted Vaults (Grantee) */}
         <Show when={state.currentTab() === "granted"}>
           <div class="mt-6">
             <Show
@@ -266,7 +259,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
                         </div>
                       </div>
 
-                      {/* Grantee Actions */}
                       <div class="flex items-center gap-2 self-end sm:self-center">
                         <Show when={vault.status === 0}>
                           <Button
@@ -337,7 +329,6 @@ export function EmergencyAccessView(props: EmergencyAccessViewProps): JSX.Elemen
         </Show>
       </CardWrapper>
 
-      {/* Dialogs */}
       <EmergencyAccessInviteDialog
         session={props.session}
         isOpen={state.isInviteOpen}

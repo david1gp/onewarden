@@ -13,7 +13,6 @@ interface VaultEntryFaviconImage {
   generation: number
 }
 
-/** Resolves the favicon path and tracks load/error state for each rendered image instance. */
 export function vaultEntryFaviconStateCreate(props: VaultEntryFaviconStateProps) {
   const failedImage = createSignalObject<VaultEntryFaviconImage | null>(null)
   const loadedImage = createSignalObject<VaultEntryFaviconImage | null>(null)

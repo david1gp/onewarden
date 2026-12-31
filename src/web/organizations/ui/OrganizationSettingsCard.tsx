@@ -73,7 +73,6 @@ export function OrganizationSettingsCard(props: OrganizationSettingsCardProps): 
                 </div>
               </div>
 
-              {/* Readonly Info / Capabilities Grid */}
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
                 <h3 class="font-semibold text-slate-800 text-sm uppercase tracking-wider dark:text-slate-200">
                   Plan & Subscription Details

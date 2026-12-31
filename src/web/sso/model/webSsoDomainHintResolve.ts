@@ -2,7 +2,6 @@ import * as v from "valibot"
 
 const emailSchema = v.pipe(v.string(), v.trim(), v.toLowerCase(), v.email())
 
-/** Validates and resolves an optional user-entered email into an SSO domain hint. */
 export function webSsoDomainHintResolve(input: string | null | undefined): string | undefined {
   if (input === null || input === undefined) return undefined
   const trimmed = input.trim()

@@ -5,23 +5,17 @@ import type { ButtonVariant } from "#ui/interactive/button/buttonCva.js"
 
 export interface CopyActionButtonProps {
   variant?: ButtonVariant
-  /** Renders the copied icon and copied labels while true. */
   isCopied?: boolean
   disabled?: boolean
   onCopy?: () => void
-  /** Visible label in the idle state; omit to render an icon-only button. */
   label?: string
-  /** Visible label while copied; falls back to `label`. */
   copiedLabel?: string
-  /** Accessible name in the idle state. */
   ariaLabel?: string
-  /** Accessible name while copied; falls back to `ariaLabel`. */
   copiedAriaLabel?: string
   class?: string
   iconClass?: string
 }
 
-/** Copy button toggling between copy and check icons with copied feedback. */
 export function CopyActionButton(p: CopyActionButtonProps) {
   const label = () => (p.isCopied ? (p.copiedLabel ?? p.label) : p.label)
   const ariaLabel = () => (p.isCopied ? (p.copiedAriaLabel ?? p.ariaLabel) : p.ariaLabel)

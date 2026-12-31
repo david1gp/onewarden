@@ -3,7 +3,6 @@ import type { ExtensionCipher } from "../crypto/extensionCipherSchema.js"
 import type { ExtensionAutofillCandidate } from "./extensionAutofillCandidateSchema.js"
 import type { ExtensionAutofillFieldKind } from "./extensionAutofillFieldKindSchema.js"
 
-/** Creates secret-free candidates that match the focused field family and frame URL. */
 export function extensionAutofillCandidatesCreate(
   ciphers: readonly ExtensionCipher[],
   url: string,

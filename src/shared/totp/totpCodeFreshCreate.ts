@@ -4,7 +4,6 @@ import { resultErrorCreate } from "../result/resultErrorCreate.js"
 import { totpCodeCreateAtCounter } from "./totpCodeCreateAtCounter.js"
 import { totpSecretParse } from "./totpSecretParse.js"
 
-/** Generates a code and retries when its time step changes while Web Crypto is running. */
 export async function totpCodeFreshCreate(
   value: string,
   nowSeconds: () => number = () => Date.now() / 1_000,

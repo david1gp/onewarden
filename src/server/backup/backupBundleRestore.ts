@@ -224,9 +224,7 @@ async function backupRestoreStageCreate(databasePath: string): Promise<Result<Ba
   } catch {
     try {
       await rm(directory, { force: true, recursive: true })
-    } catch {
-      // The staging directory is already inaccessible; the restore has not activated anything.
-    }
+    } catch {}
     return resultErrorCreate(op, "Restore staging directory could not be created.")
   }
 }
@@ -279,7 +277,6 @@ async function backupRestoreDatabasePrepare(databasePath: string): Promise<Resul
     if (!migrationResult.success) {
       prepareResult = resultErrorCreate(op, "Restored database schema could not be migrated.")
     } else {
-      // SQLite integrity validation and WAL checkpointing are maintenance operations.
       const integrityRow = databaseResult.data.drizzle.values<[string]>(sql`PRAGMA integrity_check`)[0]
       const schemaRow = databaseResult.data.drizzle
         .select({ version: max(schemaVersion.version) })

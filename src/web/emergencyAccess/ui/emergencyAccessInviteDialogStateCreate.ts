@@ -16,7 +16,7 @@ export function emergencyAccessInviteDialogStateCreate(props: EmergencyAccessInv
   const apiClient = props.apiClient ?? webEmergencyAccessApiClientCreate()
 
   const email = createSignalObject("")
-  const accessType = createSignalObject<0 | 1>(0) // 0: View, 1: Takeover
+  const accessType = createSignalObject<0 | 1>(0)
   const waitTimeDays = createSignalObject(3)
   const isSubmitting = createSignalObject(false)
 

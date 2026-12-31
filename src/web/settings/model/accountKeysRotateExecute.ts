@@ -37,14 +37,12 @@ export async function accountKeysRotateExecute(options: AccountKeysRotateExecute
     parallelism: currentSession.kdfParallelism,
   }
 
-  // Derive master password hash
   const masterKeyResult = await webAuthMasterKeyDerive(options.currentPassword, currentSession.email, kdfMetadata)
   if (!masterKeyResult.success) return masterKeyResult
   const masterHashResult = await webAuthMasterPasswordHashDerive(options.currentPassword, masterKeyResult.data)
   masterKeyResult.data.fill(0)
   if (!masterHashResult.success) return masterHashResult
 
-  // Generate brand new user keys and RSA keypair
   const newKeysResult = await webAuthUserKeysGenerate(options.currentPassword, currentSession.email, kdfMetadata)
   if (!newKeysResult.success) return newKeysResult
 

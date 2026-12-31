@@ -14,7 +14,6 @@ import { ExtensionCardWrapper } from "../ui/ExtensionCardWrapper.jsx"
 import { ExtensionCheckbox } from "../ui/ExtensionCheckbox.jsx"
 import { ExtensionInput } from "../ui/ExtensionInput.jsx"
 
-/** Compact popup surface backed by the shared extension generator state. */
 export function ExtensionPopupGeneratorPane(p: {
   options?: Parameters<typeof extensionFullWindowGeneratorPaneStateCreate>[0]
   idPrefix?: string

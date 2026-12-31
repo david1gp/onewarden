@@ -17,7 +17,6 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
     <CardWrapper class="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
       <p class="font-semibold text-slate-900 text-sm dark:text-slate-100">Identity Details</p>
 
-      {/* Name components */}
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
         <div class="space-y-1 sm:col-span-1">
           <Label for="cipher-identity-title" class="text-sm">
@@ -68,7 +67,6 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
         </div>
       </div>
 
-      {/* Contact & Company */}
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
         <div class="space-y-1">
           <Label for="cipher-identity-company" class="text-sm">
@@ -120,7 +118,6 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
         </div>
       </div>
 
-      {/* Address */}
       <div class="space-y-3 border-t border-slate-100 pt-3 dark:border-slate-800">
         <p class="font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">Address</p>
         <div class="space-y-2">
@@ -185,7 +182,6 @@ export function CipherIdentityFormSection(props: CipherIdentityFormSectionStateP
         </div>
       </div>
 
-      {/* Official Identification */}
       <div class="space-y-3 border-t border-slate-100 pt-3 dark:border-slate-800">
         <p class="font-semibold text-sm text-slate-600 uppercase tracking-wider dark:text-slate-400">
           Identification Numbers

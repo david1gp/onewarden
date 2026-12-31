@@ -46,7 +46,6 @@ function extensionHostPermissionOriginCreate(location: string): Result<string> {
   return resultCreate(`${parsed.origin}/*`)
 }
 
-/** Requests only the API and identity origins selected by the user. */
 export function extensionHostPermissionRequest(
   settings: ExtensionFullWindowEnvironmentSettings,
   permissions: ExtensionPermissionsApi | undefined = extensionPermissionsRead(),

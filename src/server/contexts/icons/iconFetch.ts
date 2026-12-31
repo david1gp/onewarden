@@ -92,9 +92,7 @@ async function iconFetchUrlValidate(url: string, options: IconFetchOptions): Pro
       const addresses = await options.http.resolveHost(hostResult.data)
       if (addresses.some((address) => iconHostBlocked(address, options.config)))
         return resultErrorCreate("iconFetch", "The icon host is blocked.", { code: "icons.blocked" })
-    } catch {
-      // A DNS failure is an ordinary download failure. The fetch adapter reports it below.
-    }
+    } catch {}
   }
   return resultCreate(url)
 }

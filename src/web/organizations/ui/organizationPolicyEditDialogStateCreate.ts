@@ -20,7 +20,6 @@ export function organizationPolicyEditDialogStateCreate(props: OrganizationPolic
   const isSubmittingSignal = createSignalObject(false)
   const errorMessageSignal = createSignalObject<string | null>(null)
 
-  // Master password policy inputs
   const minLengthSignal = createSignalObject(typeof initialRaw?.minLength === "number" ? initialRaw.minLength : 14)
   const requireUpperSignal = createSignalObject(
     typeof initialRaw?.requireUpper === "boolean" ? initialRaw.requireUpper : true,
@@ -35,12 +34,10 @@ export function organizationPolicyEditDialogStateCreate(props: OrganizationPolic
     typeof initialRaw?.requireSpecial === "boolean" ? initialRaw.requireSpecial : true,
   )
 
-  // Password generator policy inputs
   const defaultGenLengthSignal = createSignalObject(
     typeof initialRaw?.defaultLength === "number" ? initialRaw.defaultLength : 16,
   )
 
-  // Send options policy inputs
   const maxExpirationDaysSignal = createSignalObject(
     typeof initialRaw?.maxExpirationDays === "number" ? initialRaw.maxExpirationDays : 7,
   )

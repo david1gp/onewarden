@@ -49,7 +49,6 @@ export async function accountPasswordChangeExecute(
     parallelism: currentSession.kdfParallelism,
   }
 
-  // Unlock user key
   let userKey = options.session.getUserKey()
   if (userKey === null) {
     const unlockResult = await webAuthUserKeyUnlock(
@@ -67,7 +66,6 @@ export async function accountPasswordChangeExecute(
     userKey = unlockResult.data
   }
 
-  // Derive current master password hash
   const currentMasterKeyResult = await webAuthMasterKeyDerive(
     options.currentPassword,
     currentSession.email,
@@ -81,7 +79,6 @@ export async function accountPasswordChangeExecute(
   currentMasterKeyResult.data.fill(0)
   if (!currentMasterHashResult.success) return currentMasterHashResult
 
-  // Derive new master key and password hash
   const newMasterKeyResult = await webAuthMasterKeyDerive(options.newPassword, currentSession.email, kdfMetadata)
   if (!newMasterKeyResult.success) return newMasterKeyResult
   const newMasterHashResult = await webAuthMasterPasswordHashDerive(options.newPassword, newMasterKeyResult.data)
@@ -90,7 +87,6 @@ export async function accountPasswordChangeExecute(
     return newMasterHashResult
   }
 
-  // Stretch new master key to wrap existing user key
   const encResult = await hkdfSha256Expand(newMasterKeyResult.data, new TextEncoder().encode("enc"), 32)
   const macResult = await hkdfSha256Expand(newMasterKeyResult.data, new TextEncoder().encode("mac"), 32)
   newMasterKeyResult.data.fill(0)

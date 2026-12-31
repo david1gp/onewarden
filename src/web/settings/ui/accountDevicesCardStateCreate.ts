@@ -17,7 +17,6 @@ export function accountDevicesCardStateCreate(props: AccountDevicesCardProps) {
   const devices = createSignalObject<AccountDevice[]>([])
   const isLoading = createSignalObject(false)
 
-  // Deauthorize all dialog state
   const isDeauthorizeDialogOpen = createSignalObject(false)
   const masterPasswordInput = createSignalObject("")
   const isDeauthorizing = createSignalObject(false)

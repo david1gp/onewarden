@@ -10,12 +10,6 @@ import { webSsoTransactionTtlMs } from "./webSsoTransactionTtlMs.js"
 
 const WEB_SSO_AUTHORIZE_PATH = "/identity/connect/authorize"
 
-/**
- * Builds the same-origin PKCE authorization request for the browser SSO flow.
- *
- * `state` and the PKCE verifier are two independent 256-bit random values; only the S256 challenge
- * is placed in the URL. The returned transaction must be stored tab-scoped before navigating.
- */
 export async function webSsoAuthorizationCreate(options: {
   origin: string
   nowMs: number

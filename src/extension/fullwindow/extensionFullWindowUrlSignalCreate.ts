@@ -1,10 +1,6 @@
 import * as v from "valibot"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 
-/**
- * A string signal mirrored into one URL search parameter.
- * Writes are scheduled on an idle frame and replace history so typing never grows the back stack.
- */
 export function extensionFullWindowUrlSignalCreate(
   key: string,
   fallback = "",

@@ -6,7 +6,6 @@ type ExtensionLoginFillCredentials = {
   password: string | null
 }
 
-/** One-shot DOM fill function serialized into the active page by chrome.scripting. */
 export function extensionLoginFillInjected(credentials: ExtensionLoginFillCredentials): Result<ExtensionLoginFillData> {
   function extensionLoginFillInjectedError(message: string): Result<ExtensionLoginFillData> {
     return {

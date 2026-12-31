@@ -36,7 +36,6 @@ export interface ExtensionPopupViewProps {
   onPaneChange?: (pane: ExtensionPopupPaneStorage["pane"]) => void
 }
 
-/** Browser-action popup showing the vault filtered to the active site. */
 export function ExtensionPopupView(p: ExtensionPopupViewProps): JSX.Element {
   const state = extensionPopupViewStateCreate(
     () => p.model,

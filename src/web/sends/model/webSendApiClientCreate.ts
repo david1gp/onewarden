@@ -24,9 +24,7 @@ function sendResponseErrorTransform(result: ResultErr, text: string): ResultErr 
   try {
     const parsed = v.safeParse(v.looseObject({ message: v.string() }), JSON.parse(text))
     if (parsed.success) return { ...result, errorMessage: parsed.output.message }
-  } catch {
-    // Fall through to the shared response parser.
-  }
+  } catch {}
   return result
 }
 
@@ -250,9 +248,7 @@ export function webSendApiClientCreate(options: { baseUrl?: string; fetch?: Fetc
               statusCode: result.statusCode,
             })
           }
-        } catch {
-          // Fall through to the shared response parser.
-        }
+        } catch {}
       }
       return result
     }

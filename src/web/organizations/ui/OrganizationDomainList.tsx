@@ -15,7 +15,6 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
 
   return (
     <div class="flex h-full flex-col overflow-y-auto bg-slate-50 p-6 dark:bg-slate-900">
-      {/* Header */}
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 class="font-bold text-slate-900 text-xl dark:text-slate-100">Domain Verification</h2>
@@ -34,7 +33,6 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
         </ButtonIcon>
       </div>
 
-      {/* Domain Cards */}
       <div class="space-y-4">
         <For
           each={state.domains()}
@@ -115,7 +113,6 @@ export function OrganizationDomainList(props: OrganizationDomainListProps): JSX.
                   </div>
                 </div>
 
-                {/* DNS TXT Record Info */}
                 <div class="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
                   <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-sm">
                     <div>

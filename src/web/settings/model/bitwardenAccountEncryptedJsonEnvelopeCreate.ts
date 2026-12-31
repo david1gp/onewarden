@@ -288,7 +288,6 @@ export async function bitwardenAccountEncryptedJsonEnvelopeCreate(
   const markerResult = await bitwardenCipherStringEncrypt(crypto.randomUUID(), userKey)
   if (!markerResult.success) return markerResult
 
-  // Account-restricted exports retain ciphertext from the validated sync response.
   const envelopeResult = v.safeParse(bitwardenAccountEncryptedJsonEnvelopeSchema, {
     encrypted: true,
     passwordProtected: false,

@@ -160,7 +160,6 @@ export async function vaultExportExecute(options: VaultExportExecuteOptions): Pr
       })
     }
 
-    // Decrypt folders
     const folderNameMap = new Map<string, string>()
     const decryptionFailure = { errorMessage: null as string | null }
 
@@ -182,8 +181,6 @@ export async function vaultExportExecute(options: VaultExportExecuteOptions): Pr
       decryptedFolders.push({ id, name: nameDecrypted })
       folderNameMap.set(id, nameDecrypted)
     }
-
-    // Decrypt items
 
     for (const cipher of rawCiphers) {
       if (isIndividualExport && cipher.organizationId !== undefined && cipher.organizationId !== null) continue

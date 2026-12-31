@@ -7,20 +7,12 @@ import { type WebSsoTransaction, webSsoTransactionSchema } from "./webSsoTransac
 
 export type { WebSsoStorageAdapter } from "./webSsoStorageAdapter.js"
 
-/**
- * Tab-scoped storage for the pending SSO transaction.
- *
- * `sessionStorage` is used deliberately: the transaction (which holds the PKCE verifier) must not
- * be visible to other tabs or survive the tab that started the flow.
- */
 const WEB_SSO_TRANSACTION_STORAGE_KEY = "onewarden_web_sso_transaction"
 
 function defaultStorageResolve(): WebSsoStorageAdapter | null {
   try {
     if (typeof window !== "undefined" && window.sessionStorage !== undefined) return window.sessionStorage
-  } catch {
-    // Session storage can be unavailable in privacy-restricted browser contexts.
-  }
+  } catch {}
   return null
 }
 
@@ -61,7 +53,6 @@ export function webSsoTransactionStorageCreate(storageAdapter?: WebSsoStorageAda
     }
   }
 
-  /** Returns the pending transaction, or `null` when absent, malformed, or expired. */
   const load = (nowMs: number): Result<WebSsoTransaction | null> => {
     const op = "webSsoTransactionStorage.load"
     if (storage === null) return storageUnavailableResult(op)

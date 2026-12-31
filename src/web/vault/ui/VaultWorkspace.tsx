@@ -11,7 +11,6 @@ import { vaultSvgIcons } from "../../demo/vaultSvgIcons.js"
 import type { VaultWorkspaceViewProps } from "./vaultWorkspaceViewProps.js"
 
 export function VaultWorkspace(props: VaultWorkspaceViewProps): JSX.Element {
-  // The workspace controller has the lifetime of this mounted vault surface.
   const { actions, state } = untrack(() => ({ actions: props.actions, state: props.state }))
   const copyToClipboard = (value: string) => props.copyToClipboard(value)
   const fillAvailable = () => props.fillAvailable?.() ?? false

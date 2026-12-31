@@ -55,7 +55,6 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
     throw new Error(message)
   }
 
-  // Sync with prop changes
   createEffect(
     () => props.mode?.(),
     (initialMode) => {
@@ -72,7 +71,6 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
     },
   )
 
-  // Load cipher item if cipherId changes and mode is view or edit
   createEffect(
     () => (openSignal.get() ? props.cipherId?.() : null),
     (id) => {
@@ -80,7 +78,6 @@ export function cipherDialogStateCreate(props: CipherDialogStateProps) {
     },
   )
 
-  // URL sync handling
   const syncUrlState = (isOpen: boolean, currentMode: CipherDialogMode, id: string | null) => {
     if (!props.syncUrl || typeof window === "undefined") return
     const currentUrl = `${props.pathname?.() ?? window.location.pathname}${props.search?.() ?? window.location.search}${props.hash?.() ?? window.location.hash}`

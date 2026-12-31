@@ -201,7 +201,6 @@ export function vaultDemoStoreCreate(options: VaultDemoStoreOptions = {}) {
         .map((item) => item.id),
     )
 
-    // Commands and session storage use the same next snapshot, even before Solid flushes the UI.
     const snapshotUpdate = (update: Partial<VaultDemoStoreSnapshot>) => {
       current = { ...current, ...update }
       reactiveSnapshot.set(current)

@@ -140,7 +140,6 @@ export function extensionBackgroundApiClientCreate(storage: ExtensionStorage): E
     return clientResult.data.cipherRead(cipherId, request)
   }
 
-  /** Background-only mutation seam retained for passkey registration; normal creation uses a web handoff. */
   const cipherCreate = async (
     request: Parameters<ExtensionApiClient["cipherCreate"]>[0],
     protectedRequest: Parameters<ExtensionApiClient["cipherCreate"]>[1],

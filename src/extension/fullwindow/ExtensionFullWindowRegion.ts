@@ -1,4 +1,3 @@
-/** Server region choices offered by the full-window settings pane. */
 export const extensionFullWindowRegion = {
   us: "us",
   eu: "eu",

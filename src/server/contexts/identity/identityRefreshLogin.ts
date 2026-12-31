@@ -51,7 +51,6 @@ export async function identityRefreshLogin(
   if (deviceResult.data === null) return resultErrorCreate(op, "Invalid refresh token")
   const device = deviceResult.data
 
-  // Vaultwarden refreshes the signed JWT but keeps the device secret unchanged.
   const deviceSaveResult = identityDeviceSave(database, device, options.clock, true)
   if (!deviceSaveResult.success) return identityRefreshUnavailableErrorCreate(op, "Identity database is unavailable.")
   const userResult = identityUserFindByUuid(database, device.userUuid)

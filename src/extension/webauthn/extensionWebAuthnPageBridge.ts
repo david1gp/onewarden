@@ -36,7 +36,6 @@ type ExtensionWebAuthnPendingRequest = {
   reject: (reason: unknown) => void
 }
 
-/** Installs the page-world WebAuthn wrapper after the isolated content script enables it. */
 export function extensionWebAuthnPageBridgeInstall(
   context: ExtensionWebAuthnPageContext = globalThis as unknown as ExtensionWebAuthnPageContext,
 ): () => void {
@@ -201,9 +200,7 @@ export function extensionWebAuthnPageBridgeInstall(
         { source: extensionWebAuthnSource, kind: extensionWebAuthnBridgeAbortType, requestId },
         context.location.origin,
       )
-    } catch {
-      // The request has already been terminated locally.
-    }
+    } catch {}
   }
 
   function extensionWebAuthnPageBridgeDestroy(): void {
@@ -333,9 +330,7 @@ function extensionWebAuthnBufferEncode(value: BufferSource): string {
 function extensionWebAuthnRequestIdCreate(): string {
   try {
     if (typeof crypto.randomUUID === "function") return crypto.randomUUID().replaceAll("-", "")
-  } catch {
-    // Use the monotonic fallback below.
-  }
+  } catch {}
   return `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
 }
 

@@ -19,7 +19,6 @@ export function accountDangerZoneCardStateCreate(props: AccountDangerZoneCardPro
   const confirmationText = createSignalObject("")
   const isDeleting = createSignalObject(false)
 
-  // Recovery email deletion state
   const isRecoveryMode = createSignalObject(false)
   const recoveryEmailInput = createSignalObject("")
   const isSendingRecovery = createSignalObject(false)

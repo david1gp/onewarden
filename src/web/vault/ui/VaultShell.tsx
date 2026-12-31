@@ -12,7 +12,6 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
   const { actions, state } = props
   return (
     <div class="flex h-dvh w-full flex-col overflow-hidden bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-      {/* Accessibility Skip Link */}
       <a
         href={`#${props.idPrefix ?? ""}main-content`}
         class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-white focus:shadow-md"
@@ -20,7 +19,6 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
         Skip to main content
       </a>
 
-      {/* Top Application Header / Banner */}
       <header class="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 text-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex min-w-0 items-center gap-2.5">
           <div class="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs">
@@ -115,7 +113,6 @@ export function VaultShell(props: VaultShellViewProps): JSX.Element {
         </div>
       </header>
 
-      {/* Main Vault Workspace Area */}
       <main id={`${props.idPrefix ?? ""}main-content`} class="flex flex-1 min-h-0 overflow-hidden">
         <Show
           when={state.items().length > 0 || state.isLoading()}

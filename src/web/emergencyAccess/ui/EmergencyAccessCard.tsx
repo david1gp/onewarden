@@ -178,7 +178,6 @@ export function EmergencyAccessCard(props: EmergencyAccessCardProps): JSX.Elemen
         </div>
       </div>
 
-      {/* Dialogs */}
       <EmergencyAccessInviteDialog
         session={props.session}
         isOpen={state.isInviteOpen}

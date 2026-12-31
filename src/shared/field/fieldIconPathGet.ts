@@ -33,7 +33,6 @@ const fieldIconPathCatalog: Record<string, string> = {
   website: mdiWeb,
 }
 
-/** Resolve a shared semantic icon path for a vault field label. */
 export function fieldIconPathGet(label: string): string {
   const normalizedLabel = label
     .toLowerCase()

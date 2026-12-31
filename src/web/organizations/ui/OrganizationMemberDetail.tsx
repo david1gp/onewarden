@@ -40,7 +40,6 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
       >
         {(mem) => (
           <div class="space-y-6">
-            {/* Header / Avatar */}
             <div class="flex items-start justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
               <div class="flex items-center gap-4">
                 <div class="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-700 font-bold text-lg dark:bg-blue-900 dark:text-blue-200">
@@ -57,7 +56,6 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
               </div>
             </div>
 
-            {/* Quick Details Card */}
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
               <div class="grid grid-cols-2 gap-4 text-sm">
                 <div>
@@ -85,7 +83,6 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
               </div>
             </div>
 
-            {/* Assigned Collections Section */}
             <div>
               <h3 class="font-semibold text-slate-900 text-sm dark:text-slate-100">Assigned Collections</h3>
               <Show
@@ -126,7 +123,6 @@ export function OrganizationMemberDetail(props: OrganizationMemberDetailProps): 
               </Show>
             </div>
 
-            {/* Actions Bar */}
             <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
               <Button variant="filled" onClick={state.handleEditClick}>
                 <Icon path={vaultSvgIcons.edit} class="mr-1.5 size-3.5" />

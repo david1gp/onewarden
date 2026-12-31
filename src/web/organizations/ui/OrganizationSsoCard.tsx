@@ -13,7 +13,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
   return (
     <div class="flex h-full flex-col overflow-y-auto bg-slate-50 p-6 dark:bg-slate-900">
       <div class="max-w-3xl space-y-6">
-        {/* Header */}
         <div>
           <h2 class="font-bold text-slate-900 text-xl dark:text-slate-100">Single Sign-On (SSO) Configuration</h2>
           <p class="mt-1 text-slate-500 text-sm dark:text-slate-400">
@@ -38,7 +37,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
         </Show>
 
         <form onSubmit={state.handleSubmit} class="space-y-6">
-          {/* SSO Enable Switch */}
           <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center justify-between">
               <div>
@@ -51,7 +49,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
             </div>
           </div>
 
-          {/* Organization Identifier */}
           <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <h3 class="font-bold text-slate-900 text-sm dark:text-slate-100">Organization SSO Identifier</h3>
             <p class="mt-1 text-slate-500 text-sm dark:text-slate-400">
@@ -72,7 +69,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
             </div>
           </div>
 
-          {/* Protocol Selection & Configuration */}
           <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <h3 class="font-bold text-slate-900 text-sm dark:text-slate-100">Identity Provider Settings</h3>
             <div class="mt-4 flex items-center gap-3">
@@ -92,7 +88,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
               </Button>
             </div>
 
-            {/* OIDC Config Fields */}
             <Show when={state.ssoType() === "oidc"}>
               <div class="mt-5 space-y-4">
                 <div>
@@ -155,7 +150,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
               </div>
             </Show>
 
-            {/* SAML Config Fields */}
             <Show when={state.ssoType() === "saml"}>
               <div class="mt-5 space-y-4">
                 <div>
@@ -175,7 +169,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
             </Show>
           </div>
 
-          {/* Service Provider Endpoints Card */}
           <Show when={state.urls()}>
             {(urls) => (
               <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
@@ -209,7 +202,6 @@ export function OrganizationSsoCard(props: OrganizationSsoCardProps): JSX.Elemen
             )}
           </Show>
 
-          {/* Save Button */}
           <div class="flex items-center justify-end">
             <Button variant="filled" type="submit" disabled={state.isSubmitting()}>
               <Icon path={vaultSvgIcons.save} class="mr-1.5 size-3.5" />

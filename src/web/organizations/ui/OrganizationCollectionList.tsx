@@ -15,7 +15,6 @@ export function OrganizationCollectionList(props: OrganizationCollectionListProp
 
   return (
     <div class="flex h-full flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-      {/* Header & Search */}
       <div class="border-b border-slate-200 p-3 dark:border-slate-800">
         <div class="flex items-center justify-between gap-2">
           <span class="font-bold text-slate-900 text-sm dark:text-slate-100">
@@ -46,7 +45,6 @@ export function OrganizationCollectionList(props: OrganizationCollectionListProp
         </div>
       </div>
 
-      {/* Collections List */}
       <div class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
         <For
           each={state.filteredCollections()}

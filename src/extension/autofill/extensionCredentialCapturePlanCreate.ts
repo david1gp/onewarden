@@ -8,7 +8,6 @@ type CapturePlan =
   | { kind: "atRisk"; risk: "insecure" | "crossOrigin" | "readOnly" | "ambiguous" }
   | null
 
-/** Compares a bounded page capture against decrypted login ciphers inside the background boundary. */
 export function extensionCredentialCapturePlanCreate(
   request: ExtensionCredentialCaptureRequest,
   ciphers: readonly ExtensionPersonalLoginCipher[],

@@ -44,7 +44,6 @@ export function emergencyAccessTakeoverDialogStateCreate(props: EmergencyAccessT
     isSubmitting.set(true)
     errorMessage.set(null)
 
-    // Derive hash for grantor
     const hashResult = await props.session.masterPasswordHashDeriveForSession(pwd)
     if (!hashResult.success) {
       isSubmitting.set(false)
@@ -52,7 +51,6 @@ export function emergencyAccessTakeoverDialogStateCreate(props: EmergencyAccessT
       return
     }
 
-    // Call takeover endpoint to get user keys/status
     const takeoverResult = await apiClient.takeover(sessionData.accessToken, currentContact.id)
     if (!takeoverResult.success) {
       isSubmitting.set(false)
@@ -60,7 +58,6 @@ export function emergencyAccessTakeoverDialogStateCreate(props: EmergencyAccessT
       return
     }
 
-    // Set new password
     const key = currentContact.keyEncrypted ?? "takeover-key"
     const pwdResult = await apiClient.password(sessionData.accessToken, currentContact.id, {
       newMasterPasswordHash: hashResult.data,

@@ -63,9 +63,7 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
         </div>
       </div>
 
-      {/* Main Providers List */}
       <div class="space-y-4">
-        {/* Authenticator App */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -177,7 +175,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* Email Verification */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -298,7 +295,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* FIDO2 / WebAuthn Security Key */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -431,7 +427,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* Duo Security */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -553,7 +548,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* YubiKey OTP */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -669,7 +663,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* Recovery Code */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
@@ -759,7 +752,6 @@ export function AuthTwoFactorSetupView(props: AuthTwoFactorSetupViewProps): JSX.
           </Show>
         </CardWrapper>
 
-        {/* Remembered Devices */}
         <CardWrapper class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="flex flex-wrap items-center justify-between p-5">
             <div class="flex items-center gap-3">
